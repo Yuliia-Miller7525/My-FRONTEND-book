@@ -32,7 +32,7 @@
             </p>
             <br />
             <div
-              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code>const user = {
   name: "Anna",
@@ -77,7 +77,7 @@ console.log(user.toString());
             </ol>
             <br />
             <div
-              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code>const user = {
   name: "Anna",
@@ -122,7 +122,7 @@ JavaScript шукає його в
             </p>
             <br />
             <div
-              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code>const user = {
   name: "Anna",
@@ -150,13 +150,13 @@ console.log(user.__proto__);
               Object.getPrototypeOf().
             </p>
             <br />
-            <div class="prototypes__code-box">
+            <div class="prototypes__code-box f-s-adaptation">
               <span>Синтаксис:</span>
               <pre><code><b>Object.getPrototypeOf(object);</b></code></pre>
             </div>
             <br />
             <div
-              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code>const user = {
   name: "Anna",
@@ -188,13 +188,13 @@ console.log(prototype);
               встановити або змінити прототип об'єкта.
             </p>
             <br />
-            <div class="prototypes__code-box">
+            <div class="prototypes__code-box f-s-adaptation">
               <span>Синтаксис:</span>
               <pre><code><b>Object.setPrototypeOf(object, prototype);</b></code></pre>
             </div>
             <br />
             <div
-              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code>const animal = {
   eat: function () {
@@ -233,7 +233,7 @@ dog.bark();
               із вказаним прототипом.
             </p>
             <br />
-            <div class="prototypes__code-box">
+            <div class="prototypes__code-box f-s-adaptation">
               <span>Синтаксис:</span>
               <pre><code><b>Object.create(prototype);</b>
 
@@ -242,7 +242,7 @@ dog.bark();
             </div>
             <br />
             <div
-              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code>const animal = {
   eat: function () {
@@ -278,7 +278,7 @@ dog.bark();
             </ol>
             <br />
             <div
-              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code><b>Перевіримо прототип:</b>
 
@@ -308,7 +308,7 @@ console.log(Object.getPrototypeOf(dog) === animal);
             </ul>
             <br />
             <div
-              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code>const animal = {
   eat: function () {
@@ -333,7 +333,7 @@ dog.name = "Rex";
               </li>
               <br />
               <div
-                class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil"
+                class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
               >
                 <pre><code>console.log(Object.hasOwn(dog, "name"));
 // true
@@ -349,7 +349,7 @@ console.log(Object.hasOwn(dog, "eat"));
               </li>
               <br />
               <div
-                class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil"
+                class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
               >
                 <pre><code>console.log("name" in dog);
 // true
@@ -377,7 +377,7 @@ console.log("eat" in dog);
             </p>
             <br />
             <div
-              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code>function Animal(name) {
   this.name = name;
@@ -412,7 +412,7 @@ cat.sayHello();
             </ol>
             <br />
             <div
-              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code><b>Перевіримо прототип:</b>
                 
@@ -430,7 +430,7 @@ console.log(
             </p>
             <br />
             <div
-              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code>function User(name) {
   this.name = name;
@@ -461,7 +461,7 @@ console.log(user.constructor === User);
             </p>
             <br />
             <div
-              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code>function User(name) {
   this.name = name;
@@ -488,7 +488,7 @@ console.log(Object.hasOwn(User.prototype, "constructor"));
             </p>
             <br />
             <div
-              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code>function User(name) {
   this.name = name;
@@ -539,7 +539,7 @@ console.log(user.constructor === User); // true
               результат true або false.
             </p>
             <br />
-            <div class="prototypes__code-box">
+            <div class="prototypes__code-box f-s-adaptation">
               <span>Синтаксис:</span>
               <pre><code><b>object instanceof Constructor;</b>
 
@@ -548,7 +548,7 @@ Constructor —функція-конструктор або клас.</code></pr
             </div>
             <br />
             <div
-              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code>function User(name) {
   this.name = name;
@@ -582,7 +582,7 @@ console.log(user instanceof Array);
             </ul>
             <br />
             <div
-              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="prototypes__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code><b>Ще один приклад:</b>
                 

@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BOM</title>
+    <link rel="stylesheet" href="../../fonts/stylesheet.css" />
+    <link rel="stylesheet" href="../../styles/styles.css" />
+    <link rel="stylesheet" href="../../styles/media.css" />
+  </head>
+  <body>
+    <header class="header background-accent center-txt basic-padding">
+      <div class="container">
+        <div class="header__div flex column gap">
+          <h1 class="header__title">BOM</h1>
+          <p class="header__description peach-veil fs15">
+            a set of objects that allows JavaScript to interact with the browser
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="main background basic-padding">
+      <section class="bom">
+        <div class="bom__container container">
+          <div class="bom__div border-bottom p15">
+            <p class="bom__description">
+              <span>BOM (Browser Object Model)</span> — це модель об'єктів
+              браузера, яка дозволяє JavaScript взаємодіяти з браузером і
+              керувати його можливостями.
+            </p>
+            <br />
+            <p class="bom__description">
+              Простіше кажучи, BOM дає JavaScript можливість:
+            </p>
+            <ul class="bom__list m-list">
+              <li>отримувати інформацію про браузер;</li>
+              <li>працювати з адресою сторінки;</li>
+              <li>відкривати та закривати вікна;</li>
+              <li>керувати історією перегляду;</li>
+              <li>отримувати інформацію про екран користувача;</li>
+              <li>встановлювати таймери.</li>
+            </ul>
+            <br />
+            <img src="../../images/dom_bom.jpg" alt="scheme" />
+          </div>
+
+          <div class="bom__div border-bottom p15">
+            <h2 class="bom__title m-b15 title-adaptation">1. Window Object</h2>
+            <p class="bom__description">
+              <span>window</span> — це глобальний об'єкт браузера, який
+              представляє відкрите вікно або вкладку браузера. Через window
+              JavaScript може взаємодіяти з браузером, отримувати доступ до
+              інших об'єктів BOM та виконувати різні дії.
+            </p>
+            <br />
+            <p class="bom__description">
+              Глобальні змінні та функції, оголошені через var і звичайні
+              Function Declaration, доступні як властивості window, а змінні,
+              оголошені через let і const на глобальному рівні, не стають
+              властивостями window.
+            </p>
+            <br />
+            <div
+              class="bom__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>var userName = "Anna";
+
+function sayHello() {
+  console.log("Hello!");
+}
+
+console.log(window.userName); // "Anna"
+window.sayHello(); // "Hello!"
+
+
+let age = 25;
+const city = "Kyiv";
+
+console.log(window.age); // undefined
+console.log(window.city); // undefined
+</code></pre>
+            </div>
+            <br />
+            <p class="bom__description">
+              Багато властивостей і методів window можна використовувати без
+              явного зазначення об'єкта.
+            </p>
+            <br />
+            <div
+              class="bom__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>// З використанням window
+window.alert("Hello!");
+window.setTimeout(function () {
+  console.log("Привіт!");
+}, 1000);
+
+// Без window
+alert("Hello!");
+setTimeout(function () {
+  console.log("Привіт!");
+}, 1000);
+</code></pre>
+            </div>
+            <br />
+            <h3 class="bom__subtitle velvet-dusk">
+              Найважливіші властивості об'єкта document:
+            </h3>
+            <br />
+            <table class="bom__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Властивість / метод</th>
+                  <th>Призначення</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>window.innerWidth</code></td>
+                  <td>Ширина внутрішньої області вікна</td>
+                </tr>
+                <tr>
+                  <td><code>window.innerHeight</code></td>
+                  <td>Висота внутрішньої області вікна</td>
+                </tr>
+                <tr>
+                  <td><code>window.outerWidth</code></td>
+                  <td>Загальна ширина вікна браузера</td>
+                </tr>
+                <tr>
+                  <td><code>window.outerHeight</code></td>
+                  <td>Загальна висота вікна браузера</td>
+                </tr>
+                <tr>
+                  <td><code>window.alert()</code></td>
+                  <td>Показує повідомлення</td>
+                </tr>
+                <tr>
+                  <td><code>window.confirm()</code></td>
+                  <td>Показує вікно підтвердження</td>
+                </tr>
+                <tr>
+                  <td><code>window.prompt()</code></td>
+                  <td>Запитує інформацію в користувача</td>
+                </tr>
+                <tr>
+                  <td><code>window.open()</code></td>
+                  <td>Відкриває нове вікно або вкладку</td>
+                </tr>
+                <tr>
+                  <td><code>window.close()</code></td>
+                  <td>Закриває вікно</td>
+                </tr>
+                <tr>
+                  <td><code>window.scrollTo()</code></td>
+                  <td>Прокручує сторінку до заданих координат</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bom__div border-bottom p15">
+            <h2 class="bom__title m-b15 title-adaptation">
+              2. Location Object
+            </h2>
+            <p class="bom__description">
+              <span>location</span> — це об'єкт, який містить інформацію про
+              поточну адресу (URL) сторінки та дозволяє керувати переходами між
+              сторінками.
+            </p>
+            <br />
+            <p class="bom__description">Через location JavaScript може:</p>
+            <ul class="bom__list m-list">
+              <li>отримувати адресу поточної сторінки;</li>
+              <li>дізнаватися про протокол і домен;</li>
+              <li>отримувати параметри URL;</li>
+              <li>переходити на інші сторінки;</li>
+              <li>перезавантажувати поточну сторінку.</li>
+            </ul>
+            <br />
+            <p class="bom__description">
+              <span>Зверни увагу: </span>location є властивістю об'єкта window.
+            </p>
+            <br />
+            <h3 class="bom__subtitle velvet-dusk center-txt">
+              Основні властивості Location
+            </h3>
+            <br />
+            <table class="bom__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Властивість</th>
+                  <th>Призначення</th>
+                  <th>Результат</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>location.href</code></td>
+                  <td>Повна адреса сторінки</td>
+                  <td>
+                    <code>https://example.com:8080/products?id=15#details</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>location.protocol</code></td>
+                  <td>Протокол</td>
+                  <td><code>https:</code></td>
+                </tr>
+                <tr>
+                  <td><code>location.hostname</code></td>
+                  <td>Ім'я домену</td>
+                  <td><code>example.com</code></td>
+                </tr>
+                <tr>
+                  <td><code>location.host</code></td>
+                  <td>Домен разом із портом</td>
+                  <td><code>example.com:8080</code></td>
+                </tr>
+                <tr>
+                  <td><code>location.port</code></td>
+                  <td>Номер порту</td>
+                  <td><code>8080</code></td>
+                </tr>
+                <tr>
+                  <td><code>location.pathname</code></td>
+                  <td>Шлях до ресурсу</td>
+                  <td><code>/products</code></td>
+                </tr>
+                <tr>
+                  <td><code>location.search</code></td>
+                  <td>Параметри запиту</td>
+                  <td><code>?id=15</code></td>
+                </tr>
+                <tr>
+                  <td><code>location.hash</code></td>
+                  <td>Частина адреси після <code>#</code></td>
+                  <td><code>#details</code></td>
+                </tr>
+                <tr>
+                  <td><code>location.origin</code></td>
+                  <td>Протокол, домен і порт</td>
+                  <td><code>https://example.com:8080</code></td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="bom__description">
+              Окрім властивостей, об'єкт location має методи.
+            </p>
+            <br />
+            <div class="bom__subdiv grid">
+              <div class="bom__box card-border border-radius p15 center-txt">
+                <h3 class="bom__subtitle velvet-dusk">location.assign(url)</h3>
+                <br />
+                <p class="bom__description">
+                  Переходить за вказаною адресою. Поточна сторінка залишається в
+                  історії браузера.
+                </p>
+              </div>
+              <div class="bom__box card-border border-radius p15 center-txt">
+                <h3 class="bom__subtitle velvet-dusk">location.replace(url)</h3>
+                <br />
+                <p class="bom__description">
+                  Переходить за новою адресою, але поточна сторінка не
+                  зберігається в історії переходів.
+                </p>
+              </div>
+              <div class="bom__box card-border border-radius p15 center-txt">
+                <h3 class="bom__subtitle velvet-dusk">location.reload()</h3>
+                <br />
+                <p class="bom__description">Перезавантажує поточну сторінку.</p>
+              </div>
+            </div>
+            <br />
+            <p class="bom__description">
+              <span>Зверни увагу:</span> властивість href можна не тільки
+              читати, а й змінювати.
+            </p>
+            <br />
+            <div
+              class="bom__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>location.href = "https://google.com";
+
+//Цей запис також виконує
+перехід на іншу сторінку
+та зберігає поточну сторінку
+в історії браузера.
+</code></pre>
+            </div>
+            <br />
+            <br />
+            <p class="bom__description">
+              Окремо варто розглянути <span>location.search.</span>
+              Вона повертає параметри, які передаються в URL після знака ?.
+            </p>
+            <br />
+            <p class="bom__description">
+              Ми можемо отримати параметри за допомогою
+              <span>URLSearchParams:</span>
+            </p>
+            <br />
+            <div
+              class="bom__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>https://example.com/products?id=15&category=phones
+
+const params = new URLSearchParams(location.search);
+
+console.log(params.get("id"));
+// "15"
+console.log(params.get("category"));
+// "phones"
+</code></pre>
+            </div>
+          </div>
+
+          <div class="bom__div border-bottom p15">
+            <h2 class="bom__title m-b15 title-adaptation">3. History Object</h2>
+            <p class="bom__description">
+              <span>history</span> — це об'єкт BOM, який дозволяє JavaScript
+              взаємодіяти з історією перегляду сторінок у поточній вкладці
+              браузера.
+            </p>
+            <br />
+            <p class="bom__description">За допомогою history можна:</p>
+            <ul class="bom__list m-list">
+              <li>повернутися на попередню сторінку;</li>
+              <li>перейти на наступну сторінку;</li>
+              <li>переміщатися на кілька кроків вперед або назад;</li>
+              <li>отримувати кількість записів в історії;</li>
+              <li>
+                додавати або змінювати записи історії без повного
+                перезавантаження сторінки.
+              </li>
+            </ul>
+            <br />
+            <p class="bom__description">
+              <span>Зверни увагу:</span> history є властивістю об'єкта window.
+            </p>
+            <br />
+            <h3 class="bom__subtitle velvet-dusk">
+              Основні властивості History
+            </h3>
+            <br />
+            <table class="bom__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Властивість</th>
+                  <th>Призначення</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>history.length</code></td>
+                  <td>Повертає кількість записів у поточній історії вкладки</td>
+                </tr>
+                <tr>
+                  <td><code>history.state</code></td>
+                  <td>Повертає дані стану поточного запису історії</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="bom__description">
+              <span>Важливо:</span> history.length не показує точну кількість
+              сторінок, які користувач відвідав за весь час. Це кількість
+              записів у поточній сесії історії вкладки.
+            </p>
+            <br />
+            <h3 class="bom__subtitle velvet-dusk">Основні методи History</h3>
+            <br />
+            <div class="bom__subdiv grid">
+              <div class="bom__box card-border border-radius p15 center-txt">
+                <h3 class="bom__subtitle velvet-dusk">history.back()</h3>
+                <br />
+                <p class="bom__description">
+                  Повертає користувача на попередню сторінку. Аналогічно
+                  натисканню кнопки «Назад» у браузері.
+                </p>
+              </div>
+              <div class="bom__box card-border border-radius p15 center-txt">
+                <h3 class="bom__subtitle velvet-dusk">history.forward()</h3>
+                <br />
+                <p class="bom__description">
+                  Переходить до наступної сторінки в історії.Аналогічно
+                  натисканню кнопки «Вперед» у браузері.
+                </p>
+              </div>
+              <div class="bom__box card-border border-radius p15 center-txt">
+                <h3 class="bom__subtitle velvet-dusk">history.go()</h3>
+                <br />
+                <p class="bom__description">
+                  Дозволяє переміщатися на певну кількість записів вперед або
+                  назад.
+                </p>
+                <br />
+                <span>Запам'ятай:</span>
+                <ul class="bom__list list">
+                  <li>від'ємне число — назад;</li>
+                  <li>додатне число — вперед;</li>
+                  <li>0 — перезавантаження.</li>
+                </ul>
+              </div>
+              <div class="bom__box card-border border-radius p15 center-txt">
+                <h3 class="bom__subtitle velvet-dusk">history.pushState()</h3>
+                <br />
+                <p class="bom__description">
+                  Додає новий запис до історії браузера, не перезавантажуючи
+                  сторінку.
+                </p>
+              </div>
+              <div class="bom__box card-border border-radius p15 center-txt">
+                <h3 class="bom__subtitle velvet-dusk">
+                  history.replaceState()
+                </h3>
+                <br />
+                <p class="bom__description">
+                  Замінює поточний запис історії, не створюючи нового.
+                </p>
+              </div>
+            </div>
+            <br />
+            <p class="bom__description">
+              <span>Важливо:</span> pushState() і replaceState() самі по собі не
+              змінюють вміст HTML-сторінки. Для цього потрібно окремо
+              використовувати JavaScript. Також браузер не дозволяє через ці
+              методи переходити на довільні адреси іншого домену.
+            </p>
+          </div>
+
+          <div class="bom__div border-bottom p15">
+            <h2 class="bom__title m-b15 title-adaptation">
+              4. Navigator Object
+            </h2>
+            <p class="bom__description">
+              <span>navigator</span> — це об'єкт BOM, який надає інформацію про
+              браузер, середовище користувача та деякі можливості пристрою.
+            </p>
+            <br />
+            <p class="bom__description">
+              За допомогою navigator JavaScript може:
+            </p>
+            <ul class="bom__list m-list">
+              <li>отримувати інформацію про браузер;</li>
+              <li>визначати мову браузера;</li>
+              <li>перевіряти наявність підключення до мережі;</li>
+              <li>отримувати інформацію про платформу;</li>
+              <li>взаємодіяти з деякими можливостями пристрою.</li>
+            </ul>
+            <br />
+            <p class="bom__description">
+              <span>Зверни увагу:</span> navigator є властивістю об'єкта window.
+            </p>
+            <br />
+            <h3 class="bom__subtitle velvet-dusk">
+              Основні властивості Navigator
+            </h3>
+            <br />
+            <table class="bom__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Властивість</th>
+                  <th>Призначення</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>navigator.userAgent</code></td>
+                  <td>Рядок з інформацією про браузер і середовище</td>
+                </tr>
+                <tr>
+                  <td><code>navigator.language</code></td>
+                  <td>Основна мова браузера</td>
+                </tr>
+                <tr>
+                  <td><code>navigator.languages</code></td>
+                  <td>Список бажаних мов користувача</td>
+                </tr>
+                <tr>
+                  <td><code>navigator.platform</code></td>
+                  <td>Інформація про платформу</td>
+                </tr>
+                <tr>
+                  <td><code>navigator.onLine</code></td>
+                  <td>Показує стан мережевого підключення</td>
+                </tr>
+                <tr>
+                  <td><code>navigator.cookieEnabled</code></td>
+                  <td>Перевіряє, чи ввімкнені cookies</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <h3 class="bom__subtitle velvet-dusk">Основні методи Navigator</h3>
+            <br />
+            <div class="bom__subdiv-2 grid">
+              <div class="bom__box card-border border-radius p15 center-txt">
+                <h3 class="bom__subtitle velvet-dusk">
+                  navigator.geolocation.getCurrentPosition()
+                </h3>
+                <br />
+                <p class="bom__description">
+                  Отримання географічного місцезнаходження користувача.
+                </p>
+              </div>
+              <div class="bom__box card-border border-radius p15 center-txt">
+                <h3 class="bom__subtitle velvet-dusk">
+                  navigator.clipboard.writeText()
+                </h3>
+                <br />
+                <p class="bom__description">Копіює текст у буфер обміну</p>
+              </div>
+              <div class="bom__box card-border border-radius p15 center-txt">
+                <h3 class="bom__subtitle velvet-dusk">
+                  navigator.clipboard.readText()
+                </h3>
+                <br />
+                <p class="bom__description">
+                  Читає текст із буфера обміну за наявності дозволу
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bom__div border-bottom p15">
+            <h2 class="bom__title m-b15 title-adaptation">5. Screen Object</h2>
+            <p class="bom__description">
+              <span>screen</span> — це об'єкт BOM, який надає інформацію про
+              екран пристрою, на якому відкритий браузер.
+            </p>
+            <br />
+            <p class="bom__description">За допомогою screen JavaScript може:</p>
+            <ul class="bom__list m-list">
+              <li>отримувати ширину та висоту екрана;</li>
+              <li>визначати доступну область екрана;</li>
+              <li>отримувати інформацію про глибину кольору;</li>
+              <li>визначати орієнтацію екрана.</li>
+            </ul>
+            <br />
+            <p class="bom__description">
+              <span>Зверни увагу:</span> screen є властивістю об'єкта window.
+            </p>
+            <br />
+            <h3 class="bom__subtitle velvet-dusk">
+              Основні властивості Screen
+            </h3>
+            <br />
+            <table class="bom__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Властивість</th>
+                  <th>Призначення</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>screen.width</code></td>
+                  <td>Повна ширина екрана</td>
+                </tr>
+                <tr>
+                  <td><code>screen.height</code></td>
+                  <td>Повна висота екрана</td>
+                </tr>
+                <tr>
+                  <td><code>screen.availWidth</code></td>
+                  <td>Доступна ширина екрана</td>
+                </tr>
+                <tr>
+                  <td><code>screen.availHeight</code></td>
+                  <td>Доступна висота екрана</td>
+                </tr>
+                <tr>
+                  <td><code>screen.colorDepth</code></td>
+                  <td>Глибина кольору екрана в бітах</td>
+                </tr>
+                <tr>
+                  <td><code>screen.pixelDepth</code></td>
+                  <td>Глибина кольору в бітах на піксель</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bom__div p15">
+            <h2 class="bom__title m-b15 title-adaptation">Timers (Таймери)</h2>
+            <p class="bom__description">
+              <span>Таймери</span> — це механізми JavaScript, які дозволяють
+              планувати виконання функцій через певний проміжок часу.
+            </p>
+            <br />
+            <p class="bom__description">
+              У браузері таймери доступні через об'єкт window.
+            </p>
+            <br />
+            <h3 class="bom__subtitle velvet-dusk">1. setTimeout()</h3>
+            <br />
+            <p class="bom__description">
+              <span>setTimeout()</span> — метод, який дозволяє виконати функцію
+              один раз після зазначеної затримки.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="bom__code-box fig-nectar">
+              <pre><code>setTimeout(function, delay);
+
+Де:
+- function — функція, яку потрібно виконати;
+- delay — затримка в мілісекундах.
+1000 мілісекунд = 1 секунда.
+</code></pre>
+            </div>
+            <br />
+            <div
+              class="bom__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>setTimeout(function () {
+  console.log("Hello!");
+}, 2000);
+
+//У цьому прикладі повідомлення Hello!
+з'явиться в консолі приблизно
+через 2 секунди.</code></pre>
+            </div>
+            <br />
+            <div
+              class="bom__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>console.log("Start");
+
+setTimeout(function () {
+  console.log("Middle");
+}, 2000);
+
+console.log("End");
+
+//Start
+//End
+//Middle
+
+//JavaScript не зупиняє виконання
+всієї програми, поки чекає таймер.
+Він продовжує виконувати наступний код,
+а функцію з setTimeout()
+виконує пізніше.</code></pre>
+            </div>
+            <br />
+            <h3 class="bom__subtitle velvet-dusk">2. clearTimeout()</h3>
+            <br />
+            <p class="bom__description">
+              <span>clearTimeout()</span> — метод, який скасовує виконання
+              таймера setTimeout(), якщо той ще не спрацював.
+            </p>
+            <br />
+            <div
+              class="bom__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const timer = setTimeout(function () {
+  console.log("Hello!");
+}, 3000);
+
+clearTimeout(timer);
+
+//У цьому прикладі повідомлення
+не з'явиться, оскільки ми скасували
+таймер до його виконання.</code></pre>
+            </div>
+            <br />
+            <h3 class="bom__subtitle velvet-dusk">3. setInterval()</h3>
+            <br />
+            <p class="bom__description">
+              <span>setInterval()</span> — метод, який дозволяє повторювати
+              виконання функції через задані проміжки часу.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="bom__code-box fig-nectar">
+              <pre><code>setInterval(function, delay);
+
+Де:
+- function — функція, яку потрібно повторювати;
+- delay — інтервал між запланованими
+виконаннями в мілісекундах.
+</code></pre>
+            </div>
+            <br />
+            <div
+              class="bom__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>setInterval(function () {
+  console.log("Hello!");
+}, 2000);
+
+//У цьому прикладі повідомлення Hello!
+буде повторюватися приблизно
+кожні 2 секунди.</code></pre>
+            </div>
+            <br />
+            <h3 class="bom__subtitle velvet-dusk">4. clearInterval()</h3>
+            <br />
+            <p class="bom__description">
+              <span>setInterval()</span> — метод, який зупиняє повторне
+              виконання таймера setInterval().
+            </p>
+            <br />
+            <div
+              class="bom__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const timer = setInterval(function () {
+  console.log("Hello!");
+}, 2000);
+
+clearInterval(timer);
+
+//У цьому прикладі таймер буде створений
+і відразу скасований, тому повідомлення
+не встигне з'явитися.</code></pre>
+            </div>
+            <br />
+            <p class="bom__description">
+              Зазвичай clearInterval() використовують після певної умови або дії
+              користувача.
+            </p>
+            <br />
+            <div
+              class="bom__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>let count = 0;
+
+const timer = setInterval(function () {
+  count++;
+
+  console.log(count);
+
+  if (count === 5) {
+    clearInterval(timer);
+  }
+}, 1000);
+
+//1
+  2
+  3
+  4
+  5</code></pre>
+            </div>
+            <br />
+            <p class="bom__description">
+              <span>Важливий нюанс:</span> затримка таймера не гарантує
+              виконання точно в зазначений момент. Якщо JavaScript зайнятий
+              іншими завданнями або вкладка неактивна, виконання може відбутися
+              пізніше.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

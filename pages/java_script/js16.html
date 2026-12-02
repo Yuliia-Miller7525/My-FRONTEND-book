@@ -1,0 +1,1571 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Events</title>
+    <link rel="stylesheet" href="../../fonts/stylesheet.css" />
+    <link rel="stylesheet" href="../../styles/styles.css" />
+    <link rel="stylesheet" href="../../styles/media.css" />
+  </head>
+  <body>
+    <header class="header background-accent center-txt basic-padding">
+      <div class="container">
+        <div class="header__div flex column gap">
+          <h1 class="header__title">Events</h1>
+          <p class="header__description peach-veil fs15">
+            An event is an action or occurrence that happens in the browser and
+            can be detected and handled by JavaScript.
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="main background basic-padding">
+      <section class="events">
+        <div class="events__container container">
+          <div class="events__div border-bottom p15">
+            <p class="events__description">
+              <span>Events (події)</span> — це дії або ситуації, які
+              відбуваються на вебсторінці та на які JavaScript може реагувати.
+            </p>
+            <br />
+            <p class="events__description">
+              Простіше кажучи, подія — це сигнал браузера про те, що щось
+              сталося.
+            </p>
+            <br />
+            <p class="events__description"><span>Наприклад:</span></p>
+            <ul class="events__list m-list">
+              <li>користувач натиснув кнопку;</li>
+              <li>навів курсор на елемент;</li>
+              <li>ввів текст у поле;</li>
+              <li>відправив форму;</li>
+              <li>прокрутив сторінку;</li>
+              <li>сторінка завантажилася.</li>
+            </ul>
+            <br />
+            <img
+              class="events__img"
+              src="../../images/events.png"
+              alt="schema"
+            />
+            <br />
+            <h3 class="events__subtitle velvet-dusk center-txt">
+              Основні поняття Events
+            </h3>
+            <br />
+            <div class="events__subdiv grid">
+              <div class="events__box card-border border-radius p15 center-txt">
+                <h3 class="events__subtitle velvet-dusk">Event</h3>
+                <br />
+                <p class="events__description">Подія, яка відбулася</p>
+
+                <p class="events__description">(користувач натиснув кнопку)</p>
+              </div>
+
+              <div class="events__box card-border border-radius p15 center-txt">
+                <h3 class="events__subtitle velvet-dusk">Event Listener</h3>
+                <br />
+                <p class="events__description">Слухач, який очікує на подію</p>
+
+                <p class="events__description">
+                  (JavaScript стежить за натисканням)
+                </p>
+              </div>
+
+              <div class="events__box card-border border-radius p15 center-txt">
+                <h3 class="events__subtitle velvet-dusk">Event Handler</h3>
+                <br />
+                <p class="events__description">
+                  Функція, яка виконується у відповідь на подію
+                </p>
+
+                <p class="events__description">
+                  (функція виконується після натискання.)
+                </p>
+              </div>
+            </div>
+            <br />
+            <div
+              class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code><b>HTML:</b>
+&lt;button class="button"&gt;Click me&lt;/button&gt;
+
+<b>JavaScript:</b>
+const button = document.querySelector(".button");
+
+button.addEventListener("click", function () {
+  alert("Hello!");
+});
+</code></pre>
+            </div>
+          </div>
+
+          <div class="events__div border-bottom p15">
+            <h2 class="events__title m-b15 title-adaptation">
+              Event Types (Види подій у JavaScript)
+            </h2>
+            <p class="events__description">
+              У JavaScript існує багато різних подій. Кожна з них відповідає за
+              певну дію користувача або ситуацію, яка відбувається в браузері.
+              Наприклад, натискання кнопки, введення тексту, відправлення форми
+              — це різні типи подій. Щоб було легше орієнтуватися, поділимо їх
+              на декілька основних груп.
+            </p>
+            <br />
+
+            <!-- Mouse Events -->
+            <div class="events__subdiv">
+              <h3 class="events__subtitle velvet-dusk">
+                1. Mouse Events — Події миші
+              </h3>
+              <br />
+              <p>
+                Події, які виникають під час взаємодії користувача з елементами
+                сторінки за допомогою миші.
+              </p>
+              <br />
+              <table class="events__table f-s-adaptation">
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>click</code></td>
+                    <td>Натискання та відпускання кнопки миші.</td>
+                  </tr>
+                  <tr>
+                    <td><code>dblclick</code></td>
+                    <td>Подвійне натискання.</td>
+                  </tr>
+                  <tr>
+                    <td><code>mousedown</code></td>
+                    <td>Натискання кнопки миші.</td>
+                  </tr>
+                  <tr>
+                    <td><code>mouseup</code></td>
+                    <td>Відпускання кнопки миші.</td>
+                  </tr>
+                  <tr>
+                    <td><code>mouseover</code></td>
+                    <td>
+                      Курсор наведено на елемент або його дочірній елемент.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>mouseout</code></td>
+                    <td>Курсор залишив елемент або його дочірній елемент.</td>
+                  </tr>
+                  <tr>
+                    <td><code>mouseenter</code></td>
+                    <td>Курсор увійшов у межі елемента.</td>
+                  </tr>
+                  <tr>
+                    <td><code>mouseleave</code></td>
+                    <td>Курсор залишив межі елемента.</td>
+                  </tr>
+                  <tr>
+                    <td><code>mousemove</code></td>
+                    <td>Рух курсора всередині елемента.</td>
+                  </tr>
+                  <tr>
+                    <td><code>contextmenu</code></td>
+                    <td>Відкриття контекстного меню.</td>
+                  </tr>
+                </tbody>
+              </table>
+              <br />
+              <div
+                class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+              >
+                <pre><code>const button = document.querySelector(".button");
+
+button.addEventListener("click", function () {
+  console.log("Button clicked!");
+});
+
+//коли користувач натискає кнопку,
+у консолі з'являється повідомлення.</code></pre>
+              </div>
+              <br />
+              <p>
+                <span>Важливо:</span> mouseenter та mouseleave не спрацьовують
+                повторно при переході між дочірніми елементами. На відміну від
+                них, mouseover> та mouseout реагують також на такі переходи.
+              </p>
+            </div>
+            <br />
+            <!-- Keyboard Events -->
+            <div class="events__subdiv">
+              <h3 class="events__subtitle velvet-dusk">
+                2. Keyboard Events — Події клавіатури
+              </h3>
+              <br />
+              <p>
+                Події, які виникають під час натискання та відпускання клавіш
+                клавіатури.
+              </p>
+              <br />
+              <table class="events__table">
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>keydown</code></td>
+                    <td>Клавішу натиснули.</td>
+                  </tr>
+                  <tr>
+                    <td><code>keyup</code></td>
+                    <td>Клавішу відпустили.</td>
+                  </tr>
+                </tbody>
+              </table>
+              <br />
+              <div
+                class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+              >
+                <pre><code>document.addEventListener("keydown", function (event) {
+  console.log("Pressed key:", event.key);
+});
+
+//коли користувач натискає клавішу,
+JavaScript отримує її значення
+через event.key.
+</code></pre>
+              </div>
+              <br />
+              <p>
+                <span>Важливо:</span> keydown може спрацьовувати повторно, якщо
+                утримувати клавішу. Для відстеження відпускання використовується
+                keyup.
+              </p>
+            </div>
+            <br />
+            <!-- Form Events -->
+            <div class="events__subdiv">
+              <h3 class="events__subtitle velvet-dusk">
+                3. Form Events — Події форм
+              </h3>
+              <br />
+              <p>
+                Події, які виникають під час взаємодії користувача з формами та
+                їхніми елементами.
+              </p>
+              <br />
+              <table class="events__table f-s-adaptation">
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>input</code></td>
+                    <td>Значення поля змінюється під час введення.</td>
+                  </tr>
+                  <tr>
+                    <td><code>change</code></td>
+                    <td>
+                      Значення змінено та підтверджено відповідно до типу
+                      елемента.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>submit</code></td>
+                    <td>Форма відправляється.</td>
+                  </tr>
+                  <tr>
+                    <td><code>reset</code></td>
+                    <td>Форма скидається.</td>
+                  </tr>
+                </tbody>
+              </table>
+              <br />
+              <div
+                class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+              >
+                <pre><code>const input = document.querySelector(".input");
+
+input.addEventListener("input", function (event) {
+  console.log(event.target.value);
+});
+
+//під час введення тексту в поле
+JavaScript отримує його актуальне значення.</code></pre>
+              </div>
+              <br />
+              <div
+                class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+              >
+                <pre><code>const form = document.querySelector(".form");
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  console.log("Form submitted!");
+});
+
+//preventDefault() скасовує стандартну дію браузера
+— відправлення форми зі
+стандартним перезавантаженням сторінки.</code></pre>
+              </div>
+              <br />
+              <p>
+                <span>Важливо:</span> input спрацьовує під час кожної зміни
+                значення, а change зазвичай після підтвердження зміни або втрати
+                фокусу текстовим полем.
+              </p>
+            </div>
+            <br />
+            <!-- Focus Events -->
+            <div class="events__subdiv">
+              <h3 class="events__subtitle velvet-dusk">
+                4. Focus Events — Події фокусу
+              </h3>
+              <br />
+              <p>
+                Події, які виникають, коли HTML-елемент отримує або втрачає
+                фокус. Наприклад, коли користувач переходить до поля введення.
+              </p>
+              <br />
+
+              <table class="events__table f-s-adaptation">
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>focus</code></td>
+                    <td>Елемент отримав фокус.</td>
+                  </tr>
+                  <tr>
+                    <td><code>blur</code></td>
+                    <td>Елемент втратив фокус.</td>
+                  </tr>
+                  <tr>
+                    <td><code>focusin</code></td>
+                    <td>Елемент або його нащадок отримав фокус.</td>
+                  </tr>
+                  <tr>
+                    <td><code>focusout</code></td>
+                    <td>Елемент або його нащадок втратив фокус.</td>
+                  </tr>
+                </tbody>
+              </table>
+              <br />
+              <div
+                class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+              >
+                <pre><code>const input = document.querySelector(".input");
+
+input.addEventListener("focus", function () {
+  console.log("Input focused!");
+});
+
+input.addEventListener("blur", function () {
+  console.log("Input lost focus!");
+});
+
+//перша функція спрацьовує,
+коли поле отримує фокус,
+друга — коли втрачає його.</code></pre>
+              </div>
+              <br />
+              <p>
+                <span>Важливо:</span> focus та blur не спливають (не bubble), а
+                focusin та focusout спливають.
+              </p>
+            </div>
+            <br />
+            <!-- Window Events -->
+            <div class="events__subdiv">
+              <h3 class="events__subtitle velvet-dusk">
+                5. Window Events — Події вікна браузера
+              </h3>
+              <br />
+              <p>
+                Події, які пов'язані із завантаженням сторінки, зміною розміру
+                вікна та прокручуванням.
+              </p>
+              <br />
+              <table class="events__table f-s-adaptation">
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>load</code></td>
+                    <td>Завантажено сторінку та залежні ресурси.</td>
+                  </tr>
+                  <tr>
+                    <td><code>eventsContentLoaded</code></td>
+                    <td>HTML-документ повністю розібраний браузером.</td>
+                  </tr>
+                  <tr>
+                    <td><code>resize</code></td>
+                    <td>Змінено розмір вікна браузера.</td>
+                  </tr>
+                  <tr>
+                    <td><code>scroll</code></td>
+                    <td>Прокручування сторінки.</td>
+                  </tr>
+                  <tr>
+                    <td><code>beforeunload</code></td>
+                    <td>Документ збираються залишити або перезавантажити.</td>
+                  </tr>
+                </tbody>
+              </table>
+              <br />
+              <div
+                class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+              >
+                <pre><code>window.addEventListener("resize", function () {
+  console.log("Window size changed!");
+});
+
+//коли користувач змінює розмір
+вікна браузера,
+спрацьовує подія resize.</code></pre>
+              </div>
+              <br />
+              <div
+                class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+              >
+                <pre><code>window.addEventListener("scroll", function () {
+  console.log("Page is scrolling!");
+});
+
+//подія спрацьовує під час
+прокручування сторінки.</code></pre>
+              </div>
+              <br />
+              <p>
+                <span>Важливо:</span> eventsContentLoaded та load — це різні
+                події. Перша не очікує завантаження зображень та інших залежних
+                ресурсів, а друга очікує завершення їх завантаження.
+              </p>
+            </div>
+            <br />
+            <!-- Clipboard Events -->
+            <div class="events__subdiv">
+              <h3 class="events__subtitle velvet-dusk">
+                6. Clipboard Events — Події буфера обміну
+              </h3>
+              <br />
+              <p>
+                Події, які виникають під час копіювання, вирізання та вставлення
+                інформації.
+              </p>
+              <br />
+              <table class="events__table">
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>copy</code></td>
+                    <td>Копіювання інформації.</td>
+                  </tr>
+                  <tr>
+                    <td><code>cut</code></td>
+                    <td>Вирізання інформації.</td>
+                  </tr>
+                  <tr>
+                    <td><code>paste</code></td>
+                    <td>Вставлення інформації.</td>
+                  </tr>
+                </tbody>
+              </table>
+              <br />
+              <div
+                class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+              >
+                <pre><code>const input = document.querySelector(".input");
+
+input.addEventListener("paste", function () {
+  console.log("Text pasted!");
+});
+
+//коли користувач вставляє текст
+у поле введення, спрацьовує подія paste.</code></pre>
+              </div>
+            </div>
+            <br />
+            <!-- Summary -->
+            <div class="events__subdiv">
+              <h3 class="events__subtitle velvet-dusk">Узагальнення</h3>
+              <br />
+              <p>Основні групи подій та їх призначення:</p>
+              <br />
+              <table class="events__table f-s-adaptation">
+                <thead>
+                  <tr>
+                    <th>Event Group</th>
+                    <th>Main Events</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Mouse</td>
+                    <td>
+                      <code>click</code>, <code>mouseenter</code>,
+                      <code>mouseleave</code>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Keyboard</td>
+                    <td><code>keydown</code>, <code>keyup</code></td>
+                  </tr>
+                  <tr>
+                    <td>Form</td>
+                    <td>
+                      <code>input</code>, <code>change</code>,
+                      <code>submit</code>, <code>reset</code>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Focus</td>
+                    <td><code>focus</code>, <code>blur</code></td>
+                  </tr>
+                  <tr>
+                    <td>Window</td>
+                    <td>
+                      <code>load</code>, <code>resize</code>,
+                      <code>scroll</code>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Clipboard</td>
+                    <td>
+                      <code>copy</code>, <code>cut</code>, <code>paste</code>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <br />
+              <p><span>Важливо пам'ятати:</span></p>
+              <ul class="events__list m-list">
+                <li>Кожна подія має власну назву та призначення.</li>
+                <li>
+                  Для відстеження подій найчастіше використовують
+                  <code>addEventListener()</code>.
+                </li>
+                <li>Однакові елементи можуть реагувати на різні події.</li>
+                <li>Одна подія може запускати декілька різних функцій.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="events__div border-bottom p15">
+            <h2 class="events__title m-b15 title-adaptation">
+              Event Listeners (Слухачі подій)
+            </h2>
+            <p class="events__description">
+              <span>Event Listener</span> — це механізм, який дозволяє
+              JavaScript відстежувати певну подію на HTML-елементі та запускати
+              функцію, коли ця подія відбувається.
+            </p>
+            <br />
+            <div class="events__subdiv">
+              <h3 class="events__subtitle velvet-dusk">
+                1. Метод addEventListener()
+              </h3>
+              <br />
+              <p>
+                <span>addEventListener()</span> — метод, який додає слухача
+                події до HTML-елемента. Завдяки йому можна відстежувати кліки,
+                введення тексту, натискання клавіш та багато інших подій.
+              </p>
+              <br />
+              <span>Синтаксис:</span>
+              <div class="events__code-box fig-nectar f-s-adaptation">
+                <pre><code>element.addEventListener(event, handler, options);
+
+<b>element</b> - HTML-елемент, за яким стежимо;
+<b>event</b> - назва події, яку відстежуємо;
+<b>handler</b> - функція, яка виконається після виникнення події;
+<b>options</b> - додаткові налаштування слухача (необов'язковий аргумент).
+</code></pre>
+              </div>
+              <br />
+              <div
+                class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+              >
+                <pre><code>const button = document.querySelector(".button");
+
+button.addEventListener("click", function () {
+  alert("Hello!");
+});</code></pre>
+              </div>
+              <br />
+              <h3 class="events__subtitle velvet-dusk">
+                У addEventListener() можна передавати функцію декількома
+                способами:
+              </h3>
+              <br />
+              <ol class="events__list m-list">
+                <li>
+                  Функція створюється безпосередньо всередині
+                  addEventListener().
+                </li>
+                <br />
+                <div
+                  class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+                >
+                  <pre><code>const button = document.querySelector(".button");
+
+button.addEventListener("click", function () {
+  console.log("Button clicked!");
+});</code></pre>
+                </div>
+                <br />
+                <li>
+                  Спочатку створюємо окрему функцію, а потім передаємо її назву.
+                </li>
+                <br />
+                <div
+                  class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+                >
+                  <pre><code>const button = document.querySelector(".button");
+
+function handleClick() {
+  console.log("Button clicked!");
+}
+
+button.addEventListener("click", handleClick);</code></pre>
+                </div>
+                <br />
+                <li>Використовуємо стрілкову функцію.</li>
+                <br />
+                <div
+                  class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+                >
+                  <pre><code>const button = document.querySelector(".button");
+
+button.addEventListener("click", () => {
+  console.log("Button clicked!");
+});</code></pre>
+                </div>
+              </ol>
+              <br />
+              <h3 class="events__subtitle velvet-dusk">
+                Третій аргумент options дозволяє налаштовувати поведінку
+                слухача.
+              </h3>
+              <br />
+              <ol class="events__list m-list">
+                <li>
+                  <span>capture</span> - визначає, чи спрацьовує слухач на етапі
+                  Capturing
+                </li>
+                <br />
+                <div
+                  class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+                >
+                  <pre><code>element.addEventListener(
+  "click",
+  handleClick,
+  { capture: true }
+);
+
+//Слухач реагуватиме на подію
+під час етапу Capturing.</code></pre>
+                </div>
+                <br />
+                <li>
+                  <span>once </span>- дозволяє виконати слухач лише один раз
+                </li>
+                <br />
+                <div
+                  class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+                >
+                  <pre><code>const button = document.querySelector(".button");
+
+button.addEventListener(
+  "click",
+  function () {
+    console.log("This message appears once!");
+  },
+  { once: true }
+);
+
+//У цьому випадку функція виконається лише один раз. 
+Після цього браузер автоматично видалить слухача.</code></pre>
+                </div>
+                <br />
+                <li>
+                  <span>passive</span> - повідомляє браузеру, що слухач не
+                  викликатиме preventDefault()
+                </li>
+                <br />
+                <div
+                  class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+                >
+                  <pre><code>window.addEventListener(
+  "scroll",
+  handleScroll,
+  { passive: true }
+);
+
+//Браузер знає, що цей слухач
+не намагатиметься скасувати
+стандартну дію події
+через preventDefault().</code></pre>
+                </div>
+                <br />
+                <li>
+                  <span>signal</span> - дозволяє керувати слухачем через
+                  AbortController
+                </li>
+              </ol>
+            </div>
+            <br />
+            <div class="events__subdiv">
+              <h3 class="events__subtitle velvet-dusk">
+                2. Метод removeEventListener()
+              </h3>
+              <br />
+              <p>
+                <span>removeEventListener()</span> — метод, який видаляє раніше
+                доданий слухач події. Він потрібен, коли ми більше не хочемо
+                відстежувати певну подію.
+              </p>
+              <br />
+              <span>Синтаксис:</span>
+              <div class="events__code-box fig-nectar f-s-adaptation">
+                <pre><code>element.removeEventListener(event, handler, options);
+</code></pre>
+              </div>
+              <br />
+              <div
+                class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+              >
+                <pre><code>const button = document.querySelector(".button");
+
+function handleClick() {
+  console.log("Button clicked!");
+}
+
+button.addEventListener("click", handleClick);
+
+// Видаляємо слухача
+button.removeEventListener("click", handleClick);</code></pre>
+              </div>
+              <br />
+              <p>
+                <span>Важливо:</span> щоб видалити слухача, потрібно передати ту
+                саму функцію, яка використовувалася під час його додавання.
+              </p>
+            </div>
+          </div>
+
+          <div class="events__div border-bottom p15">
+            <h2 class="events__title m-b15 title-adaptation">
+              Event Object (Об'єкт події)
+            </h2>
+            <p class="events__description">
+              <span>Event Object</span> — це об'єкт, який автоматично
+              створюється браузером під час виникнення події та містить
+              інформацію про неї.
+            </p>
+            <br />
+            <p class="events__description">
+              Простіше кажучи, коли користувач натискає кнопку, браузер не
+              просто повідомляє JavaScript про натискання, а й передає додаткову
+              інформацію:
+            </p>
+            <ul class="events__list m-list">
+              <li>яка саме подія відбулася;</li>
+              <li>з яким елементом взаємодіяв користувач;</li>
+              <li>яка клавіша була натиснута;</li>
+              <li>де знаходився курсор;</li>
+              <li>чи можна скасувати стандартну поведінку браузера.</li>
+            </ul>
+            <br />
+            <p class="events__description">
+              Об'єкт події передається у функцію-обробник як аргумент. Для нього
+              часто використовують назви <span>event або e.</span>
+            </p>
+            <br />
+            <div
+              class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const button = document.querySelector(".button");
+
+button.addEventListener("click", function (event) {
+  console.log(event);
+});</code></pre>
+            </div>
+            <br />
+            <p class="events__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ol class="events__list m-list">
+              <li>Користувач натискає кнопку.</li>
+              <li>Браузер створює об'єкт події.</li>
+              <li>Передає його у функцію-обробник.</li>
+              <li>Ми отримуємо доступ до інформації через event.</li>
+            </ol>
+            <br />
+            <h3 class="events__subtitle velvet-dusk">
+              Основні властивості Event Object
+            </h3>
+            <br />
+            <table class="events__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Властивість</th>
+                  <th>Призначення</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td><code>event.type</code></td>
+                  <td>
+                    Назва події (наприклад, <code>click</code>,
+                    <code>keydown</code>).
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>event.target</code></td>
+                  <td>Елемент, на якому фактично виникла подія.</td>
+                </tr>
+
+                <tr>
+                  <td><code>event.currentTarget</code></td>
+                  <td>Елемент, на якому зараз виконується обробник події.</td>
+                </tr>
+
+                <tr>
+                  <td><code>event.eventPhase</code></td>
+                  <td>
+                    Поточна фаза поширення події (capturing, target або
+                    bubbling).
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>event.bubbles</code></td>
+                  <td>
+                    Показує, чи може подія спливати (поширюватися від дочірнього
+                    елемента до батьківських).
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>event.cancelable</code></td>
+                  <td>Показує, чи можна скасувати стандартну дію події.</td>
+                </tr>
+
+                <tr>
+                  <td><code>event.defaultPrevented</code></td>
+                  <td>
+                    Показує, чи була скасована стандартна дія події за допомогою
+                    <code>preventDefault()</code>.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><code>event.timeStamp</code></td>
+                  <td>
+                    Час виникнення події відносно початку відліку часу для
+                    поточного документа.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="events__description">
+              event.target та event.currentTarget дуже важливо навчитися
+              розрізняти.
+            </p>
+            <br />
+            <p class="events__description">
+              <span>event.target</span> — елемент, на якому фактично виникла
+              подія.
+            </p>
+            <br />
+            <p class="events__description">
+              <span>event.currentTarget</span> — елемент, на якому
+              зареєстрований слухач, функція якого зараз виконується.
+            </p>
+            <br />
+            <div
+              class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code><b>HTML:</b>
+&lt;div class="parent"&gt;
+  &lt;button class="child"&gt;
+    Click me
+  &lt;/button&gt;
+&lt;/div&gt;
+
+<b>JavaScript:</b>
+const parent = document.querySelector(".parent");
+
+parent.addEventListener("click", function (event) {
+  console.log("Target:", event.target);
+  console.log("Current Target:", event.currentTarget);
+});
+
+
+//Якщо натиснути на кнопку:
+- event.target — буде кнопка .child;
+- event.currentTarget — буде батьківський елемент .parent.</code></pre>
+            </div>
+            <br />
+            <p class="events__description uppercase">
+              <span>Інші приклади:</span>
+            </p>
+            <br />
+            <div
+              class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code><b>event.type - повертає назву події, яка відбулася.</b>
+
+button.addEventListener("click", function (event) {
+  console.log(event.type);
+});
+
+// Результат: "click"</code></pre>
+            </div>
+            <br />
+            <div
+              class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code><b>event.bubbles - показує,
+чи підтримує подія спливання (Bubbling).</b>
+
+button.addEventListener("click", function (event) {
+  console.log(event.bubbles);
+});
+
+// Результат: true</code></pre>
+            </div>
+            <br />
+            <div
+              class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code><b>event.cancelable - показує, чи можна скасувати
+стандартну дію події за допомогою preventDefault().</b>
+
+button.addEventListener("click", function (event) {
+  console.log(event.cancelable);
+});</code></pre>
+            </div>
+            <br />
+            <div
+              class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code><b>event.defaultPrevented - показує, чи була скасована
+стандартна дія події.</b>
+
+button.addEventListener("click", function (event) {
+  event.preventDefault();
+
+  console.log(event.defaultPrevented);
+});
+
+// Результат: true</code></pre>
+            </div>
+            <br />
+            <h3 class="events__subtitle velvet-dusk">
+              Властивості для Keyboard Events
+            </h3>
+            <br />
+            <table class="events__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Властивість</th>
+                  <th>Призначення</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>event.key</code></td>
+                  <td>Назва або символ натиснутої клавіші</td>
+                </tr>
+                <tr>
+                  <td><code>event.code</code></td>
+                  <td>Фізичне позначення клавіші на клавіатурі</td>
+                </tr>
+                <tr>
+                  <td><code>event.repeat</code></td>
+                  <td>Чи утримується клавіша та повторюється подія</td>
+                </tr>
+                <tr>
+                  <td><code>event.shiftKey</code></td>
+                  <td>Чи натиснута клавіша Shift</td>
+                </tr>
+                <tr>
+                  <td><code>event.ctrlKey</code></td>
+                  <td>Чи натиснута клавіша Ctrl</td>
+                </tr>
+                <tr>
+                  <td><code>event.altKey</code></td>
+                  <td>Чи натиснута клавіша Alt</td>
+                </tr>
+                <tr>
+                  <td><code>event.metaKey</code></td>
+                  <td>Чи натиснута клавіша Meta (наприклад, Command на Mac)</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <div
+              class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>document.addEventListener("keydown", function (event) {
+  console.log("Key:", event.key);
+  console.log("Code:", event.code);
+});
+
+
+//Різниця між key та code:
+- key — символ або значення клавіші
+з урахуванням розкладки та модифікаторів.
+- code — фізичне розташування клавіші на клавіатурі.
+Наприклад, клавіша в позиції KeyA
+може повертати "a" або "ф"
+залежно від розкладки.</code></pre>
+            </div>
+            <br />
+            <div
+              class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code><b>Тут перевіряємо, чи користувач
+одночасно натиснув Ctrl та S.</b>
+
+
+document.addEventListener("keydown", function (event) {
+  if (event.ctrlKey && event.key === "s") {
+    console.log("Ctrl + S pressed!");
+  }
+});</code></pre>
+            </div>
+            <br />
+            <h3 class="events__subtitle velvet-dusk">
+              Властивості для Mouse Events
+            </h3>
+            <br />
+            <table class="events__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Властивість</th>
+                  <th>Призначення</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>event.clientX</code></td>
+                  <td>
+                    Позиція курсора по горизонталі відносно вікна браузера
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>event.clientY</code></td>
+                  <td>Позиція курсора по вертикалі відносно вікна браузера</td>
+                </tr>
+                <tr>
+                  <td><code>event.pageX</code></td>
+                  <td>Позиція курсора по горизонталі відносно документа</td>
+                </tr>
+                <tr>
+                  <td><code>event.pageY</code></td>
+                  <td>Позиція курсора по вертикалі відносно документа</td>
+                </tr>
+                <tr>
+                  <td><code>event.button</code></td>
+                  <td>Яка кнопка миші була натиснута</td>
+                </tr>
+                <tr>
+                  <td><code>event.buttons</code></td>
+                  <td>Які кнопки миші зараз натиснуті</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <div
+              class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>document.addEventListener("click", function (event) {
+  console.log("X:", event.clientX);
+  console.log("Y:", event.clientY);
+});
+
+//Після натискання миші в консолі
+з'являться координати курсора.</code></pre>
+            </div>
+            <br />
+            <h3 class="events__subtitle velvet-dusk">Методи Event Object</h3>
+            <br />
+            <div class="events__subdiv-2 grid">
+              <div class="events__box card-border border-radius p15">
+                <h3 class="events__subtitle velvet-dusk center-txt">
+                  preventDefault()
+                </h3>
+                <br />
+                <p class="events__description">
+                  Скасовує стандартну поведінку браузера для події, якщо вона
+                  підтримує скасування.
+                </p>
+                <br />
+                <div class="events__code-box fig-nectar f-s-adaptation">
+                  <pre><code>Наприклад, зазвичай після
+натискання на посилання браузер переходить на іншу сторінку.
+
+                    
+<b>HTML</b>
+&lt;a href="https://example.com" class="link"&gt;
+  Open website
+&lt;/a&gt;
+
+
+<b>JAVA SCRIPT</b>
+const link = document.querySelector(".link");
+
+link.addEventListener("click", function (event) {
+  event.preventDefault();
+
+  console.log("Navigation prevented!");
+});
+
+
+Тепер після натискання браузер не перейде за посиланням.
+</code></pre>
+                </div>
+              </div>
+
+              <div class="events__box card-border border-radius p15">
+                <h3 class="events__subtitle velvet-dusk center-txt">
+                  stopPropagation()
+                </h3>
+                <br />
+                <p class="events__description">
+                  Зупиняє подальше поширення події до інших елементів.
+                </p>
+                <br />
+                <div class="events__code-box fig-nectar f-s-adaptation">
+                  <pre><code>const parent = document.querySelector(".parent");
+const button = document.querySelector(".button");
+
+parent.addEventListener("click", function () {
+  console.log("Parent clicked!");
+});
+
+button.addEventListener("click", function (event) {
+  event.stopPropagation();
+
+  console.log("Button clicked!");
+});
+
+
+Якщо натиснути кнопку,
+виконається її обробник,
+але подія не спливатиме
+до батьківського елемента.
+</code></pre>
+                </div>
+              </div>
+
+              <div class="events__box card-border border-radius p15">
+                <h3 class="events__subtitle velvet-dusk center-txt">
+                  stopImmediatePropagation()
+                </h3>
+                <br />
+                <p class="events__description">
+                  Зупиняє не тільки подальше поширення події, а й виконання
+                  інших слухачів цієї самої події на поточному елементі, які ще
+                  не встигли виконатися.
+                </p>
+                <br />
+                <div class="events__code-box fig-nectar f-s-adaptation">
+                  <pre><code>button.addEventListener("click", function (event) {
+  event.stopImmediatePropagation();
+
+  console.log("First listener");
+});
+
+button.addEventListener("click", function () {
+  console.log("Second listener");
+});
+
+
+У цьому прикладі другий слухач не виконається.
+</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="events__div border-bottom p15">
+            <h2 class="events__title m-b15 title-adaptation">
+              Event Handler (Oбробник події)
+            </h2>
+            <p class="events__description">
+              <span>Event Handler</span> - це функція або об'єкт, який
+              виконується у відповідь на виникнення певної події.
+            </p>
+            <br />
+            <p class="events__description">
+              Простіше кажучи, Event Handler визначає, що саме повинен зробити
+              JavaScript, коли відбувається подія.
+            </p>
+            <ul class="events__list m-list">
+              <li>після натискання кнопки показати повідомлення;</li>
+              <li>після введення тексту змінити вміст сторінки;</li>
+              <li>після відправлення форми перевірити дані;</li>
+              <li>після натискання на меню відкрити або закрити його.</li>
+            </ul>
+            <br />
+            <p class="events__description">
+              Event Listener та Event Handler дуже схожі, але мають різне
+              призначення. <span>Event Listener</span> стежить за виникненням
+              події, реєструється за допомогою addEventListener() та очікує на
+              подію, а <span>Event Handler</span> виконує потрібну дію, зазвичай
+              є функцією та реагує на подію.
+            </p>
+            <br />
+            <div class="events__code-box fig-nectar f-s-adaptation">
+              <pre><code>const button = document.querySelector(".button");
+
+function handleClick() {
+  console.log("Button clicked!");
+}
+
+button.addEventListener("click", handleClick);
+
+
+У цьому прикладі:
+- addEventListener() — додає слухача;
+- "click" — подія, за якою стежимо;
+- handleClick() — функція-обробник,
+яка виконується після події.
+</code></pre>
+            </div>
+            <br />
+            <h3 class="events__subtitle velvet-dusk">
+              Способи створення Event Handlers:
+            </h3>
+            <br />
+            <ol class="events__list m-list">
+              <li>Anonymous Function — Анонімна функція</li>
+              <br />
+              <div
+                class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+              >
+                <pre><code>const button = document.querySelector(".button");
+
+button.addEventListener("click", function () {
+  console.log("Button clicked!");
+});
+
+//Підходить, коли функція потрібна
+лише для однієї конкретної події.</code></pre>
+              </div>
+              <br />
+              <li>Named Function — Іменована функція</li>
+              <br />
+              <div
+                class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+              >
+                <pre><code>const button = document.querySelector(".button");
+
+function handleClick() {
+  console.log("Button clicked!");
+}
+
+button.addEventListener("click", handleClick);
+
+
+//Підходить, коли потрібно повторно
+використовувати функцію або 
+видаляти слухача через removeEventListener().</code></pre>
+              </div>
+              <br />
+              <li>Arrow Function — Стрілкова функція</li>
+              <br />
+              <div
+                class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+              >
+                <pre><code>const button = document.querySelector(".button");
+
+button.addEventListener("click", () => {
+  console.log("Button clicked!");
+});
+
+//Компактний спосіб створення
+функції-обробника.</code></pre>
+              </div>
+            </ol>
+            <br />
+            <h3 class="events__subtitle velvet-dusk">
+              Властивість this в Event Handler
+            </h3>
+            <br />
+            <p class="events__description">
+              <span>this</span> — спеціальне ключове слово JavaScript, значення
+              якого залежить від способу виклику функції. У звичайній функції,
+              переданій безпосередньо в addEventListener(), this посилається на
+              елемент, на якому зареєстрований слухач.
+            </p>
+            <br />
+            <div
+              class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const button = document.querySelector(".button");
+
+button.addEventListener("click", function () {
+  console.log(this);
+});
+
+//Якщо натиснути кнопку,
+this посилатиметься на саму кнопку.</code></pre>
+            </div>
+            <br />
+            <div
+              class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>button.addEventListener("click", function (event) {
+  console.log(this === event.currentTarget);
+});
+
+// Результат: true</code></pre>
+            </div>
+            <br />
+            <p class="events__description">
+              У стрілкових функцій немає власного this. Вони використовують this
+              із зовнішнього контексту.У цьому випадку this не буде автоматично
+              посилатися на кнопку.
+            </p>
+            <br />
+            <div
+              class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const button = document.querySelector(".button");
+
+button.addEventListener("click", () => {
+  console.log(this);
+});</code></pre>
+            </div>
+            <br />
+            <p class="events__description">
+              До одного елемента можна додати декілька слухачів для різних
+              подій.
+            </p>
+            <br />
+            <div
+              class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const button = document.querySelector(".button");
+
+button.addEventListener("click", function () {
+  console.log("Button clicked!");
+});
+
+button.addEventListener("mouseenter", function () {
+  console.log("Mouse entered!");
+});
+
+button.addEventListener("mouseleave", function () {
+  console.log("Mouse left!");
+});
+
+//Тепер кнопка реагує на три різні події.</code></pre>
+            </div>
+            <br />
+            <p class="events__description">
+              Також можна використовувати одну функцію для декількох подій.
+            </p>
+            <br />
+            <div
+              class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const button = document.querySelector(".button");
+
+function handleEvent() {
+  console.log("Event occurred!");
+}
+
+button.addEventListener("click", handleEvent);
+button.addEventListener("mouseenter", handleEvent);
+
+//У цьому випадку одна й та сама функція
+виконується і після кліку,
+і після наведення курсора.</code></pre>
+            </div>
+          </div>
+
+          <div class="events__div border-bottom p15">
+            <h2 class="events__title m-b15 title-adaptation">
+              Event Propagation (Поширення подій)
+            </h2>
+            <p class="events__description">
+              <span>Event Propagation</span> - це процес, під час якого подія
+              проходить через DOM-дерево від батьківських елементів до цільового
+              елемента та, за певних умов, назад до батьківських елементів.
+            </p>
+            <br />
+            <p class="events__description">
+              Простіше кажучи: коли ти натискаєш на кнопку всередині div, подію
+              click можуть отримати не лише кнопка, а й батьківський div та інші
+              елементи вище в DOM-дереві.
+            </p>
+            <br />
+            <img src="../../images/event_propagation.png" alt="scheme" />
+            <br />
+            <p class="events__description">
+              За замовчуванням addEventListener() працює на фазі спливання.
+            </p>
+            <br />
+            <h3 class="events__subtitle velvet-dusk center-txt">
+              event.eventPhase — Визначення фази події
+            </h3>
+            <br />
+            <p class="events__description">
+              Властивість event.eventPhase показує, на якій фазі зараз перебуває
+              подія.
+            </p>
+            <br />
+            <table class="events__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Значення</th>
+                  <th>Константа</th>
+                  <th>Опис</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>0</code></td>
+                  <td><code>Event.NONE</code></td>
+                  <td>Подія зараз не поширюється</td>
+                </tr>
+                <tr>
+                  <td><code>1</code></td>
+                  <td><code>Event.CAPTURING_PHASE</code></td>
+                  <td>Фаза занурення</td>
+                </tr>
+                <tr>
+                  <td><code>2</code></td>
+                  <td><code>Event.AT_TARGET</code></td>
+                  <td>Фаза цілі</td>
+                </tr>
+                <tr>
+                  <td><code>3</code></td>
+                  <td><code>Event.BUBBLING_PHASE</code></td>
+                  <td>Фаза спливання</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <h3 class="events__subtitle velvet-dusk center-txt">
+              stopPropagation() — Зупинка поширення події
+            </h3>
+            <br />
+            <p class="events__description">
+              Іноді потрібно, щоб подія не переходила від дочірнього елемента до
+              батьківського. Для цього використовується метод
+              <span>stopPropagation().</span>
+            </p>
+            <br />
+            <div
+              class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const parent = document.querySelector("#parent");
+const child = document.querySelector("#child");
+
+parent.addEventListener("click", function () {
+  console.log("Parent clicked");
+});
+
+child.addEventListener("click", function (event) {
+  event.stopPropagation();
+
+  console.log("Button clicked");
+});
+
+//Результат після натискання кнопки:
+Button clicked</code></pre>
+            </div>
+            <br />
+            <p class="events__description">
+              <span>Важливо:</span> stopPropagation() не зупиняє інші обробники,
+              зареєстровані на тому самому елементі. Для цього існує
+              stopImmediatePropagation()
+            </p>
+          </div>
+
+          <div class="events__div p15">
+            <h2 class="events__title m-b15 title-adaptation">
+              Event Delegation (Делегування подій)
+            </h2>
+            <p class="events__description">
+              <span>Event Delegation</span> - це техніка JavaScript, за якої ми
+              додаємо один обробник події до батьківського елемента замість
+              того, щоб додавати окремий обробник до кожного дочірнього
+              елемента.
+            </p>
+            <br />
+            <p class="events__description">
+              Простіше кажучи: замість того, щоб налаштовувати кожну кнопку
+              окремо, ми можемо слухати кліки на спільному батьківському
+              елементі.
+            </p>
+            <br />
+            <p class="events__description">
+              Для роботи Event Delegation використовується механізм Event
+              Bubbling (спливання подій).
+            </p>
+            <br />
+            <p class="events__description">
+              Уявімо, що на сторінці є список із п'яти кнопок. Ми можемо додати
+              обробник до кожної кнопки окремо. Але якщо кнопок буде 50 або 100,
+              доведеться працювати з великою кількістю елементів. Замість того
+              щоб додавати обробники до кнопок, ми додаємо один обробник до
+              їхнього спільного батьківського елемента.
+            </p>
+            <br />
+            <div
+              class="events__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code><b>HTML</b>
+&lt;div id="button-list"&gt;
+  &lt;button>Кнопка 1&lt;/button&gt;
+  &lt;button>Кнопка 2&lt;/button&gt;
+  &lt;button>Кнопка 3&lt;/button&gt;
+&lt;/div&gt;
+
+<b>Java Script</b>
+const buttonList = document.querySelector("#button-list");
+
+buttonList.addEventListener("click", function (event) {
+  console.log("Click detected");
+});</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

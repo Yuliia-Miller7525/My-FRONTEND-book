@@ -36,7 +36,7 @@
               структуру об'єктів — дерево DOM (DOM Tree).
             </p>
             <br />
-            <img class="arrays__img" src="../../images/DOM.png" alt="schema" />
+            <img class="dom__img" src="../../images/DOM.png" alt="schema" />
             <br />
             <h3 class="dom__subtitle velvet-dusk">
               Завдяки DOM JavaScript може:
@@ -60,7 +60,7 @@
             </ol>
             <br />
             <div
-              class="dom__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="dom__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code><b>HTML</b>
 &lt;h1 id="title"&gt;Hello!&lt;/h1&gt;
@@ -92,7 +92,7 @@ title.textContent = "Hello, JavaScript!";
               У DOM існують різні типи вузлів:
             </h3>
             <br />
-            <table class="dom__table">
+            <table class="dom__table f-s-adaptation">
               <thead>
                 <tr>
                   <th>Тип вузла</th>
@@ -134,7 +134,7 @@ title.textContent = "Hello, JavaScript!";
               вузлів:
             </h3>
             <br />
-            <table class="dom__table">
+            <table class="dom__table f-s-adaptation">
               <thead>
                 <tr>
                   <th>Термін</th>
@@ -166,7 +166,7 @@ title.textContent = "Hello, JavaScript!";
             </table>
             <br />
             <div
-              class="dom__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="dom__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code><b>HTML</b>
 &lt;div&gt;
@@ -195,7 +195,7 @@ h1 та p — Siblings між собою.
             </p>
             <br />
             <div
-              class="dom__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="dom__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code>console.log(document);
 
@@ -209,7 +209,7 @@ h1 та p — Siblings між собою.
               Найважливіші властивості об'єкта document:
             </h3>
             <br />
-            <table class="dom__table">
+            <table class="dom__table f-s-adaptation">
               <thead>
                 <tr>
                   <th>Властивість</th>
@@ -252,7 +252,7 @@ h1 та p — Siblings між собою.
             <h3 class="dom__subtitle velvet-dusk">Приклади використання</h3>
             <br />
             <div
-              class="dom__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="dom__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code><b>1. Отримання HTML-елементів документа</b>
                 
@@ -272,7 +272,7 @@ console.log(body);
             </div>
             <br />
             <div
-              class="dom__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="dom__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code><b>2. Отримання та зміна заголовка сторінки</b>
                 
@@ -285,7 +285,7 @@ document.title = "My Website";
             </div>
             <br />
             <div
-              class="dom__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="dom__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code><b>3. Отримання HTML-елементів документа</b>
 
@@ -311,7 +311,7 @@ console.log(document.URL);
               Найпоширеніші методи пошуку елементів:
             </h3>
             <br />
-            <table class="dom__table">
+            <table class="dom__table f-s-adaptation">
               <thead>
                 <tr>
                   <th>Метод</th>
@@ -352,7 +352,7 @@ console.log(document.URL);
             </p>
             <br />
             <div
-              class="dom__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="dom__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code>// За ID — без символу #
 document.getElementById("title");
@@ -373,7 +373,7 @@ document.getElementsByTagName("p");
             </p>
             <br />
             <div
-              class="dom__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="dom__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code>// За ID — використовуємо #
 document.querySelector("#title");
@@ -431,7 +431,7 @@ document.querySelector("[type='text']");
               Основні властивості навігації DOM
             </h3>
             <br />
-            <table class="dom__table">
+            <table class="dom__table f-s-adaptation">
               <thead>
                 <tr>
                   <th>Властивість</th>
@@ -469,7 +469,7 @@ document.querySelector("[type='text']");
             <h3 class="dom__subtitle velvet-dusk">Приклад використання</h3>
             <br />
             <div
-              class="dom__code-box fig-nectar-bg border-radius p15 peach-veil"
+              class="dom__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
             >
               <pre><code><b>HTML</b>
 &lt;div class="container"&gt;
@@ -511,7 +511,7 @@ firstParagraph.previousElementSibling;
               Важлива відмінність: Element та Node
             </h3>
             <br />
-            <table class="dom__table">
+            <table class="dom__table f-s-adaptation">
               <thead>
                 <tr>
                   <th>Властивості</th>
@@ -543,6 +543,87 @@ firstParagraph.previousElementSibling;
               HTML-елементами часто зручніше використовувати властивості з
               Element у назві.
             </p>
+            <br />
+            <h3 class="dom__subtitle velvet-dusk">Методи навігації DOM</h3>
+            <br />
+            <div class="dom__subdiv grid">
+              <div class="dom__box card-border border-radius p15">
+                <h3 class="dom__subtitle velvet-dusk center-txt">closest()</h3>
+                <br />
+                <p class="dom__description">
+                  шукає найближчий батьківський елемент (включно із самим
+                  елементом), який відповідає заданому CSS-селектору. Повертає
+                  знайдений елемент або null, якщо збігів немає.
+                </p>
+                <br />
+                <div class="dom__code-box fig-nectar f-s-adaptation">
+                  <pre><code>// Знайти елемент
+const button = document.querySelector(".button");
+
+// Знайти найближчого предка з класом container
+const container = button.closest(".container");
+
+console.log(container);</code></pre>
+                </div>
+                <br />
+                <p class="dom__description">
+                  Метод починає пошук із самого елемента, а потім переходить до
+                  його батьківських елементів.
+                </p>
+              </div>
+
+              <div class="dom__box card-border border-radius p15">
+                <h3 class="dom__subtitle velvet-dusk center-txt">matches()</h3>
+                <br />
+                <p class="dom__description">
+                  перевіряє, чи відповідає вибраний HTML-елемент заданому
+                  CSS-селектору. Повертає true або false.
+                </p>
+                <br />
+                <div class="dom__code-box fig-nectar f-s-adaptation">
+                  <pre><code>// Знайти елемент
+const button = document.querySelector("button");
+
+// Перевірити, чи має елемент клас active
+const isActive = button.matches(".active");
+
+console.log(isActive); // true або false</code></pre>
+                </div>
+                <br />
+                <p class="dom__description">
+                  Метод не шукає інші елементи на сторінці, а перевіряє лише той
+                  елемент, на якому його викликали.
+                </p>
+              </div>
+
+              <div class="dom__box card-border border-radius p15">
+                <h3 class="dom__subtitle velvet-dusk center-txt">contains()</h3>
+                <br />
+                <p class="dom__description">
+                  перевіряє, чи містить один DOM-вузол інший вузол. Повертає
+                  true, якщо вузол знаходиться всередині іншого, або false, якщо
+                  ні.
+                </p>
+                <br />
+                <div class="dom__code-box fig-nectar f-s-adaptation">
+                  <pre><code>// Знайти батьківський елемент
+const container = document.querySelector(".container");
+
+// Знайти дочірній елемент
+const button = document.querySelector(".button");
+
+// Перевірити, чи містить контейнер кнопку
+const hasButton = container.contains(button);
+
+console.log(hasButton); // true або false</code></pre>
+                </div>
+                <br />
+                <p class="dom__description">
+                  Метод також повертає true, якщо перевіряється сам елемент,
+                  тобто елемент містить сам себе.
+                </p>
+              </div>
+            </div>
           </div>
 
           <div class="dom__div p15">
@@ -570,7 +651,7 @@ firstParagraph.previousElementSibling;
                   включно з текстом усередині вкладених елементів
                 </p>
                 <br />
-                <div class="dom__code-box fig-nectar">
+                <div class="dom__code-box fig-nectar f-s-adaptation">
                   <pre><code><b>HTML</b>
 &lt;div class="container"&gt;
   &lt;h2&gt;Привіт!&lt;/h2&gt;
@@ -603,7 +684,7 @@ container.textContent = "Новий текст";
                   HTML-тегами
                 </p>
                 <br />
-                <div class="dom__code-box fig-nectar">
+                <div class="dom__code-box fig-nectar f-s-adaptation">
                   <pre><code>const container = document.querySelector(".container");
 
 // Отримати HTML-вміст
@@ -631,7 +712,7 @@ container.innerHTML =
                 </p>
                 <br />
                 <span>Синтаксис:</span>
-                <div class="dom__code-box fig-nectar">
+                <div class="dom__code-box fig-nectar f-s-adaptation">
                   <pre><code>const container = document.querySelector(".container");
 
 // Отримати видимий текст
@@ -681,7 +762,7 @@ container.innerText = "Новий текст";
                 дозволяє отримати значення певного атрибута HTML-елемента.
               </p>
               <br />
-              <div class="dom__code-box fig-nectar">
+              <div class="dom__code-box fig-nectar f-s-adaptation">
                 <pre><code>&lt;img src="photo.jpg" alt="Фото"&gt;
 
 // Отримати значення атрибута
@@ -706,7 +787,7 @@ console.log(image.getAttribute("alt"));
                 якщо його ще немає.
               </p>
               <br />
-              <div class="dom__code-box fig-nectar">
+              <div class="dom__code-box fig-nectar f-s-adaptation">
                 <pre><code>const image = document.querySelector("img");
 
 // Змінити значення атрибута
@@ -727,13 +808,38 @@ image.setAttribute("title", "Моє фото");
                 дозволяє видалити певний атрибут HTML-елемента.
               </p>
               <br />
-              <div class="dom__code-box fig-nectar">
+              <div class="dom__code-box fig-nectar f-s-adaptation">
                 <pre><code>const image = document.querySelector("img");
 
 // Видалити атрибут
 image.removeAttribute("alt");
 </code></pre>
               </div>
+            </div>
+
+            <div class="dom__box card-border border-radius p15">
+              <h3 class="dom__subtitle velvet-dusk center-txt">
+                hasAttribute()
+              </h3>
+              <br />
+              <p class="dom__description">
+                перевіряє, чи має HTML-елемент певний атрибут. Повертає true,
+                якщо атрибут існує, або false, якщо його немає.
+              </p>
+              <br />
+              <div class="dom__code-box fig-nectar f-s-adaptation">
+                <pre><code>// Знайти елемент
+const button = document.querySelector("button");
+
+// Перевірити наявність атрибута
+const hasDisabled = button.hasAttribute("disabled");
+
+console.log(hasDisabled); // true або false</code></pre>
+              </div>
+              <br />
+              <p class="dom__description">
+                Метод перевіряє саме наявність атрибута, а не його значення.
+              </p>
             </div>
           </div>
           <br />
@@ -763,7 +869,7 @@ image.removeAttribute("alt");
                 дозволяє додати один або декілька CSS-класів до HTML-елемента.
               </p>
               <br />
-              <div class="dom__code-box fig-nectar">
+              <div class="dom__code-box fig-nectar f-s-adaptation">
                 <pre><code>const box = document.querySelector(".box");
 
 // Додати клас
@@ -784,7 +890,7 @@ box.classList.add("active", "visible");
                 дозволяє видалити один або декілька CSS-класів з HTML-елемента.
               </p>
               <br />
-              <div class="dom__code-box fig-nectar">
+              <div class="dom__code-box fig-nectar f-s-adaptation">
                 <pre><code>const box = document.querySelector(".box");
 
 // Видалити клас
@@ -806,7 +912,7 @@ box.classList.remove("active", "visible");
                 присутній.
               </p>
               <br />
-              <div class="dom__code-box fig-nectar">
+              <div class="dom__code-box fig-nectar f-s-adaptation">
                 <pre><code>const box = document.querySelector(".box");
 
 // Перемикання класу
@@ -825,7 +931,7 @@ box.classList.toggle("active");
                 або false.
               </p>
               <br />
-              <div class="dom__code-box fig-nectar">
+              <div class="dom__code-box fig-nectar f-s-adaptation">
                 <pre><code>const box = document.querySelector(".box");
 
 // Перевірити наявність класу
@@ -833,6 +939,30 @@ console.log(box.classList.contains("active"));
 // true або false
 </code></pre>
               </div>
+            </div>
+
+            <div class="dom__box card-border border-radius p15">
+              <h3 class="dom__subtitle velvet-dusk center-txt">
+                classList.replace()
+              </h3>
+              <br />
+              <p class="dom__description">
+                замінює один CSS-клас іншим у списку класів HTML-елемента.
+              </p>
+              <br />
+              <div class="dom__code-box fig-nectar f-s-adaptation">
+                <pre><code>// Знайти елемент
+const box = document.querySelector(".box");
+
+// Замінити клас
+box.classList.replace("old-class", "new-class");</code></pre>
+              </div>
+              <br />
+              <p class="dom__description">
+                Перший аргумент — клас, який потрібно замінити. Другий аргумент
+                — новий клас, який потрібно додати. Якщо старого класу немає,
+                заміна не відбувається.
+              </p>
             </div>
           </div>
           <br />
@@ -862,7 +992,7 @@ console.log(box.classList.contains("active"));
                 безпосередньо через JavaScript.
               </p>
               <br />
-              <div class="dom__code-box fig-nectar">
+              <div class="dom__code-box fig-nectar f-s-adaptation">
                 <pre><code>&lt;div class="box"&gt;Привіт!&lt;/div&gt;
 
 const box = document.querySelector(".box");
@@ -921,7 +1051,7 @@ box.style.color = "";
                 дозволяє створити новий HTML-елемент за допомогою JavaScript.
               </p>
               <br />
-              <div class="dom__code-box fig-nectar">
+              <div class="dom__code-box fig-nectar f-s-adaptation">
                 <pre><code>// Створити новий елемент
 const newParagraph = document.createElement("p");
 
@@ -937,6 +1067,26 @@ newParagraph.textContent = "Новий абзац";
             </div>
 
             <div class="dom__box card-border border-radius p15">
+              <h3 class="dom__subtitle velvet-dusk center-txt">
+                createTextNode()
+              </h3>
+              <br />
+              <p class="dom__description">
+                дозволяє створити текстовий вузол (Text Node), який можна додати
+                до HTML-елемента.
+              </p>
+              <br />
+              <div class="dom__code-box fig-nectar f-s-adaptation">
+                <pre><code>// Створити текстовий вузол
+const text = document.createTextNode("Привіт, світе!");
+
+// Додати текст до елемента
+const paragraph = document.createElement("p");
+paragraph.append(text);</code></pre>
+              </div>
+            </div>
+
+            <div class="dom__box card-border border-radius p15">
               <h3 class="dom__subtitle velvet-dusk center-txt">append()</h3>
               <br />
               <p class="dom__description">
@@ -944,7 +1094,7 @@ newParagraph.textContent = "Новий абзац";
                 вмісту батьківського елемента.
               </p>
               <br />
-              <div class="dom__code-box fig-nectar">
+              <div class="dom__code-box fig-nectar f-s-adaptation">
                 <pre><code>const container = document.querySelector(".container");
 
 const paragraph = document.createElement("p");
@@ -964,7 +1114,7 @@ container.append(paragraph);
                 початок вмісту батьківського елемента.
               </p>
               <br />
-              <div class="dom__code-box fig-nectar">
+              <div class="dom__code-box fig-nectar f-s-adaptation">
                 <pre><code>const container = document.querySelector(".container");
 
 const paragraph = document.createElement("p");
@@ -974,6 +1124,130 @@ paragraph.textContent = "Новий абзац";
 container.prepend(paragraph);
 </code></pre>
               </div>
+            </div>
+
+            <div class="dom__box card-border border-radius p15">
+              <h3 class="dom__subtitle velvet-dusk center-txt">before()</h3>
+              <br />
+              <p class="dom__description">
+                додає один або декілька елементів або текстових вузлів перед
+                вибраним елементом.
+              </p>
+              <br />
+              <div class="dom__code-box fig-nectar f-s-adaptation">
+                <pre><code>// Знайти елемент
+const paragraph = document.querySelector(".paragraph");
+
+// Створити новий елемент
+const heading = document.createElement("h2");
+heading.textContent = "Новий заголовок";
+
+// Додати заголовок перед абзацом
+paragraph.before(heading);</code></pre>
+              </div>
+            </div>
+
+            <div class="dom__box card-border border-radius p15">
+              <h3 class="dom__subtitle velvet-dusk center-txt">after()</h3>
+              <br />
+              <p class="dom__description">
+                додає один або декілька елементів або текстових вузлів після
+                вибраного елемента.
+              </p>
+              <br />
+              <div class="dom__code-box fig-nectar f-s-adaptation">
+                <pre><code>// Знайти елемент
+const paragraph = document.querySelector(".paragraph");
+
+// Створити новий елемент
+const newParagraph = document.createElement("p");
+newParagraph.textContent = "Наступний абзац";
+
+// Додати абзац після вибраного елемента
+paragraph.after(newParagraph);</code></pre>
+              </div>
+            </div>
+
+            <div class="dom__box card-border border-radius p15">
+              <h3 class="dom__subtitle velvet-dusk center-txt">
+                insertAdjacentElement()
+              </h3>
+              <br />
+              <p class="dom__description">
+                додає готовий HTML-елемент у певну позицію відносно вибраного
+                елемента.
+              </p>
+              <br />
+              <div class="dom__code-box fig-nectar f-s-adaptation">
+                <pre><code>// Знайти елемент
+const container = document.querySelector(".container");
+
+// Створити новий елемент
+const heading = document.createElement("h2");
+heading.textContent = "Новий заголовок";
+
+// Додати елемент перед контейнером
+container.insertAdjacentElement("beforebegin", heading);</code></pre>
+              </div>
+              <br />
+              <p class="dom__description">Доступні чотири позиції:</p>
+              <div class="dom__code-box fig-nectar f-s-adaptation">
+                <pre><code>"beforebegin"  // Перед елементом
+"afterbegin"   // На початку елемента
+"beforeend"    // У кінці елемента
+"afterend"     // Після елемента</code></pre>
+              </div>
+            </div>
+
+            <div class="dom__box card-border border-radius p15">
+              <h3 class="dom__subtitle velvet-dusk center-txt">
+                insertAdjacentHTML()
+              </h3>
+              <br />
+              <p class="dom__description">
+                вставляє HTML-код у певну позицію відносно вибраного елемента.
+              </p>
+              <br />
+              <div class="dom__code-box fig-nectar f-s-adaptation">
+                <pre><code>// Знайти елемент
+const container = document.querySelector(".container");
+
+// Вставити HTML-код на початок контейнера
+container.insertAdjacentHTML(
+  "afterbegin",
+  "&lt;h2&gt;Новий заголовок&lt;/h2&gt;"
+);</code></pre>
+              </div>
+              <br />
+              <p class="dom__description">
+                Використовує ті самі чотири позиції, що й
+                insertAdjacentElement().
+              </p>
+            </div>
+
+            <div class="dom__box card-border border-radius p15">
+              <h3 class="dom__subtitle velvet-dusk center-txt">cloneNode()</h3>
+              <br />
+              <p class="dom__description">
+                створює копію вибраного HTML-елемента.
+              </p>
+              <br />
+              <div class="dom__code-box fig-nectar f-s-adaptation">
+                <pre><code>// Знайти елемент
+const original = document.querySelector(".card");
+
+// Створити копію елемента
+const clone = original.cloneNode(true);
+
+// Додати копію до контейнера
+const container = document.querySelector(".container");
+container.append(clone);</code></pre>
+              </div>
+              <br />
+              <p class="dom__description">
+                true — копіює елемент разом із його дочірніми вузлами. false —
+                копіює лише сам елемент без дочірніх вузлів.
+              </p>
             </div>
           </div>
           <br />
@@ -993,6 +1267,11 @@ container.prepend(paragraph);
               <span>append()</span> та <span>prepend()</span> можуть додавати як
               HTML-елементи, так і звичайний текст.
             </li>
+            <li>
+              insertAdjacentHTML() вставляє HTML-розмітку, а не створює
+              текстовий вузол. Не використовуй його для неперевірених даних
+              користувача.
+            </li>
           </ol>
 
           <br />
@@ -1009,7 +1288,7 @@ container.prepend(paragraph);
                 дозволяє видалити HTML-елемент безпосередньо з DOM.
               </p>
               <br />
-              <div class="dom__code-box fig-nectar">
+              <div class="dom__code-box fig-nectar f-s-adaptation">
                 <pre><code>const paragraph = document.querySelector("p");
 
 // Видалити елемент
@@ -1027,7 +1306,7 @@ paragraph.remove();
                 дозволяє замінити HTML-елемент іншим елементом або текстом.
               </p>
               <br />
-              <div class="dom__code-box fig-nectar">
+              <div class="dom__code-box fig-nectar f-s-adaptation">
                 <pre><code>const oldParagraph = document.querySelector("p");
 
 // Створити новий елемент
@@ -1050,7 +1329,7 @@ oldParagraph.replaceWith(newParagraph);
                 їх новими елементами або текстом.
               </p>
               <br />
-              <div class="dom__code-box fig-nectar">
+              <div class="dom__code-box fig-nectar f-s-adaptation">
                 <pre><code>const container = document.querySelector(".container");
 
 const newParagraph = document.createElement("p");
@@ -1093,7 +1372,7 @@ container.replaceChildren(newParagraph);
                 завантажив та обробив HTML-документ, побудувавши DOM-дерево.
               </p>
               <br />
-              <div class="dom__code-box fig-nectar">
+              <div class="dom__code-box fig-nectar f-s-adaptation">
                 <pre><code>document.addEventListener("DOMContentLoaded", function () {
 
   // Код виконається після побудови DOM
