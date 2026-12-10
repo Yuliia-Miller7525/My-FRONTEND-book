@@ -1,0 +1,1522 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>npm</title>
+    <link rel="stylesheet" href="../../fonts/stylesheet.css" />
+    <link rel="stylesheet" href="../../styles/styles.css" />
+    <link rel="stylesheet" href="../../styles/media.css" />
+  </head>
+  <body>
+    <header class="header background-accent center-txt basic-padding">
+      <div class="container header__container">
+        <div class="header__div flex column gap">
+          <h1 class="header__title">npm</h1>
+          <p class="header__description peach-veil fs15">
+            a tool for installing and managing project dependencies
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="background basic-padding">
+      <section class="npm">
+        <div class="container npm__container">
+          <div class="npm__div border-bottom p15">
+            <h2 class="npm__title m-b15 title-adaptation">
+              npm Basics (Основи npm)
+            </h2>
+
+            <h3 class="npm__subtitle velvet-dusk">
+              1. What is npm (Що таке npm)?
+            </h3>
+            <br />
+            <p class="npm__description">
+              <span>npm (Node Package Manager)</span> — це менеджер пакетів для
+              JavaScript, який дозволяє встановлювати, оновлювати, видаляти та
+              керувати пакетами й залежностями проєкту.
+            </p>
+            <br />
+            <p class="npm__description">
+              Простіше кажучи, npm допомагає використовувати готовий код інших
+              розробників, щоб не створювати кожну функцію або інструмент
+              самостійно.
+            </p>
+            <br />
+            <p class="npm__description">
+              <b>Для чого потрібен npm?</b>
+            </p>
+            <ul class="npm__list m-list">
+              <li>встановлювати готові бібліотеки та інструменти;</li>
+              <li>видаляти непотрібні пакети;</li>
+              <li>оновлювати пакети до новіших версій;</li>
+              <li>керувати залежностями проєкту;</li>
+              <li>запускати команди та скрипти проєкту;</li>
+              <li>зберігати інформацію про встановлені пакети.</li>
+            </ul>
+            <br />
+            <p class="npm__description">
+              <span>npm Registry</span> — це онлайн-реєстр, у якому розробники
+              публікують свої пакети. Коли ми встановлюємо пакет, npm знаходить
+              його в реєстрі, завантажує та додає до нашого проєкту.
+            </p>
+            <br />
+            <p class="npm__description">
+              <span>Важливо:</span> npm не є мовою програмування або бібліотекою
+              JavaScript. Це інструмент для керування пакетами та залежностями
+              проєкту.
+            </p>
+            <br />
+
+            <h3 class="npm__subtitle velvet-dusk">
+              2. npm and Node.js (Зв'язок npm та Node.js)
+            </h3>
+            <br />
+            <p class="npm__description">
+              <span>Node.js</span> — це середовище виконання JavaScript
+              (JavaScript Runtime Environment), яке дозволяє запускати
+              JavaScript-код поза браузером.
+            </p>
+            <br />
+            <p class="npm__description">
+              <span>npm</span> — це менеджер пакетів, який використовується для
+              встановлення та керування пакетами в JavaScript-проєктах.
+            </p>
+            <br />
+            <p class="npm__description">
+              Node.js та npm — це різні інструменти, але вони тісно пов'язані
+              між собою. npm зазвичай встановлюється разом із Node.js.
+            </p>
+            <br />
+            <p class="npm__description">
+              <b>У чому різниця?</b>
+            </p>
+            <ul class="npm__list m-list">
+              <li>
+                <b>Node.js</b> — дозволяє виконувати JavaScript поза браузером.
+              </li>
+              <li>
+                <b>npm</b> — дозволяє встановлювати пакети, керувати
+                залежностями та запускати скрипти проєкту.
+              </li>
+            </ul>
+            <br />
+            <p class="npm__description">
+              <span>Наприклад:</span> Node.js забезпечує середовище, у якому
+              може працювати JavaScript-код, а npm допомагає встановити
+              необхідні бібліотеки для цього коду.
+            </p>
+            <br />
+            <p class="npm__description">
+              <span>Важливо:</span> Node.js може працювати без npm, але npm
+              потребує Node.js для свого виконання.
+            </p>
+            <br />
+
+            <h3 class="npm__subtitle velvet-dusk">
+              3. What is a Package (Що таке пакет)?
+            </h3>
+            <br />
+            <p class="npm__description">
+              <span>Package (Пакет)</span> — це набір файлів і коду, об'єднаних
+              в одну структуру, який може містити JavaScript-функції,
+              бібліотеки, інструменти та інші ресурси для використання в
+              проєктах.
+            </p>
+            <br />
+            <p class="npm__description">
+              Простіше кажучи, пакет — це готовий набір коду, який можна
+              встановити та використовувати у своєму проєкті.
+            </p>
+            <br />
+            <p class="npm__description">
+              <b>Приклади пакетів:</b>
+            </p>
+            <ul class="npm__list m-list">
+              <li><b>Axios</b> — для виконання HTTP-запитів;</li>
+              <li><b>Vite</b> — для запуску та збірки проєктів;</li>
+              <li><b>Sass</b> — для роботи з препроцесором CSS;</li>
+              <li>
+                <b>Lodash</b> — для використання готових допоміжних функцій.
+              </li>
+            </ul>
+            <br />
+            <p class="npm__description">
+              Пакети можуть бути створені іншими розробниками або розроблені
+              спеціально для власного проєкту.
+            </p>
+            <br />
+            <p class="npm__description">
+              Публічні пакети можна знайти в npm Registry. Після встановлення
+              пакети зазвичай зберігаються в папці <code>node_modules</code> у
+              корені проєкту.
+            </p>
+            <br />
+            <p class="npm__description">
+              <span>Важливо:</span> не кожен пакет обов'язково є бібліотекою.
+              Наприклад, пакет може містити інструменти для розробки,
+              налаштування або автоматизації завдань.
+            </p>
+            <br />
+
+            <h3 class="npm__subtitle velvet-dusk">
+              4. What is a Dependency (Що таке залежність)?
+            </h3>
+            <br />
+            <p class="npm__description">
+              <span>Dependency (Залежність)</span> — це пакет або інший
+              програмний компонент, від якого залежить робота проєкту чи його
+              окремої частини.
+            </p>
+            <br />
+            <p class="npm__description">
+              Простіше кажучи, залежність — це пакет, який потрібен проєкту для
+              виконання певних завдань або забезпечення його функціональності.
+            </p>
+            <br />
+            <p class="npm__description">
+              <span>Наприклад:</span> якщо проєкт використовує бібліотеку Axios
+              для надсилання HTTP-запитів, Axios є залежністю цього проєкту.
+            </p>
+            <br />
+            <p class="npm__description">
+              <b>Основні види залежностей:</b>
+            </p>
+            <ul class="npm__list m-list">
+              <li>
+                <b>dependencies</b> — пакети, необхідні для роботи застосунку.
+              </li>
+              <li>
+                <b>devDependencies</b> — пакети, які потрібні під час розробки,
+                тестування або збірки проєкту.
+              </li>
+              <li>
+                <b>peerDependencies</b> — пакети, які визначають сумісність із
+                певними іншими пакетами та мають надаватися проєктом, який
+                використовує цей пакет.
+              </li>
+            </ul>
+            <br />
+            <p class="npm__description">
+              <span>Важливо:</span> залежність не обов'язково є пакетом, який
+              безпосередньо використовує розробник у своєму коді. Вона також
+              може бути необхідна для роботи іншого встановленого пакета.
+            </p>
+          </div>
+
+          <div class="npm__div border-bottom p15">
+            <h2 class="npm__title m-b15 title-adaptation">
+              Project Setup (Робота з проєктом)
+            </h2>
+
+            <h3 class="npm__subtitle velvet-dusk">1. package.json</h3>
+            <br />
+            <p class="npm__description">
+              <span>package.json</span> — це основний конфігураційний файл
+              npm-проєкту, який містить інформацію про проєкт, його залежності,
+              скрипти та інші налаштування.
+            </p>
+            <br />
+            <p class="npm__description">
+              Цей файл знаходиться в кореневій папці проєкту та використовується
+              npm для керування його залежностями й командами.
+            </p>
+            <br />
+            <p class="npm__description">
+              <b>Що зберігається в package.json?</b>
+            </p>
+            <ul class="npm__list m-list">
+              <li><b>name</b> — назва проєкту;</li>
+              <li><b>version</b> — версія проєкту;</li>
+              <li><b>description</b> — короткий опис проєкту;</li>
+              <li>
+                <b>main</b> — основний файл пакета (точка входу за замовчуванням
+                для багатьох сценаріїв використання пакета);
+              </li>
+              <li>
+                <b>scripts</b> — команди для запуску різних завдань проєкту;
+              </li>
+              <li>
+                <b>dependencies</b> — залежності, необхідні для роботи
+                застосунку;
+              </li>
+              <li>
+                <b>devDependencies</b> — залежності, необхідні під час розробки.
+              </li>
+            </ul>
+            <br />
+            <p class="npm__description">
+              <b>Приклад package.json:</b>
+            </p>
+            <br />
+            <div
+              class="npm__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>{
+  "name": "my-project",
+  "version": "1.0.0",
+  "description": "My first npm project",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="npm__description">
+              <span>Важливо:</span> package.json не містить самих пакетів. Він
+              зберігає інформацію про залежності, необхідні проєкту. Самі
+              встановлені пакети зазвичай знаходяться в папці node_modules.
+            </p>
+            <br />
+
+            <h3 class="npm__subtitle velvet-dusk">2. package-lock.json</h3>
+            <br />
+            <p class="npm__description">
+              <span>package-lock.json</span> — це файл, який автоматично
+              створюється та оновлюється npm для фіксації точних версій
+              встановлених пакетів і їхніх залежностей.
+            </p>
+            <br />
+            <p class="npm__description">
+              Він допомагає забезпечити однакове встановлення залежностей на
+              різних комп'ютерах, щоб розробники працювали з узгодженими
+              версіями пакетів.
+            </p>
+            <br />
+            <p class="npm__description">
+              <b>Для чого потрібен package-lock.json?</b>
+            </p>
+            <ul class="npm__list m-list">
+              <li>фіксує точні версії встановлених пакетів;</li>
+              <li>зберігає інформацію про залежності пакетів;</li>
+              <li>допомагає відтворювати однакове середовище проєкту;</li>
+              <li>прискорює встановлення залежностей у деяких випадках.</li>
+            </ul>
+            <br />
+            <p class="npm__description">
+              <span>Важливо:</span> package-lock.json не потрібно створювати або
+              редагувати вручну. npm самостійно керує цим файлом під час
+              встановлення, видалення та оновлення пакетів.
+            </p>
+            <br />
+            <p class="npm__description">
+              Також package-lock.json зазвичай додають до Git-репозиторію, щоб
+              усі розробники та середовища збірки використовували узгоджений
+              набір залежностей.
+            </p>
+            <br />
+
+            <h3 class="npm__subtitle velvet-dusk">3. node_modules</h3>
+            <br />
+            <p class="npm__description">
+              <span>node_modules</span> — це папка, у якій npm зберігає
+              встановлені пакети та їхні залежності.
+            </p>
+            <br />
+            <p class="npm__description">
+              Коли ми встановлюємо пакет за допомогою npm, він завантажується та
+              розміщується в node_modules разом із необхідними залежностями.
+            </p>
+            <br />
+            <p class="npm__description">
+              <b>Особливості node_modules:</b>
+            </p>
+            <ul class="npm__list m-list">
+              <li>містить встановлені пакети;</li>
+              <li>може містити велику кількість вкладених залежностей;</li>
+              <li>автоматично створюється npm під час встановлення пакетів;</li>
+              <li>
+                може бути відновлена за допомогою package.json і
+                package-lock.json.
+              </li>
+            </ul>
+            <br />
+            <p class="npm__description">
+              <span>Важливо:</span> папку node_modules зазвичай не додають до
+              Git-репозиторію. Замість цього зберігають package.json і
+              package-lock.json, щоб інші розробники могли встановити необхідні
+              пакети самостійно.
+            </p>
+            <br />
+            <p class="npm__description">
+              Для цього використовується команда <code>npm install</code>, яка
+              встановлює залежності проєкту.
+            </p>
+            <br />
+
+            <h3 class="npm__subtitle velvet-dusk">4. npm init</h3>
+            <br />
+            <p class="npm__description">
+              <span>npm init</span> — це команда, яка ініціалізує npm-проєкт і
+              допомагає створити файл package.json.
+            </p>
+            <br />
+            <p class="npm__description">
+              Під час виконання команди npm послідовно запитує інформацію про
+              проєкт: назву, версію, опис та інші параметри. Після підтвердження
+              введених даних створюється package.json.
+            </p>
+            <br />
+            <p class="npm__description">
+              <b>Синтаксис:</b>
+            </p>
+            <div class="npm__code-box fig-nectar">
+              <pre><code>npm init</code></pre>
+            </div>
+            <br />
+            <p class="npm__description">
+              <b>Приклад:</b>
+            </p>
+            <br />
+            <div
+              class="npm__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>npm init
+
+// npm запропонує заповнити інформацію про проєкт
+
+package name: (my-project)
+version: (1.0.0)
+description:
+entry point: (index.js)
+...</code></pre>
+            </div>
+            <br />
+            <p class="npm__description">
+              Після заповнення та підтвердження відповідей у кореневій папці
+              проєкту з'явиться файл package.json.
+            </p>
+            <br />
+
+            <h3 class="npm__subtitle velvet-dusk">5. npm init -y</h3>
+            <br />
+            <p class="npm__description">
+              <span>npm init -y</span> — це скорочений варіант ініціалізації
+              npm-проєкту, який автоматично створює package.json зі значеннями
+              за замовчуванням, не ставлячи додаткових запитань.
+            </p>
+            <br />
+            <p class="npm__description">
+              Параметр <code>-y</code> означає автоматичне підтвердження
+              запропонованих значень (yes).
+            </p>
+            <br />
+            <p class="npm__description">
+              <b>Синтаксис:</b>
+            </p>
+            <div class="npm__code-box fig-nectar">
+              <pre><code>npm init -y</code></pre>
+            </div>
+            <br />
+            <p class="npm__description">
+              <b>Приклад:</b>
+            </p>
+            <br />
+            <div
+              class="npm__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>npm init -y
+
+// package.json створюється автоматично</code></pre>
+            </div>
+            <br />
+            <p class="npm__description">
+              <span>Коли використовувати?</span> npm init підходить, коли
+              потрібно самостійно заповнити інформацію про проєкт, а npm init -y
+              — коли достатньо стандартних значень і потрібно швидко створити
+              package.json.
+            </p>
+            <br />
+            <h3 class="npm__subtitle velvet-dusk">
+              6. Як пов'язані package.json, package-lock.json та node_modules?
+            </h3>
+            <br />
+            <p class="npm__description">
+              Ці три елементи працюють разом і забезпечують керування
+              залежностями npm-проєкту:
+            </p>
+            <ul class="npm__list m-list">
+              <li>
+                <b>package.json</b> — описує проєкт і вказує його залежності.
+              </li>
+              <li>
+                <b>package-lock.json</b> — фіксує точні версії пакетів та їхніх
+                залежностей.
+              </li>
+              <li>
+                <b>node_modules</b> — містить фактично встановлені пакети.
+              </li>
+            </ul>
+            <br />
+            <p class="npm__description">
+              <span>Отже:</span> package.json і package-lock.json зберігають
+              інформацію про залежності, а node_modules містить їхні встановлені
+              файли.
+            </p>
+          </div>
+
+          <div class="npm__div border-bottom p15">
+            <h2 class="npm__title m-b15 title-adaptation">
+              Package Management (Керування пакетами)
+            </h2>
+
+            <h3 class="npm__subtitle velvet-dusk">
+              1. Installing Packages (Встановлення пакетів)
+            </h3>
+            <br />
+            <p class="npm__description">
+              <span>Installing Packages (Встановлення пакетів)</span> — це
+              процес додавання готових пакетів до проєкту за допомогою npm.
+            </p>
+            <br />
+            <p class="npm__description">
+              Під час встановлення npm завантажує необхідний пакет із npm
+              Registry та розміщує його у папці <code>node_modules</code>.
+              Інформація про встановлений пакет також додається до відповідного
+              розділу файлу <code>package.json</code>, а точні версії фіксуються
+              у <code>package-lock.json</code>.
+            </p>
+            <br />
+            <p class="npm__description">
+              <b>Основні команди для встановлення пакетів:</b>
+            </p>
+            <br />
+            <table class="npm__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Команда</th>
+                  <th>Що робить</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>npm install</code></td>
+                  <td>Встановлює всі залежності, зазначені у package.json.</td>
+                </tr>
+                <tr>
+                  <td><code>npm install package-name</code></td>
+                  <td>
+                    Встановлює вказаний пакет і додає його до dependencies.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>npm install -D package-name</code></td>
+                  <td>
+                    Встановлює пакет як залежність для розробки
+                    (devDependencies).
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>npm install package-name@version</code></td>
+                  <td>Встановлює пакет конкретної версії.</td>
+                </tr>
+                <tr>
+                  <td><code>npm install -g package-name</code></td>
+                  <td>
+                    Встановлює пакет глобально, щоб використовувати його поза
+                    межами окремого проєкту.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="npm__description">
+              <span><code>npm i</code></span> — це скорочений запис команди
+              <code>npm install</code>. Обидва варіанти працюють однаково.
+            </p>
+            <br />
+            <p class="npm__description">
+              <b>Приклад встановлення пакета:</b>
+            </p>
+            <br />
+            <div
+              class="npm__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>npm install axios
+
+// Встановлює Axios
+// Додає його до dependencies
+// Завантажує пакет у node_modules</code></pre>
+            </div>
+            <br />
+            <p class="npm__description">
+              <b>Приклад встановлення пакета для розробки:</b>
+            </p>
+            <br />
+            <div
+              class="npm__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>npm install -D vite
+
+// Встановлює Vite
+// Додає його до devDependencies</code></pre>
+            </div>
+            <br />
+            <p class="npm__description">
+              <span>Важливо:</span> за замовчуванням команда
+              <code>npm install package-name</code> додає пакет до dependencies.
+              Параметр <code>-D</code> (або <code>--save-dev</code>) додає його
+              до devDependencies.
+            </p>
+            <br />
+
+            <h3 class="npm__subtitle velvet-dusk">
+              2. Uninstalling Packages (Видалення пакетів)
+            </h3>
+            <br />
+            <p class="npm__description">
+              <span>Uninstalling Packages (Видалення пакетів)</span> — це процес
+              видалення встановлених пакетів із проєкту за допомогою npm.
+            </p>
+            <br />
+            <p class="npm__description">
+              Під час видалення npm прибирає пакет із папки
+              <code>node_modules</code>, видаляє його з відповідного розділу
+              <code>package.json</code> та оновлює
+              <code>package-lock.json</code>.
+            </p>
+            <br />
+            <p class="npm__description">
+              <b>Основні команди для видалення пакетів:</b>
+            </p>
+            <br />
+            <table class="npm__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Команда</th>
+                  <th>Що робить</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>npm uninstall package-name</code></td>
+                  <td>Видаляє вказаний пакет із проєкту.</td>
+                </tr>
+                <tr>
+                  <td><code>npm uninstall -D package-name</code></td>
+                  <td>Видаляє пакет, встановлений як devDependency.</td>
+                </tr>
+                <tr>
+                  <td><code>npm uninstall -g package-name</code></td>
+                  <td>Видаляє глобально встановлений пакет.</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="npm__description">
+              <b>Приклад:</b>
+            </p>
+            <br />
+            <div
+              class="npm__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>npm uninstall axios
+
+// Видаляє Axios із node_modules
+// Прибирає його з package.json
+// Оновлює package-lock.json</code></pre>
+            </div>
+            <br />
+            <p class="npm__description">
+              <span>Важливо:</span> після видалення пакета його функціональність
+              більше не буде доступна через цей пакет у проєкті. Якщо інші
+              частини коду використовували його, їх також потрібно перевірити та
+              за потреби змінити.
+            </p>
+            <br />
+
+            <h3 class="npm__subtitle velvet-dusk">
+              3. Updating Packages (Оновлення пакетів)
+            </h3>
+            <br />
+            <p class="npm__description">
+              <span>Updating Packages (Оновлення пакетів)</span> — це процес
+              оновлення встановлених пакетів до новіших версій.
+            </p>
+            <br />
+            <p class="npm__description">
+              npm перевіряє доступні версії пакетів і оновлює їх відповідно до
+              обмежень версій, зазначених у <code>package.json</code>.
+            </p>
+            <br />
+            <p class="npm__description">
+              <b>Основні команди для оновлення пакетів:</b>
+            </p>
+            <br />
+            <table class="npm__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Команда</th>
+                  <th>Що робить</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>npm update</code></td>
+                  <td>
+                    Оновлює всі встановлені пакети в межах допустимих версій.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>npm update package-name</code></td>
+                  <td>
+                    Оновлює лише вказаний пакет у межах допустимих версій.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>npm outdated</code></td>
+                  <td>Показує пакети, для яких доступні новіші версії.</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="npm__description">
+              <b>Приклад:</b>
+            </p>
+            <br />
+            <div
+              class="npm__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>npm update
+
+// Перевіряє встановлені пакети
+// Оновлює їх у межах допустимих версій
+// Оновлює package-lock.json</code></pre>
+            </div>
+            <br />
+            <p class="npm__description">
+              <span>Важливо:</span> команда <code>npm update</code> не
+              обов'язково встановлює найновішу версію пакета. Вона враховує
+              діапазон версій, зазначений у package.json.
+            </p>
+            <br />
+            <p class="npm__description">
+              Наприклад, якщо у package.json зазначено <code>^1.2.0</code>, npm
+              може оновити пакет до новішої версії в межах сумісної гілки 1.x,
+              але не перейде автоматично на версію 2.x.
+            </p>
+            <br />
+            <p class="npm__description">
+              <span>Зверни увагу:</span> команда <code>npm outdated</code> лише
+              показує інформацію про доступні оновлення, але сама нічого не
+              оновлює.
+            </p>
+          </div>
+
+          <div class="npm__div border-bottom p15">
+            <h2 class="npm__title m-b15 title-adaptation">
+              Project Dependencies (Залежності проєкту)
+            </h2>
+
+            <h3 class="npm__subtitle velvet-dusk">
+              1. Types of Dependencies (Типи залежностей)
+            </h3>
+            <br />
+            <p class="npm__description">
+              <span>Dependencies (Залежності)</span> — це пакети, від яких
+              залежить робота проєкту або його окремих компонентів.
+            </p>
+            <br />
+            <p class="npm__description">
+              У npm існує декілька типів залежностей. Вони відрізняються
+              призначенням і тим, на якому етапі роботи з проєктом
+              використовуються.
+            </p>
+            <br />
+            <p class="npm__description">
+              <b>Основні типи залежностей:</b>
+            </p>
+            <br />
+            <p class="npm__description">
+              <span>1. dependencies</span> — залежності, необхідні для роботи
+              застосунку. Це пакети, функціональність яких використовується
+              безпосередньо під час виконання програми.
+            </p>
+            <br />
+            <p class="npm__description">
+              Для встановлення пакета в цю категорію використовується звичайна
+              команда:
+            </p>
+            <div class="npm__code-box fig-nectar">
+              <pre><code>npm install axios</code></pre>
+            </div>
+            <br />
+            <p class="npm__description">
+              <span>2. devDependencies</span> — залежності, необхідні під час
+              розробки проєкту, але не потрібні безпосередньо для роботи
+              готового застосунку.
+            </p>
+            <br />
+            <p class="npm__description">
+              До цієї категорії належать інструменти для збірки, тестування,
+              перевірки та форматування коду.
+            </p>
+            <br />
+            <p class="npm__description">
+              Для встановлення пакета в цю категорію використовується параметр
+              <code>-D</code> або <code>--save-dev</code>:
+            </p>
+            <br />
+            <div class="npm__code-box fig-nectar">
+              <pre><code>npm install -D vite
+npm install --save-dev eslint</code></pre>
+            </div>
+            <br />
+            <p class="npm__description">
+              <span>3. peerDependencies</span> — залежності, які вказують, що
+              пакет сумісний з іншими пакетами, наявність яких має забезпечити
+              проєкт, що його використовує.
+            </p>
+            <br />
+            <p class="npm__description">
+              Такий тип залежностей часто використовується під час створення
+              бібліотек і плагінів. Наприклад, плагін для React може вимагати
+              наявності React у проєкті користувача.
+            </p>
+            <br />
+            <p class="npm__description">
+              <b>Приклад запису в package.json:</b>
+            </p>
+            <br />
+            <div
+              class="npm__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>{
+  "peerDependencies": {
+    "react": "^18.0.0"
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="npm__description">
+              <span>4. optionalDependencies</span> — необов'язкові залежності,
+              які можуть покращувати роботу пакета або додавати додаткові
+              можливості, але не є обов'язковими для його основної роботи.
+            </p>
+            <br />
+            <p class="npm__description">
+              Якщо встановлення такої залежності завершується помилкою, npm може
+              продовжити встановлення інших пакетів.
+            </p>
+            <br />
+            <p class="npm__description">
+              <b>Приклад запису в package.json:</b>
+            </p>
+            <br />
+            <div
+              class="npm__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>{
+  "optionalDependencies": {
+    "some-package": "^1.0.0"
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="npm__description">
+              <b>Порівняння типів залежностей:</b>
+            </p>
+            <br />
+            <table class="npm__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Тип</th>
+                  <th>Для чого використовується</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>dependencies</code></td>
+                  <td>Для роботи застосунку.</td>
+                </tr>
+                <tr>
+                  <td><code>devDependencies</code></td>
+                  <td>Для розробки, тестування та збірки.</td>
+                </tr>
+                <tr>
+                  <td><code>peerDependencies</code></td>
+                  <td>
+                    Для визначення сумісності з іншими пакетами, які має надати
+                    проєкт-користувач.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>optionalDependencies</code></td>
+                  <td>Для необов'язкових можливостей пакета.</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="npm__description">
+              <span>Важливо:</span> усі ці типи залежностей описуються у файлі
+              package.json. Вони допомагають npm розуміти призначення пакетів та
+              правила їх встановлення.
+            </p>
+            <br />
+
+            <h3 class="npm__subtitle velvet-dusk">
+              2. Semantic Versioning (Семантичне версіонування)
+            </h3>
+            <br />
+            <p class="npm__description">
+              <span>Semantic Versioning (SemVer)</span> — це система нумерації
+              версій програмного забезпечення, яка допомагає зрозуміти характер
+              змін між різними версіями пакета.
+            </p>
+            <br />
+            <p class="npm__description">
+              Версія пакета зазвичай складається з трьох чисел, розділених
+              крапками:
+            </p>
+            <br />
+            <div
+              class="npm__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>MAJOR.MINOR.PATCH
+
+1.2.3</code></pre>
+            </div>
+            <br />
+            <p class="npm__description">
+              <b>Що означає кожна частина?</b>
+            </p>
+            <ul class="npm__list m-list">
+              <li>
+                <b>MAJOR (1)</b> — зміни, які порушують сумісність із
+                попередніми версіями.
+              </li>
+              <li>
+                <b>MINOR (2)</b> — додавання нової функціональності зі
+                збереженням зворотної сумісності.
+              </li>
+              <li>
+                <b>PATCH (3)</b> — виправлення помилок без порушення зворотної
+                сумісності.
+              </li>
+            </ul>
+            <br />
+            <p class="npm__description">
+              <span>Наприклад:</span> якщо пакет має версію 1.2.3, то:
+            </p>
+            <ul class="npm__list m-list">
+              <li>2.0.0 — нова основна версія з несумісними змінами;</li>
+              <li>1.3.0 — додано нову функціональність;</li>
+              <li>1.2.4 — виправлено помилки.</li>
+            </ul>
+            <br />
+            <p class="npm__description">
+              У package.json біля номерів версій пакетів часто використовуються
+              спеціальні символи. Вони визначають, які версії npm може
+              встановлювати під час оновлення залежностей.
+            </p>
+            <br />
+            <p class="npm__description">
+              <b>Основні символи версій:</b>
+            </p>
+            <br />
+            <table class="npm__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Позначення</th>
+                  <th>Що означає</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>^1.2.3</code></td>
+                  <td>
+                    Дозволяє оновлення в межах сумісної версії: від 1.2.3 до
+                    версій, менших за 2.0.0.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>~1.2.3</code></td>
+                  <td>
+                    Дозволяє оновлення PATCH: від 1.2.3 до версій, менших за
+                    1.3.0.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>1.2.3</code></td>
+                  <td>
+                    Вказує конкретну версію пакета без діапазону оновлення.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>*</code></td>
+                  <td>Дозволяє будь-яку доступну версію пакета.</td>
+                </tr>
+                <tr>
+                  <td><code>&gt;=1.2.3</code></td>
+                  <td>Дозволяє версію 1.2.3 або будь-яку новішу.</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="npm__description">
+              <b>Розглянемо приклад:</b>
+            </p>
+            <br />
+            <div
+              class="npm__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>{
+  "dependencies": {
+    "axios": "^1.2.3",
+    "lodash": "~4.17.20",
+    "dayjs": "1.11.0"
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="npm__description">У цьому прикладі:</p>
+            <ul class="npm__list m-list">
+              <li>
+                <code>axios</code> — можна встановлювати сумісні версії в межах
+                1.x.
+              </li>
+              <li>
+                <code>lodash</code> — можна встановлювати версії в межах 4.17.x,
+                починаючи з 4.17.20.
+              </li>
+              <li><code>dayjs</code> — вказана конкретна версія 1.11.0.</li>
+            </ul>
+            <br />
+            <p class="npm__description">
+              <span>Важливо:</span> символи <code>^</code> та
+              <code>~</code> визначають допустимий діапазон версій, а не
+              наказують npm негайно оновити пакет. Фактичні встановлені версії
+              фіксуються у package-lock.json.
+            </p>
+            <br />
+            <p class="npm__description">
+              <span>Особливість:</span> для версій 0.x символ <code>^</code> має
+              суворіші обмеження, оскільки початкові версії програмного
+              забезпечення можуть ще не гарантувати стабільну сумісність.
+              Наприклад, <code>^0.2.3</code> дозволяє оновлення до версій,
+              менших за <code>0.3.0</code>.
+            </p>
+          </div>
+
+          <div class="npm__div border-bottom p15">
+            <br />
+            <h2 class="npm__title m-b15 title-adaptation">
+              npm Scripts (Скрипти npm)
+            </h2>
+            <br />
+            <h3 class="npm__subtitle velvet-dusk">
+              1. What are npm Scripts (Що таке npm Scripts)?
+            </h3>
+            <br />
+            <p class="npm__description">
+              <span>npm Scripts</span> — це власні команди проєкту, які
+              зберігаються у файлі <b>package.json</b> і дозволяють запускати
+              різні завдання за допомогою npm.
+            </p>
+            <br />
+            <p class="npm__description">
+              За допомогою скриптів можна запускати проєкт, збирати його для
+              публікації, перевіряти код, запускати тести та виконувати інші
+              повторювані завдання.
+            </p>
+            <br />
+            <p class="npm__description">
+              Наприклад, замість того щоб щоразу вводити довгу команду для
+              запуску інструмента, можна створити короткий скрипт і запускати
+              його через npm.
+            </p>
+            <br />
+            <h3 class="npm__subtitle velvet-dusk">
+              2. The scripts Field (Поле scripts)
+            </h3>
+            <br />
+            <p class="npm__description">
+              Усі скрипти проєкту описуються у полі <b>scripts</b> файлу
+              <b>package.json</b>. Кожен скрипт має назву та команду, яку
+              потрібно виконати.
+            </p>
+            <br />
+            <p><b>Приклад:</b></p>
+            <br />
+            <div
+              class="npm__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>{
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="npm__description">
+              У цьому прикладі створено три скрипти:
+            </p>
+            <br />
+            <ul class="npm__list m-list">
+              <li><b>dev</b> — запускає проєкт у режимі розробки.</li>
+              <li><b>build</b> — створює готову збірку проєкту.</li>
+              <li>
+                <b>preview</b> — дозволяє переглянути готову збірку локально.
+              </li>
+            </ul>
+            <br />
+            <p class="npm__description">
+              <span>Важливо:</span> назви <b>dev</b>, <b>build</b> і
+              <b>preview</b> не є вбудованими командами npm. Це назви скриптів,
+              які розробник самостійно визначає у файлі <b>package.json</b>.
+            </p>
+            <br />
+            <h3 class="npm__subtitle velvet-dusk">
+              3. Running npm Scripts (Запуск скриптів)
+            </h3>
+            <br />
+            <p class="npm__description">
+              Щоб запустити власний скрипт, використовується команда
+              <b>npm run</b>, після якої вказується його назва.
+            </p>
+            <br />
+            <p><span>Синтаксис:</span></p>
+            <div class="npm__code-box fig-nectar">
+              <pre><code>npm run script-name</code></pre>
+            </div>
+            <br />
+            <p class="npm__description">
+              Наприклад, щоб запустити скрипт <b>dev</b>, потрібно виконати:
+            </p>
+            <br />
+            <div
+              class="npm__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>npm run dev</code></pre>
+            </div>
+            <br />
+            <p class="npm__description">
+              npm знайде скрипт <b>dev</b> у файлі <b>package.json</b> і виконає
+              команду, яка в ньому зазначена.
+            </p>
+            <br />
+            <p class="npm__description">
+              Якщо запустити <b>npm run</b> без назви скрипту, npm покаже список
+              доступних скриптів проєкту.
+            </p>
+            <br />
+            <h3 class="npm__subtitle velvet-dusk">
+              4. Common npm Scripts (Поширені скрипти)
+            </h3>
+            <br />
+            <p class="npm__description">
+              У різних проєктах можуть використовуватися різні скрипти. Проте є
+              кілька поширених назв, які часто зустрічаються у
+              JavaScript-проєктах.
+            </p>
+            <br />
+            <table class="npm__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Назва</th>
+                  <th>Для чого використовується</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>dev</b></td>
+                  <td>Запускає проєкт у режимі розробки.</td>
+                </tr>
+                <tr>
+                  <td><b>build</b></td>
+                  <td>Створює оптимізовану збірку проєкту для публікації.</td>
+                </tr>
+                <tr>
+                  <td><b>preview</b></td>
+                  <td>Запускає локальний перегляд готової збірки.</td>
+                </tr>
+                <tr>
+                  <td><b>start</b></td>
+                  <td>
+                    Запускає застосунок, зазвичай у звичайному режимі роботи.
+                  </td>
+                </tr>
+                <tr>
+                  <td><b>test</b></td>
+                  <td>Запускає автоматизовані тести.</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="npm__description">
+              Це поширені домовленості щодо назв, а не обов'язковий набір
+              скриптів. Їхнє призначення залежить від команди, яку розробник
+              вказав у <b>package.json</b>.
+            </p>
+            <br />
+            <h3 class="npm__subtitle velvet-dusk">
+              5. Special npm Commands (Особливі команди npm)
+            </h3>
+            <br />
+            <p class="npm__description">
+              Для деяких скриптів npm передбачені скорочені команди. Зокрема,
+              <b>start</b> і <b>test</b> можна запускати без слова <b>run</b>.
+            </p>
+            <br />
+            <table class="npm__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Команда</th>
+                  <th>Що робить</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>npm run dev</b></td>
+                  <td>Запускає скрипт dev.</td>
+                </tr>
+                <tr>
+                  <td><b>npm run build</b></td>
+                  <td>Запускає скрипт build.</td>
+                </tr>
+                <tr>
+                  <td><b>npm start</b></td>
+                  <td>Запускає скрипт start.</td>
+                </tr>
+                <tr>
+                  <td><b>npm test</b></td>
+                  <td>Запускає скрипт test.</td>
+                </tr>
+                <tr>
+                  <td><b>npm run</b></td>
+                  <td>Показує список доступних скриптів.</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="npm__description">
+              Для власних назв, наприклад <b>dev</b> або <b>build</b>, потрібно
+              використовувати <b>npm run</b>. Команди <b>npm start</b> і
+              <b>npm test</b> — це спеціальні скорочені форми запуску
+              відповідних скриптів.
+            </p>
+            <br />
+            <h3 class="npm__subtitle velvet-dusk">
+              6. Using npm Scripts with Node.js (Скрипти для Node.js)
+            </h3>
+            <br />
+            <p class="npm__description">
+              Скрипти можна використовувати не лише з інструментами на кшталт
+              Vite, а й для запуску звичайних JavaScript-файлів через Node.js.
+            </p>
+            <br />
+            <p><b>Приклад package.json:</b></p>
+            <br />
+            <div
+              class="npm__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>{
+  "scripts": {
+    "start": "node index.js"
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="npm__description">
+              Тепер замість команди <b>node index.js</b> можна використовувати:
+            </p>
+            <br />
+            <div
+              class="npm__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>npm start</code></pre>
+            </div>
+            <br />
+            <p class="npm__description">
+              npm виконає команду <b>node index.js</b>, зазначену у скрипті
+              <b>start</b>.
+            </p>
+            <br />
+            <h3 class="npm__subtitle velvet-dusk">
+              7. Local Packages in npm Scripts (Локальні пакети у скриптах)
+            </h3>
+            <br />
+            <p class="npm__description">
+              Коли npm запускає скрипт, він автоматично додає шлях до локальних
+              виконуваних файлів проєкту з папки <b>node_modules/.bin</b> до
+              системної змінної <b>PATH</b>.
+            </p>
+            <br />
+            <p class="npm__description">
+              Завдяки цьому можна запускати локально встановлені інструменти без
+              зазначення повного шляху та без їхнього глобального встановлення.
+            </p>
+            <br />
+            <p><b>Наприклад:</b></p>
+            <br />
+            <div
+              class="npm__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>{
+  "scripts": {
+    "dev": "vite"
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="npm__description">
+              Якщо <b>Vite</b> встановлений у проєкті, команда
+              <b>npm run dev</b> знайде його локальний виконуваний файл і
+              запустить інструмент.
+            </p>
+          </div>
+
+          <div class="npm__div p15">
+            <h2 class="npm__title m-b15 title-adaptation">
+              Корисні npm-команди (Useful npm Commands)
+            </h2>
+
+            <h3 class="npm__subtitle velvet-dusk">
+              1. Перегляд встановлених пакетів
+            </h3>
+            <br />
+
+            <table class="npm__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Команда</th>
+                  <th>Що робить</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>npm list</code></td>
+                  <td>
+                    Показує список пакетів, встановлених у поточному проєкті,
+                    включно з їхніми залежностями.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>npm list -g</code></td>
+                  <td>
+                    Показує список пакетів, встановлених глобально на
+                    комп'ютері.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>npm root</code></td>
+                  <td>
+                    Показує шлях до папки <code>node_modules</code> поточного
+                    проєкту.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>npm root -g</code></td>
+                  <td>Показує шлях до папки глобально встановлених пакетів.</td>
+                </tr>
+                <tr>
+                  <td><code>npm explain package-name</code></td>
+                  <td>
+                    Пояснює, чому певний пакет встановлений у проєкті та які
+                    залежності його використовують.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+
+            <h3 class="npm__subtitle velvet-dusk">
+              2. Перевірка пакетів та їхніх версій
+            </h3>
+            <br />
+
+            <table class="npm__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Команда</th>
+                  <th>Що робить</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>npm outdated</code></td>
+                  <td>
+                    Перевіряє, які встановлені пакети мають новіші доступні
+                    версії, та показує поточну, бажану й останню версії.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>npm audit</code></td>
+                  <td>
+                    Перевіряє залежності проєкту на відомі вразливості безпеки
+                    та показує звіт із результатами перевірки.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>npm audit fix</code></td>
+                  <td>
+                    Намагається автоматично виправити виявлені вразливості
+                    шляхом оновлення залежностей до сумісних версій.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>npm version</code></td>
+                  <td>Показує поточну версію npm.</td>
+                </tr>
+                <tr>
+                  <td><code>npm view package-name</code></td>
+                  <td>
+                    Показує інформацію про пакет у реєстрі npm, зокрема його
+                    версії та інші характеристики.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+
+            <h3 class="npm__subtitle velvet-dusk">3. Робота з кешем npm</h3>
+            <br />
+
+            <table class="npm__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Команда</th>
+                  <th>Що робить</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>npm cache</code></td>
+                  <td>Показує довідку щодо команд для роботи з кешем npm.</td>
+                </tr>
+                <tr>
+                  <td><code>npm cache verify</code></td>
+                  <td>
+                    Перевіряє цілісність даних у кеші npm та очищає непотрібні
+                    або пошкоджені записи.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>npm cache clean --force</code></td>
+                  <td>
+                    Примусово очищає кеш npm. Зазвичай це не потрібно, оскільки
+                    npm самостійно керує кешем.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+
+            <h3 class="npm__subtitle velvet-dusk">4. Налаштування npm</h3>
+            <br />
+
+            <table class="npm__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Команда</th>
+                  <th>Що робить</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>npm config list</code></td>
+                  <td>Показує поточні налаштування npm.</td>
+                </tr>
+                <tr>
+                  <td><code>npm config get registry</code></td>
+                  <td>
+                    Показує адресу реєстру, з якого npm завантажує пакети.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+
+            <h3 class="npm__subtitle velvet-dusk">5. Робота із залежностями</h3>
+            <br />
+
+            <table class="npm__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Команда</th>
+                  <th>Що робить</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>npm prune</code></td>
+                  <td>
+                    Видаляє з <code>node_modules</code> пакети, яких немає у
+                    списку залежностей проєкту.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+
+            <h3 class="npm__subtitle velvet-dusk">6. Довідка npm</h3>
+            <br />
+
+            <table class="npm__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Команда</th>
+                  <th>Що робить</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>npm help</code></td>
+                  <td>
+                    Відкриває загальну довідку npm зі списком доступних команд.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>npm help install</code></td>
+                  <td>
+                    Показує довідку про конкретну команду, у цьому випадку —
+                    <code>npm install</code>.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+
+            <h3 class="npm__subtitle velvet-dusk">
+              7. Пошук та інформація про пакети
+            </h3>
+            <br />
+
+            <table class="npm__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Команда</th>
+                  <th>Що робить</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>npm search keyword</code></td>
+                  <td>
+                    Шукає пакети в реєстрі npm за вказаними ключовими словами.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>npm pkg get name</code></td>
+                  <td>
+                    Отримує значення властивості <code>name</code> із файлу
+                    <code>package.json</code>.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

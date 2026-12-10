@@ -256,7 +256,8 @@ span {
 .events__table,
 .bom__table,
 .async__table,
-.aa__table {
+.aa__table,
+.npm__table {
   width: 100%;
   max-width: 700px;
   border-collapse: collapse;
@@ -274,7 +275,8 @@ span {
 .events__table,
 .bom__table,
 .async__table,
-.aa__table {
+.aa__table,
+.npm__table {
   text-align: left;
 }
 .operators__table th,
@@ -306,7 +308,9 @@ span {
 .async__table th,
 .async__table td,
 .aa__table th,
-.aa__table td {
+.aa__table td,
+.npm__table th,
+.npm__table td {
   padding: 5px;
   border: 1px solid #8c3c4a;
 }
@@ -324,7 +328,8 @@ span {
 .events__table th,
 .bom__table th,
 .async__table th,
-.aa__table th {
+.aa__table th,
+.npm__table th {
   background-color: #8c3c4a;
   color: #fffde5;
   font-weight: 700;
@@ -338,7 +343,8 @@ span {
   color: #fffde5;
 }
 .events__table code,
-.bom__table code {
+.bom__table code,
+.npm__table code {
   font-weight: 700;
 }
 .variables__div,
@@ -350,7 +356,8 @@ span {
 .obj_arr_common__div,
 .events__subdiv,
 .bom__subdiv,
-.async_common__div {
+.async_common__div,
+.subsection__div {
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
 }

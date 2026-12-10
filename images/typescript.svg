@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Icon: file-type-ts
+  Set: Tabler Icons
+  Author: Paweł Kuna (https://github.com/tabler/tabler-icons)
+  License: MIT (https://github.com/tabler/tabler-icons/blob/master/LICENSE)
+  Source: https://iconify.design
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 24 24"
+     width="24"
+     height="24">
+  <title>TypeScript File Icon</title>
+  <metadata>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+             xmlns:dc="http://purl.org/dc/elements/1.1/"
+             xmlns:cc="http://creativecommons.org/ns#">
+      <cc:Work rdf:about="">
+        <dc:title>TypeScript File Icon</dc:title>
+        <dc:description>A minimalist icon representing a TypeScript file, commonly used in web development and programming projects. Ideal for use in software documentation, coding tutorials, and tech-related designs.</dc:description>
+        <dc:creator>
+          <cc:Agent>
+            <dc:title>Paweł Kuna</dc:title>
+          </cc:Agent>
+        </dc:creator>
+        <dc:source>https://github.com/tabler/tabler-icons</dc:source>
+        <dc:rights>
+          <cc:Agent>
+            <dc:title>Paweł Kuna</dc:title>
+          </cc:Agent>
+        </dc:rights>
+        <cc:license rdf:resource="https://github.com/tabler/tabler-icons/blob/master/LICENSE"/>
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+        <dc:subject>
+          <rdf:Bag>
+            <rdf:li>TypeScript</rdf:li>
+            <rdf:li>TypeScript-file</rdf:li>
+            <rdf:li>programming</rdf:li>
+            <rdf:li>coding</rdf:li>
+            <rdf:li>web-development</rdf:li>
+            <rdf:li>file-icon</rdf:li>
+            <rdf:li>TS-file</rdf:li>
+            <rdf:li>software-development</rdf:li>
+            <rdf:li>tech-icon</rdf:li>
+            <rdf:li>script-file</rdf:li>
+            <rdf:li>developer-tools</rdf:li>
+            <rdf:li>programming-language</rdf:li>
+            <rdf:li>code-file</rdf:li>
+            <rdf:li>software-icon</rdf:li>
+            <rdf:li>tech-design</rdf:li>
+          </rdf:Bag>
+        </dc:subject>
+      </cc:Work>
+      <cc:License rdf:about="https://github.com/tabler/tabler-icons/blob/master/LICENSE">
+        <dc:title>MIT (MIT)</dc:title>
+      </cc:License>
+    </rdf:RDF>
+  </metadata>
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 12V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2h-1"/><path d="M14 3v4a1 1 0 0 0 1 1h4M9 20.25c0 .414.336.75.75.75H11a1 1 0 0 0 1-1v-1a1 1 0 0 0-1-1h-1a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h1.25a.75.75 0 0 1 .75.75M3.5 15h3M5 15v6"/></g>
+</svg>
