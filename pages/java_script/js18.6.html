@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AbortController</title>
+    <link rel="stylesheet" href="../../fonts/stylesheet.css" />
+    <link rel="stylesheet" href="../../styles/styles.css" />
+    <link rel="stylesheet" href="../../styles/media.css" />
+  </head>
+  <body>
+    <header class="header background-accent center-txt basic-padding">
+      <div class="container">
+        <div class="header__div flex column gap">
+          <h1 class="header__title">AbortController</h1>
+          <p class="header__description peach-veil fs15">
+            a JavaScript object that allows you to cancel asynchronous
+            operations, such as fetch requests
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="main background basic-padding">
+      <section class="abort_controller">
+        <div class="abort_controller__container container">
+          <div class="abort_controller__div border-bottom p15">
+            <br />
+            <h2 class="abort_controller__title m-b15 title-adaptation">
+              1. Навіщо скасовувати запити та що таке AbortController
+            </h2>
+            <br />
+            <p class="abort_controller__description">
+              <span>AbortController</span> — це вбудований у JavaScript об'єкт,
+              який дозволяє перервати або скасувати асинхронну операцію
+              (наприклад, HTTP-запит через <code>fetch()</code>), якщо її
+              результат уже не потрібен.
+            </p>
+            <br />
+            <p class="abort_controller__description">
+              Простими словами: це кнопка «стоп» для запиту, яка зупиняє зайву
+              роботу, коли користувач уже змінив рішення або пішов далі.
+            </p>
+            <br />
+            <h3 class="abort_controller__subtitle velvet-dusk">
+              Коли це стає у пригоді?
+            </h3>
+            <br />
+            <ul class="abort_controller__list m-list">
+              <li>
+                Користувач швидко друкує у пошуковому рядку — старий запит на
+                попередню літеру вже неактуальний і може перезаписати новіші
+                дані.
+              </li>
+              <li>
+                Користувач перемикає вкладку або фільтр і не чекає завершення
+                попереднього важкого запиту.
+              </li>
+              <li>
+                Запит занадто довго не відповідає, і ми хочемо перервати його за
+                таймаутом.
+              </li>
+            </ul>
+            <br />
+            <h3 class="abort_controller__subtitle velvet-dusk">
+              Поглиблення: як влаштована зв'язка контролера та сигналу
+            </h3>
+            <br />
+            <p class="abort_controller__description">
+              <span>Важливо:</span> сам <code>AbortController</code> не скасовує
+              запит напряму — він створює спеціальний об'єкт
+              <code>signal</code> (<code>AbortSignal</code>), який ми передаємо
+              в операцію. Коли викликається <code>controller.abort()</code>,
+              сигнал переходить у стан скасування і повідомляє операцію про
+              зупинку.
+            </p>
+            <br />
+            <p class="abort_controller__description">
+              <span>Як це працює:</span> контролер виступає як центр керування,
+              а <code>signal</code> — як канал зв'язку між ним і запитом. Щойно
+              контролер подає команду <code>abort()</code>, <code>signal</code>
+              фіксує факт скасування, і підключена операція переривається.
+            </p>
+            <br />
+            <p class="abort_controller__description">
+              <span>Навіщо це потрібно:</span> такий розділений підхід дозволяє
+              безпечно передавати лише <code>signal</code> у функцію запиту, не
+              віддаючи зовнішньому коду право самостійно викликати скасування.
+            </p>
+            <br />
+          </div>
+
+          <div class="abort_controller__div border-bottom p15">
+            <br />
+            <h2 class="abort_controller__title m-b15 title-adaptation">
+              2. Як працюють signal та abort() на практиці
+            </h2>
+            <p class="abort_controller__description">
+              <span>signal</span> — це властивість контролера, яка містить
+              об'єкт сигналу й передається в опції запиту (наприклад,
+              <code>{ signal }</code> у <code>fetch()</code>), щоб операція
+              знала, коли її потрібно зупинити.
+            </p>
+            <br />
+            <p class="abort_controller__description">
+              <span>abort()</span> — це метод контролера, який подає сигнал
+              скасування та перериває активну операцію.
+            </p>
+            <br />
+            <p class="abort_controller__description">
+              Простими словами: <code>signal</code> — це рація, яку ми даємо
+              запиту, а <code>controller.abort()</code> — натискання кнопки
+              передачі, щоб сказати «відбій, скасовуємо».
+            </p>
+            <br />
+            <h3 class="abort_controller__subtitle velvet-dusk">Синтаксис</h3>
+            <div class="abort_controller__code-box fig-nectar">
+              <pre><code>const controller = new AbortController();
+const signal = controller.signal;
+
+controller.abort();
+
+Де:
+- controller — екземпляр AbortController;
+- signal — об'єкт сигналу для передачі
+в асинхронну операцію;
+- abort() — метод, який ініціює скасування.</code></pre>
+            </div>
+            <br />
+            <h3 class="abort_controller__subtitle velvet-dusk">
+              Простий приклад скасування запиту через fetch()
+            </h3>
+            <br />
+            <p class="abort_controller__description">
+              <span>Наприклад:</span> запускаємо запит і перериваємо його
+              викликом <code>controller.abort()</code>:
+            </p>
+            <br />
+            <div
+              class="abort_controller__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const controller = new AbortController();
+
+fetch("https://jsonplaceholder.typicode.com/posts", {
+  signal: controller.signal
+})
+  .then((response) => response.json())
+  .then((data) => {
+    console.log("Дані отримано:", data);
+  })
+  .catch((error) => {
+    if (error.name === "AbortError") {
+      console.log("Запит було скасовано");
+    } else {
+      console.error("Інша помилка:", error);
+    }
+  });
+
+controller.abort();</code></pre>
+            </div>
+            <br />
+            <p class="abort_controller__description">
+              <span>Як це працює:</span> <code>fetch()</code> отримує
+              <code>controller.signal</code> і починає запит, але одразу нижче
+              викликається <code>controller.abort()</code>. Запит переривається,
+              проміс відхиляється, а в <code>.catch()</code> перевіряється
+              <code>error.name === "AbortError"</code>, щоб обробити саме
+              скасування.
+            </p>
+            <br />
+            <p class="abort_controller__description">
+              <span>Навіщо це потрібно:</span> дозволяє зупинити неактуальний
+              запит і коректно розрізнити навмисне скасування та реальну помилку
+              мережі чи сервера.
+            </p>
+            <br />
+            <p class="abort_controller__description">
+              <span>Важливо:</span> коли запит скасовується через
+              <code>abort()</code>, обіцянка відхиляється з помилкою, у якої
+              <code>error.name</code> зазвичай дорівнює
+              <code>"AbortError"</code>. Перевіряти цей параметр варто для того,
+              щоб не показувати користувачу повідомлення про збій мережі там, де
+              запит було зупинено навмисно.
+            </p>
+            <br />
+          </div>
+
+          <div class="abort_controller__div p15">
+            <br />
+            <h2 class="abort_controller__title m-b15 title-adaptation">
+              3. Таймаут запиту та скасування кількох операцій
+            </h2>
+            <p class="abort_controller__description">
+              Один і той самий <code>signal</code> можна використати одразу для
+              кількох запитів або поєднати з таймером, щоб автоматично скасувати
+              запит, якщо сервер відповідає надто довго.
+            </p>
+            <br />
+            <p class="abort_controller__description">
+              Простими словами: замість того щоб чекати на завислий запит вічно,
+              ми ставимо «будильник» — якщо відповідь не прийшла за відведений
+              час, запит скасовується.
+            </p>
+            <br />
+            <h3 class="abort_controller__subtitle velvet-dusk">
+              Простий приклад таймауту через setTimeout
+            </h3>
+            <br />
+            <p class="abort_controller__description">
+              <span>Наприклад:</span> якщо запит триває довше 3 секунд,
+              викликаємо <code>controller.abort()</code>:
+            </p>
+            <br />
+            <div
+              class="abort_controller__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation-small"
+            >
+              <pre><code>const controller = new AbortController();
+const timeoutId = setTimeout(() => controller.abort(), 3000);
+
+fetch("https://jsonplaceholder.typicode.com/posts", {
+  signal: controller.signal
+})
+  .then((response) => response.json())
+  .then((data) => {
+    clearTimeout(timeoutId);
+    console.log("Встигли отримати дані:", data.length);
+  })
+  .catch((error) => {
+    clearTimeout(timeoutId);
+    if (error.name === "AbortError") {
+      console.log("Запит перервано через перевищення часу очікування");
+    } else {
+      console.error("Інша помилка:", error);
+    }
+  });</code></pre>
+            </div>
+            <br />
+            <p class="abort_controller__description">
+              <span>Як це працює:</span> <code>setTimeout</code> ставить таймер
+              на 3000 мс: якщо запит не встигне завершитися, спрацює
+              <code>controller.abort()</code> і викличе <code>AbortError</code>.
+              Якщо ж запит завершиться раніше (успішно чи з іншою помилкою),
+              <code>clearTimeout(timeoutId)</code> очищає таймер, щоб зайвий
+              виклик не спрацював пізніше.
+            </p>
+            <br />
+            <p class="abort_controller__description">
+              <span>Навіщо це потрібно:</span> захищає застосунок від
+              «зависання» на повільному з'єднанні та дозволяє вчасно повідомити
+              користувача про перевищення часу очікування.
+            </p>
+            <br />
+            <p class="abort_controller__description">
+              <span>Важливо:</span> якщо передати
+              <code>controller.signal</code> у кілька запитів або підписатися на
+              подію <code>signal.addEventListener("abort", ...)</code>, один
+              виклик <code>controller.abort()</code> одразу скасує всі пов'язані
+              з ним операції. А для простих таймаутів у сучасних браузерах існує
+              зручний статичний метод <code>AbortSignal.timeout(ms)</code>, який
+              не потребує ручного створення контролера.
+            </p>
+            <br />
+            <p class="abort_controller__description">
+              <span>Наприклад:</span> передаємо один <code>signal</code> у два
+              запити одночасно:
+            </p>
+            <br />
+            <div
+              class="abort_controller__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation-small"
+            >
+              <pre><code>const controller = new AbortController();
+const { signal } = controller;
+
+Promise.all([
+  fetch("https://jsonplaceholder.typicode.com/posts/1", { signal }),
+  fetch("https://jsonplaceholder.typicode.com/users/1", { signal })
+]).catch((error) => {
+  if (error.name === "AbortError") {
+    console.log("Обидва запити скасовано одним сигналом");
+  }
+});
+
+// Скасовуємо обидва запити одразу
+controller.abort();</code></pre>
+            </div>
+            <br />
+            <p class="abort_controller__description">
+              <span>Як це працює:</span> обидва запити всередині
+              <code>Promise.all()</code> отримують спільний <code>signal</code>.
+              Коли викликається <code>controller.abort()</code>, обидва запити
+              перериваються одночасно, а <code>Promise.all()</code> переходить у
+              <code>.catch()</code>.
+            </p>
+            <br />
+            <p class="abort_controller__description">
+              <span>Навіщо це потрібно:</span> дозволяє скасувати одразу цілий
+              набір пов'язаних запитів однією командою (наприклад, при виході з
+              розділу або закритті вікна).
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

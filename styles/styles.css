@@ -254,7 +254,9 @@ span {
 .ecmascript__table,
 .dom__table,
 .events__table,
-.bom__table {
+.bom__table,
+.async__table,
+.aa__table {
   width: 100%;
   max-width: 700px;
   border-collapse: collapse;
@@ -270,7 +272,9 @@ span {
 .ecmascript__table,
 .dom__table,
 .events__table,
-.bom__table {
+.bom__table,
+.async__table,
+.aa__table {
   text-align: left;
 }
 .operators__table th,
@@ -298,7 +302,11 @@ span {
 .events__table th,
 .events__table td,
 .bom__table th,
-.bom__table td {
+.bom__table td,
+.async__table th,
+.async__table td,
+.aa__table th,
+.aa__table td {
   padding: 5px;
   border: 1px solid #8c3c4a;
 }
@@ -314,7 +322,9 @@ span {
 .ecmascript__table th,
 .dom__table th,
 .events__table th,
-.bom__table th {
+.bom__table th,
+.async__table th,
+.aa__table th {
   background-color: #8c3c4a;
   color: #fffde5;
   font-weight: 700;
@@ -339,7 +349,8 @@ span {
 .functions-common__div,
 .obj_arr_common__div,
 .events__subdiv,
-.bom__subdiv {
+.bom__subdiv,
+.async_common__div {
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
 }

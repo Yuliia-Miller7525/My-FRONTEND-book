@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Basics of asynconous JavaScript</title>
+    <link rel="stylesheet" href="../../fonts/stylesheet.css" />
+    <link rel="stylesheet" href="../../styles/styles.css" />
+    <link rel="stylesheet" href="../../styles/media.css" />
+  </head>
+  <body>
+    <header class="header background-accent center-txt basic-padding">
+      <div class="container">
+        <div class="header__div flex column gap">
+          <h1 class="header__title">Basics of asynconous JavaScript</h1>
+          <nav class="header__nav flex space-between">
+            <a class="header__link" href="#difference">Difference</a>
+            <a class="header__link" href="#call_stack">Call Stack</a>
+            <a class="header__link" href="#web_APIs">Web APIs</a>
+            <a class="header__link" href="#event_loop">Event Loop</a>
+            <a class="header__link" href="#callbacks">Callbacks</a>
+            <a class="header__link" href="#micro-macro_tasks">Tasks</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main class="main background basic-padding">
+      <section class="async">
+        <div class="async__container container">
+          <div class="async__div border-bottom p15" id="difference">
+            <h2 class="async__title m-b15 title-adaptation">
+              1. Synchronous vs Asynchronous JavaScript
+            </h2>
+            <p class="async__description">
+              <span>Synchronous JavaScript (Синхронний JavaScript)</span> — це
+              спосіб виконання коду, за якого команди виконуються послідовно,
+              одна за одною.
+            </p>
+            <br />
+            <p class="async__description"><span>Це означає, що:</span></p>
+            <ol class="async__list m-list">
+              <li>JavaScript починає виконувати першу команду.</li>
+              <li>Після її завершення переходить до наступної.</li>
+              <li>
+                Якщо певна операція займає багато часу, наступні команди повинні
+                чекати, поки вона завершиться.
+              </li>
+            </ol>
+            <br />
+            <div
+              class="async__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>console.log("First");
+
+console.log("Second");
+
+console.log("Third");
+
+//First
+//Second
+//Third
+</code></pre>
+            </div>
+            <br />
+            <p class="async__description">
+              У синхронному коді одна тривала операція може блокувати виконання
+              наступних команд.
+            </p>
+            <br />
+            <div
+              class="async__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>console.log("Start");
+
+let sum = 0;
+
+for (let i = 0; i < 1000000000; i++) {
+  sum += i;
+}
+
+console.log("End");
+
+//У цьому прикладі JavaScript
+спочатку виконає цикл,
+і тільки після його завершення
+виведе End.
+</code></pre>
+            </div>
+            <br />
+            <p class="async__description">
+              <span>asynconous JavaScript (Асинхронний JavaScript)</span> — це
+              спосіб організації виконання коду, за якого JavaScript може
+              розпочати певну операцію та продовжити виконання інших команд, не
+              чекаючи завершення цієї операції.
+            </p>
+            <br />
+            <p class="async__description">
+              <span
+                >Це особливо корисно для операцій, які можуть займати певний
+                час:</span
+              >
+            </p>
+            <ul class="async__list m-list">
+              <li>завантаження даних із сервера;</li>
+              <li>отримання інформації з API;</li>
+              <li>таймери;</li>
+              <li>обробка подій користувача;</li>
+              <li>читання файлів.</li>
+            </ul>
+            <br />
+            <div
+              class="async__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>console.log("Start");
+
+setTimeout(() => {
+  console.log("Timer finished");
+}, 2000);
+
+console.log("End");
+
+//Start
+//End
+//Timer finished
+</code></pre>
+            </div>
+            <br />
+            <h3 class="async__subtitle velvet-dusk">Основні відмінності</h3>
+            <br />
+            <table class="async__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Synchronous</th>
+                  <th>asynconous</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Виконується послідовно.</td>
+                  <td>Дозволяє не чекати завершення операції.</td>
+                </tr>
+                <tr>
+                  <td>Наступна команда чекає попередню.</td>
+                  <td>Інший код може виконуватися під час очікування.</td>
+                </tr>
+                <tr>
+                  <td>Тривалі операції можуть блокувати виконання.</td>
+                  <td>Допомагає уникати блокування під час очікування.</td>
+                </tr>
+                <tr>
+                  <td>Приклад: звичайні обчислення.</td>
+                  <td>Приклад: setTimeout(), запити до API.</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <h3 class="async__subtitle velvet-dusk">Важливо запам'ятати</h3>
+            <br />
+            <ul class="async__list m-list">
+              <li>JavaScript виконує звичайний синхронний код послідовно.</li>
+              <li>
+                Асинхронність не означає, що JavaScript одночасно виконує
+                декілька команд у Call Stack.
+              </li>
+              <li>
+                Асинхронні операції дозволяють не блокувати основний потік
+                виконання під час очікування.
+              </li>
+              <li>
+                Порядок виконання асинхронного коду залежить від механізмів
+                Event Loop та черг завдань.
+              </li>
+            </ul>
+          </div>
+
+          <div class="async__div border-bottom p15" id="call_stack">
+            <h2 class="async__title m-b15 title-adaptation">2. Call Stack</h2>
+            <p class="async__description">
+              <span>Call Stack (Стек викликів)</span> — це механізм JavaScript,
+              який відстежує виклики функцій та контролює порядок їх виконання.
+            </p>
+            <br />
+            <p class="async__description">
+              Простіше кажучи, це спеціальний стек, у якому JavaScript зберігає
+              інформацію про функції, які зараз виконуються або очікують
+              завершення інших функцій.
+            </p>
+            <br />
+            <p class="async__description">
+              Call Stack працює за принципом
+              <span>LIFO (Last In, First Out)</span> — останнім прийшов, першим
+              вийшов. Це означає:
+            </p>
+            <ul class="async__list m-list">
+              <li>Остання додана функція виконується першою.</li>
+              <li>Після завершення функції вона видаляється зі стеку.</li>
+              <li>
+                Після цього JavaScript повертається до попередньої функції.
+              </li>
+            </ul>
+            <br />
+            <div
+              class="async__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function first() {
+  console.log("First function");
+}
+
+function second() {
+  console.log("Second function");
+}
+
+function third() {
+  console.log("Third function");
+}
+
+first();
+second();
+third();
+
+//First function
+//Second function
+//Third function
+
+//У цьому прикладі функції
+викликаються послідовно.
+Кожна функція потрапляє до Call Stack,
+виконується та після завершення
+видаляється зі стеку.
+</code></pre>
+            </div>
+            <br />
+            <p class="async__description">
+              Але щоб краще зрозуміти принцип LIFO, розглянемо вкладені виклики
+              функцій.
+            </p>
+            <br />
+            <div
+              class="async__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function first() {
+  console.log("First");
+
+  second();
+}
+
+function second() {
+  console.log("Second");
+
+  third();
+}
+
+function third() {
+  console.log("Third");
+}
+
+first();
+
+//First
+//Second
+//Third
+</code></pre>
+            </div>
+            <br />
+            <p class="async__description"><b>Як це працює:</b></p>
+            <ol class="async__list m-list">
+              <li>Викликається first() — функція потрапляє до Call Stack.</li>
+              <li>
+                Усередині first() викликається second() — вона додається поверх
+                first().
+              </li>
+              <li>
+                Усередині second() викликається third() — вона додається поверх
+                second().
+              </li>
+              <li>
+                Виконується third().Після завершення вона видаляється зі стеку.
+              </li>
+              <li>
+                JavaScript повертається до second().Після завершення вона також
+                видаляється.
+              </li>
+              <li>Завершується first(), і вона видаляється зі стеку.</li>
+            </ol>
+            <br />
+            <p class="async__description">
+              <span>LIFO</span> — це принцип роботи стеку, за якого останній
+              доданий елемент видаляється першим. Наприклад, уяви стос тарілок:
+              спочатку ти кладеш першу тарілку, потім другу, а потім третю. Якщо
+              ти захочеш забрати тарілку, то першою візьмеш саме третю, оскільки
+              вона лежить зверху. Так само працює Call Stack із викликами
+              функцій.
+            </p>
+            <br />
+            <div
+              class="async__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function one() {
+  two();
+}
+
+function two() {
+  three();
+}
+
+function three() {
+  console.log("Hello!");
+}
+
+one();
+</code></pre>
+            </div>
+            <br />
+            <img src="../../images/call-stack.png" alt="scheme" />
+            <br />
+            <br />
+            <p class="async__description">
+              <span>Stack Overflow (Переповнення стеку)</span> — це помилка, яка
+              виникає, коли Call Stack переповнюється через надмірну кількість
+              викликів функцій.
+            </p>
+            <br />
+            <p class="async__description">
+              Наприклад, якщо функція викликає саму себе без умови зупинки,
+              виклики постійно додаються до стеку, поки він не досягне свого
+              ліміту.
+            </p>
+            <br />
+            <div
+              class="async__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function repeat() {
+  repeat();
+}
+
+repeat();
+
+//У цьому прикладі функція repeat()
+нескінченно викликає саму себе.
+
+//У результаті JavaScript видасть помилку:
+RangeError: Maximum call stack size exceeded
+</code></pre>
+            </div>
+          </div>
+
+          <div class="async__div border-bottom p15" id="web_APIs">
+            <h2 class="async__title m-b15 title-adaptation">3. Web APIs</h2>
+            <p class="async__description">
+              <span
+                >Web APIs - Web Application Programming Interfaces (Браузерні
+                API)</span
+              >
+              — це набір можливостей, які надає браузер для взаємодії JavaScript
+              із зовнішнім середовищем.
+            </p>
+            <br />
+            <p class="async__description">
+              Простіше кажучи, JavaScript самостійно виконує код, але для певних
+              операцій він може використовувати можливості браузера.
+            </p>
+            <br />
+            <p class="async__description">
+              <span>Важливо:</span> Web APIs не є частиною самої мови
+              JavaScript. Це можливості, які надає середовище браузера.
+            </p>
+            <br />
+            <img src="../../images/web_API.png" alt="scheme" />
+            <br />
+            <br />
+            <div
+              class="async__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>console.log("Start");
+
+setTimeout(() => {
+  console.log("Timer finished");
+}, 2000);
+
+console.log("End");
+
+//Start
+//End
+//Timer finished
+</code></pre>
+            </div>
+            <br />
+            <p class="async__description"><b>Як це працює:</b></p>
+            <ol class="async__list m-list">
+              <li>JavaScript виконує console.log("Start").</li>
+              <li>
+                Зустрічає setTimeout() і реєструє таймер у середовищі браузера.
+              </li>
+              <li>
+                Браузер відстежує час, а JavaScript продовжує виконувати
+                наступні команди.
+              </li>
+              <li>JavaScript виконує console.log("End").</li>
+              <li>
+                Після завершення затримки браузер передає callback-функцію до
+                черги завдань (Task Queue).
+              </li>
+              <li>
+                Коли Call Stack звільняється, Event Loop дозволяє передати
+                функцію до Call Stack для виконання.
+              </li>
+            </ol>
+            <br />
+            <h3 class="async__subtitle velvet-dusk">Важливо запам'ятати</h3>
+            <br />
+            <ul class="async__list m-list">
+              <li>
+                Web APIs — це можливості, які надає браузер для роботи
+                JavaScript.
+              </li>
+              <li>Web APIs не є частиною самої мови JavaScript.</li>
+              <li>
+                Вони допомагають працювати з таймерами, подіями, HTML-елементами
+                та мережевими запитами.
+              </li>
+              <li>
+                Браузер може виконувати або відстежувати операції, поки
+                JavaScript продовжує виконувати інший код.
+              </li>
+              <li>
+                Після завершення асинхронної операції callback може потрапити до
+                відповідної черги завдань.
+              </li>
+              <li>
+                Event Loop контролює, коли готові завдання можуть потрапити до
+                Call Stack.
+              </li>
+            </ul>
+          </div>
+
+          <div class="async__div border-bottom p15" id="event_loop">
+            <h2 class="async__title m-b15 title-adaptation">4. Event Loop</h2>
+            <p class="async__description">
+              <span>Event Loop (Цикл подій)</span>
+              — це механізм JavaScript, який контролює виконання асинхронного
+              коду та взаємодію між Call Stack і чергами завдань.
+            </p>
+            <br />
+            <p class="async__description">
+              Простіше кажучи, Event Loop постійно перевіряє:
+            </p>
+            <ul class="async__list m-list">
+              <li>Чи вільний Call Stack?</li>
+              <li>Чи є готові завдання в чергах?</li>
+              <li>
+                Чи можна передати наступне завдання до Call Stack для виконання?
+              </li>
+            </ul>
+            <br />
+            <div
+              class="async__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>console.log("First");
+
+setTimeout(() => {
+  console.log("Second");
+}, 0);
+
+console.log("Third");
+
+//First
+//Third
+//Second
+</code></pre>
+            </div>
+            <br />
+            <p class="async__description"><b>Як це працює:</b></p>
+            <ol class="async__list m-list">
+              <li>
+                console.log("First") потрапляє до Call Stack і виконується.
+              </li>
+              <li>
+                JavaScript зустрічає setTimeout(). Браузер реєструє таймер через
+                Web APIs.
+              </li>
+              <li>JavaScript продовжує виконання та виводить Third.</li>
+              <li>
+                Після завершення таймера callback передається до Task Queue.
+              </li>
+              <li>Event Loop перевіряє, чи вільний Call Stack.</li>
+              <li>
+                Коли Call Stack порожній, Event Loop передає callback до Call
+                Stack.
+              </li>
+              <li>Виконується console.log("Second").</li>
+            </ol>
+            <br />
+            <p class="async__description">
+              <span>Важливо:</span> навіть якщо затримка setTimeout() дорівнює
+              0, callback не виконується миттєво. Він чекає, поки завершиться
+              синхронний код і звільниться Call Stack.
+            </p>
+            <br />
+            <img src="../../images/event_loop.png" alt="scheme" />
+            <br />
+            <br />
+            <h3 class="async__subtitle velvet-dusk">Важливо запам'ятати</h3>
+            <br />
+            <ul class="async__list m-list">
+              <li>
+                Event Loop координує виконання синхронного й асинхронного коду.
+              </li>
+              <li>Він перевіряє стан Call Stack та черг завдань.</li>
+              <li>
+                Синхронний код має завершитися перед виконанням callback із
+                черги.
+              </li>
+              <li>
+                Асинхронна операція не обов'язково виконується одразу після
+                завершення очікування.
+              </li>
+              <li>setTimeout(..., 0) не означає негайне виконання функції.</li>
+              <li>
+                Event Loop не виконує функції самостійно — він координує їх
+                передачу до Call Stack.
+              </li>
+            </ul>
+          </div>
+
+          <div class="async__div border-bottom p15" id="callbacks">
+            <h2 class="async__title m-b15 title-adaptation">5. Callbacks</h2>
+            <p class="async__description">
+              <span>Callback (функція зворотного виклику)</span>
+              — це функція, яку передають як аргумент до іншої функції, щоб її
+              можна було викликати всередині цієї функції.
+            </p>
+            <br />
+            <p class="async__description">Простіше кажучи:</p>
+            <ul class="async__list m-list">
+              <li>Ми створюємо одну функцію.</li>
+              <li>Передаємо її як аргумент до іншої функції.</li>
+              <li>
+                Інша функція викликає передану функцію тоді, коли це потрібно.
+              </li>
+            </ul>
+            <br />
+            <p class="async__description">
+              Уявіть, що ви замовляєте піцу. Ви не стоїте біля пекаря й не
+              чекаєте. Ви залишаєте свій номер телефону й кажете: «Подзвоніть,
+              коли буде готово». Номер телефону — це і є callback: ви не знаєте,
+              коли саме піца буде готова, але даєте інструкцію, що робити, коли
+              це станеться.
+            </p>
+            <br />
+            <div
+              class="async__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function sayHello() {
+  console.log("Hello!");
+}
+
+function greet(callback) {
+  callback();
+}
+
+greet(sayHello);
+
+//Hello!
+</code></pre>
+            </div>
+            <br />
+            <p class="async__description"><b>Як це працює:</b></p>
+            <ol class="async__list m-list">
+              <li>Створюємо функцію sayHello(), яка виводить Hello!.</li>
+              <li>Створюємо функцію greet(), яка приймає аргумент callback.</li>
+              <li>Усередині greet() викликаємо callback().</li>
+              <li>
+                Передаємо функцію sayHello як аргумент під час виклику
+                greet(sayHello).
+              </li>
+              <li>У результаті виконується sayHello() і виводиться Hello!.</li>
+            </ol>
+            <br />
+            <p class="async__description">
+              Callbacks можуть бути синхронними та асинхронними.
+            </p>
+            <br />
+            <p class="async__description">
+              <span>Синхронний callback</span> — це функція, яка викликається та
+              виконується одразу під час виконання іншої функції, не відкладаючи
+              її виконання на майбутнє.
+            </p>
+            <br />
+            <div
+              class="async__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function process(callback) {
+  console.log("Start");
+
+  callback();
+
+  console.log("End");
+}
+
+function message() {
+  console.log("Callback executed");
+}
+
+process(message);
+
+//Start
+  Callback executed
+  End
+</code></pre>
+            </div>
+            <br />
+            <p class="async__description">
+              <span>Асинхронний callback</span> — це функція, яка виконується
+              пізніше, після завершення певної асинхронної операції або
+              виникнення події.
+            </p>
+            <br />
+            <div
+              class="async__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>console.log("Start");
+
+setTimeout(() => {
+  console.log("Callback executed");
+}, 2000);
+
+console.log("End");
+
+//Start
+//End
+//Callback executed
+</code></pre>
+            </div>
+            <br />
+            <h3 class="async__subtitle velvet-dusk">Важливо запам'ятати</h3>
+            <br />
+            <ul class="async__list m-list">
+              <li>
+                Callback — це функція, передана як аргумент до іншої функції.
+              </li>
+              <li>
+                Callback викликається всередині функції, якій його передали.
+              </li>
+              <li>Callback може бути як синхронним, так і асинхронним.</li>
+              <li>
+                Асинхронний callback виконується пізніше, коли настає
+                відповідний момент.
+              </li>
+              <li>
+                Callbacks використовуються для роботи з таймерами, подіями та
+                іншими операціями.
+              </li>
+              <li>
+                Callback Hell виникає через надмірну кількість вкладених
+                callback-функцій.
+              </li>
+            </ul>
+          </div>
+
+          <div class="async__div p15" id="micro-macro_tasks">
+            <h2 class="async__title m-b15 title-adaptation">
+              6. Microtasks and Macrotasks
+            </h2>
+            <p class="async__description">
+              У JavaScript асинхронні завдання розподіляються між різними
+              чергами залежно від типу операції.
+            </p>
+            <br />
+            <p class="async__description">
+              Мікрозадачі та макрозадачі — це два типи завдань, які Event Loop
+              обробляє в різній послідовності.
+            </p>
+            <br />
+            <p class="async__description">
+              <b>Головна відмінність полягає в пріоритеті виконання:</b> -
+            </p>
+            <ol class="async__list m-list">
+              <li>Спочатку виконується синхронний код.</li>
+              <li>Потім виконуються всі доступні мікрозадачі.</li>
+              <li>
+                Після цього Event Loop може перейти до наступної макрозадачі.
+              </li>
+            </ol>
+            <br />
+            <p class="async__description">
+              <span>Важливо:</span> мікрозадачі мають пріоритет перед наступною
+              макрозадачею.
+            </p>
+            <br />
+            <p class="async__description">
+              <span>Microtasks</span> — це завдання, які виконуються після
+              завершення поточного синхронного коду, але до переходу Event Loop
+              до наступної макрозадачі.
+            </p>
+            <br />
+            <img src="../../images/microtasks.jpg" alt="scheme" />
+            <br />
+            <br />
+            <p class="async__description">
+              <span>Macrotasks</span> — це завдання, які Event Loop виконує
+              окремо, після завершення поточного коду та обробки мікрозадач.
+            </p>
+            <br />
+            <img src="../../images/macrotasks.jpg" alt="scheme" />
+            <br />
+            <br />
+            <div
+              class="async__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>console.log("Start");
+
+setTimeout(() => {
+  console.log("Macrotask");
+}, 0);
+
+Promise.resolve().then(() => {
+  console.log("Microtask");
+});
+
+console.log("End");
+
+//Start
+//End
+//Microtask
+//Macrotask
+</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

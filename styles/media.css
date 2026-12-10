@@ -45,7 +45,8 @@
     grid-template-columns: repeat(1, 1fr);
     place-items: center;
   }
-  .obj_arr_common__div {
+  .obj_arr_common__div,
+  .async_common__div {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -63,7 +64,8 @@
   .operators__box,
   .console__div,
   .obj_arr_common__div,
-  .events__subdiv {
+  .events__subdiv,
+  .async_common__div {
     grid-template-columns: repeat(1, 1fr);
   }
   .operators__table th,
@@ -83,6 +85,9 @@
   }
   .bom__subdiv-2 h3 {
     font-size: 12px;
+  }
+  .f-s-adaptation-small {
+    font-size: 7px;
   }
 }
 @media (max-width: 475px) {

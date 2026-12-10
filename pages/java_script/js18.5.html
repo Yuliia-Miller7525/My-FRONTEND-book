@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parallel and Sequential Execution</title>
+    <link rel="stylesheet" href="../../fonts/stylesheet.css" />
+    <link rel="stylesheet" href="../../styles/styles.css" />
+    <link rel="stylesheet" href="../../styles/media.css" />
+  </head>
+  <body>
+    <header class="header background-accent center-txt basic-padding">
+      <div class="container">
+        <div class="header__div flex column gap">
+          <h1 class="header__title">Parallel and Sequential Execution</h1>
+          <p class="header__description peach-veil fs15">
+            two ways of running tasks in JavaScript: one after another or at the
+            same time
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="main background basic-padding">
+      <section class="p_se">
+        <div class="p_se__container container">
+          <div class="p_se__div border-bottom p15">
+            <br />
+            <h2 class="p_se__title m-b15 title-adaptation">
+              1. Послідовне та паралельне виконання: у чому різниця
+            </h2>
+            <p class="p_se__description">
+              <span>Послідовне виконання</span> (Sequential Execution) — це коли
+              задачі виконуються одна за одною: наступна задача стартує лише
+              після того, як завершиться попередня.
+            </p>
+            <br />
+            <p class="p_se__description">
+              <span>Паралельне виконання</span> (Parallel Execution) — це коли
+              кілька незалежних задач запускаються одночасно і чекають на
+              завершення кожної, не марнуючи час у черзі одна за одною.
+            </p>
+            <br />
+            <p class="p_se__description">
+              Простими словами: якщо тобі треба зварити каву (2 хв) і підсмажити
+              тости (2 хв), робити це по черзі — це послідовно (4 хв), а
+              увімкнути обидва прилади одночасно — паралельно (~2 хв).
+            </p>
+            <br />
+            <h3 class="p_se__subtitle velvet-dusk">Коли що обирати?</h3>
+            <br />
+            <ul class="p_se__list m-list">
+              <li>
+                Послідовно — коли наступний запит залежить від результату
+                попереднього (наприклад, спочатку отримати <code>userId</code>,
+                а потім завантажити замовлення цього користувача).
+              </li>
+              <li>
+                Паралельно — коли запити не залежать один від одного (наприклад,
+                одночасно завантажити профіль, сповіщення та налаштування).
+              </li>
+            </ul>
+            <br />
+            <p class="p_se__description">
+              <span>Важливо:</span> у JavaScript один потік виконання, але
+              асинхронні операції (запити до API, таймери) виконуються
+              середовищем у фоні. Якщо робити незалежні запити послідовно через
+              <code>await</code> у кожному рядку, загальний час очікування
+              додаватиметься. Паралельний запуск дозволяє скоротити загальний
+              час очікування до найдовшої задачі.
+            </p>
+          </div>
+
+          <div class="p_se__div border-bottom p15">
+            <br />
+            <h2 class="p_se__title m-b15 title-adaptation">
+              2. Послідовне виконання (Sequential Execution)
+            </h2>
+            <p class="p_se__description">
+              <span>Послідовне виконання</span> — це такий порядок роботи, коли
+              кожен наступний асинхронний крок чекає на завершення попереднього,
+              бо без його результату просто неможливо рухатися далі.
+            </p>
+            <br />
+            <p class="p_se__description">
+              Простими словами: спочатку ти відкриваєш двері ключем, і лише
+              потім заходиш у кімнату — переплутати ці дії місцями не вийде.
+            </p>
+            <br />
+            <h3 class="p_se__subtitle velvet-dusk">
+              Простий приклад послідовних запитів
+            </h3>
+            <br />
+            <p class="p_se__description">
+              <span>Наприклад:</span> спочатку отримуємо дані користувача за
+              його <code>id</code>, а потім на основі отриманого
+              <code>userId</code> робимо наступний запит до API:
+            </p>
+            <br />
+            <div
+              class="p_se__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation-small"
+            >
+              <pre><code>async function getUserFirstPost(userId) {
+  const userResponse = await fetch(
+    `https://jsonplaceholder.typicode.com/users/${userId}`
+  );
+  const user = await userResponse.json();
+
+  const postsResponse = await fetch(
+    `https://jsonplaceholder.typicode.com/posts?userId=${user.id}`
+  );
+  const posts = await postsResponse.json();
+
+  console.log("Користувач:", user.name);
+  console.log("Перший пост:", posts[0]);
+}
+
+getUserFirstPost(1);</code></pre>
+            </div>
+            <br />
+            <p class="p_se__description">
+              <span>Як це працює:</span> спочатку виконується перший запит і
+              <code>await userResponse.json()</code> розбирає дані користувача.
+              Лише після цього використовується <code>user.id</code> для
+              формування адреси другого запиту, який стартує вже на наступному
+              кроці.
+            </p>
+            <br />
+            <p class="p_se__description">
+              <span>Навіщо це потрібно:</span> гарантує, що наступний запит
+              отримає вже готові вхідні дані (наприклад, ідентифікатор або
+              токен) і не виконається завчасно з порожнім чи застарілим
+              значенням.
+            </p>
+            <br />
+            <p class="p_se__description">
+              <span>Важливо:</span> послідовне виконання необхідне тоді, коли
+              крок Б залежить від даних кроку А або коли запити потрібно
+              обробити у суворому порядку (наприклад, поступове збереження
+              станів).
+            </p>
+            <br />
+            <p class="p_se__description">
+              Якщо ж два запити між собою не пов'язані, але ти пишеш два окремі
+              <code>await</code> один за одним, ти штучно розтягуєш час
+              очікування. Для незалежних задач краще використовувати паралельний
+              запуск.
+            </p>
+          </div>
+
+          <div class="p_se__div p15">
+            <br />
+            <h2 class="p_se__title m-b15 title-adaptation">
+              3. Паралельне виконання (Parallel Execution)
+            </h2>
+            <p class="p_se__description">
+              <span>Паралельне виконання</span> — це одночасний запуск кількох
+              незалежних асинхронних задач, щоб не чекати на кожну по черзі та
+              зекономити час виконання коду.
+            </p>
+            <br />
+            <p class="p_se__description">
+              Простими словами: замість того щоб спочатку звантажити один файл,
+              дочекатися кінця і лише тоді почати звантажувати другий, ми
+              запускаємо обидва завантаження відразу.
+            </p>
+            <br />
+            <h3 class="p_se__subtitle velvet-dusk">
+              Простий приклад паралельного запуску задач
+            </h3>
+            <br />
+            <p class="p_se__description">
+              <span>Наприклад:</span> спочатку ініціюємо два незалежні запити
+              (щоб вони почали виконуватися одночасно), а потім через
+              <code>await</code> забираємо їхні результати:
+            </p>
+            <br />
+            <div
+              class="p_se__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation-small"
+            >
+              <pre><code>async function loadUsersAndPosts() {
+  const usersPromise = fetch("https://jsonplaceholder.typicode.com/users");
+  const postsPromise = fetch("https://jsonplaceholder.typicode.com/posts");
+
+  const usersResponse = await usersPromise;
+  const postsResponse = await postsPromise;
+
+  const users = await usersResponse.json();
+  const posts = await postsResponse.json();
+
+  console.log("Користувачів:", users.length, "Постів:", posts.length);
+}
+
+loadUsersAndPosts();</code></pre>
+            </div>
+            <br />
+            <p class="p_se__description">
+              <span>Як це працює:</span> обидва виклики <code>fetch()</code>
+              запускаються одразу один за одним без очікування завершення
+              кожного. Запити виконуються у фоні паралельно, а ключові слова
+              <code>await</code> нижче лише дочікуються їхніх відповідей і
+              перетворюють їх у JSON.
+            </p>
+            <br />
+            <p class="p_se__description">
+              <span>Навіщо це потрібно:</span> скорочує час очікування
+              користувача при завантаженні кількох незалежних блоків інтерфейсу,
+              адже загальний час визначає найповільніший запит, а не сума всіх
+              запитів.
+            </p>
+            <br />
+            <p class="p_se__description">
+              <span>Важливо:</span> якщо ти пишеш
+              <code>const a = await req1();</code> і одразу нижче
+              <code>const b = await req2();</code>, другий запит не почне
+              виконуватися, поки не завершиться перший — навіть якщо
+              <code>req2()</code> взагалі не залежить від <code>a</code>. Коли
+              задачі незалежні, запускай їх одночасно, а вже потім очікуй на
+              результат.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

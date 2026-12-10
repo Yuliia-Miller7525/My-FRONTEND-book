@@ -1,0 +1,1793 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Promises</title>
+    <link rel="stylesheet" href="../../fonts/stylesheet.css" />
+    <link rel="stylesheet" href="../../styles/styles.css" />
+    <link rel="stylesheet" href="../../styles/media.css" />
+  </head>
+  <body>
+    <header class="header background-accent center-txt basic-padding">
+      <div class="container">
+        <div class="header__div flex column gap">
+          <h1 class="header__title">Promises</h1>
+          <p class="header__description peach-veil fs15">
+            an object that represents the eventual completion or failure of an
+            asynchronous operation and its resulting value
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="main background basic-padding">
+      <section class="promises">
+        <div class="promises__container container">
+          <div class="promises__div border-bottom p15">
+            <h2 class="promises__title m-b15 title-adaptation">
+              1. What is Promise (Що таке проміс)?
+            </h2>
+            <p class="promises__description">
+              <span>Promise (Проміс)</span> — це спеціальний об'єкт JavaScript,
+              який представляє результат асинхронної операції, що може бути
+              доступним зараз, у майбутньому або завершитися помилкою.
+            </p>
+            <br />
+            <p class="promises__description">
+              Простіше кажучи, Promise — це своєрідна обіцянка JavaScript:
+            </p>
+            <ul class="promises__list m-list">
+              <li>
+                операція може успішно завершитися, і ми отримаємо результат;
+              </li>
+              <li>
+                операція може завершитися невдало, і ми отримаємо помилку;
+              </li>
+              <li>поки операція виконується, результат ще невідомий.</li>
+            </ul>
+            <br />
+            <p class="promises__description">
+              Наприклад, уявімо, що JavaScript надсилає запит на сервер, щоб
+              отримати інформацію про користувача. Цей запит потребує певного
+              часу. Ми не знаємо заздалегідь, чи сервер відповість успішно, чи
+              виникне помилка. Promise дозволяє заздалегідь визначити, що робити
+              в кожному з цих випадків.
+            </p>
+            <br />
+            <p class="promises__description">
+              <span>Важливо:</span> Promise сам по собі не робить операцію
+              асинхронною. Він представляє її майбутній результат і дозволяє
+              зручно працювати з ним.
+            </p>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">
+              Навіщо потрібен Promise?
+            </h3>
+            <br />
+            <p class="promises__description">
+              Promise допомагає організовувати асинхронний код і працювати з
+              результатами операцій, які не завершуються миттєво.
+            </p>
+            <br />
+            <p class="promises__description">
+              <span>Наприклад:</span>
+            </p>
+            <ul class="promises__list m-list">
+              <li>отримання даних із сервера;</li>
+              <li>надсилання запитів до API;</li>
+              <li>завантаження файлів;</li>
+              <li>читання даних;</li>
+              <li>виконання інших асинхронних операцій.</li>
+            </ul>
+            <br />
+            <p class="promises__description">Розглянемо простий приклад:</p>
+            <br />
+
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>console.log("Start");
+
+const promise = new Promise((resolve, reject) => {
+  setTimeout(() => {
+    resolve("Data received");
+  }, 2000);
+});
+
+console.log("End");
+
+promise.then((result) => {
+  console.log(result);
+});
+
+// Start
+// End
+// Data received (через 2 секунди)</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="promises__list m-list">
+              <li>JavaScript виводить <code>Start</code>.</li>
+              <li>
+                Створюється Promise, усередині якого запускається таймер на 2
+                секунди.
+              </li>
+              <li>
+                JavaScript не чекає завершення таймера та переходить до
+                наступної команди.
+              </li>
+              <li>Виводиться <code>End</code>.</li>
+              <li>
+                Через 2 секунди викликається <code>resolve()</code>, і Promise
+                успішно завершується.
+              </li>
+              <li>
+                Метод <code>then()</code> отримує результат і виводить
+                <code>Data received</code>.
+              </li>
+            </ol>
+            <br />
+            <p class="promises__description">
+              <span>Тут важливо зрозуміти:</span> JavaScript не зупиняє
+              виконання всього іншого коду, поки очікує завершення асинхронної
+              операції.
+            </p>
+          </div>
+
+          <div class="promises__div border-bottom p15">
+            <h2 class="promises__title m-b15 title-adaptation">
+              2. Creating a Promise (Створення Promise)
+            </h2>
+            <p class="promises__description">
+              <span>Promise constructor (Конструктор Promise)</span> — це
+              спеціальний механізм JavaScript, який дозволяє створити новий
+              об'єкт Promise за допомогою оператора <code>new</code>.
+            </p>
+            <br />
+            <p class="promises__description">
+              Для створення Promise використовується ключове слово
+              <code>new</code> та конструктор <code>Promise</code>.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="promises__code-box fig-nectar">
+              <pre><code>new Promise((resolve, reject) => {
+  // Асинхронна операція
+});
+
+Де:
+- resolve — функція для успішного завершення;
+- reject — функція для відхилення Promise.
+</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">
+              <span>Важливо:</span> <code>resolve</code> та <code>reject</code>
+              — це не спеціальні ключові слова JavaScript, а звичайні параметри
+              функції-виконавця. Їхні назви можна змінити, але зазвичай
+              використовують саме ці.
+            </p>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">Функція resolve()</h3>
+            <br />
+            <p class="promises__description">
+              <span>resolve()</span> — це функція, яка повідомляє, що асинхронна
+              операція успішно завершилася, та переводить Promise у стан
+              виконаного успішно (<code>fulfilled</code>).
+            </p>
+            <br />
+            <p class="promises__description">Приклад:</p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise = new Promise((resolve, reject) => {
+  resolve("Success!");
+});
+
+promise.then((result) => {
+  console.log(result);
+});
+
+// Success!</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ol class="promises__list m-list">
+              <li>Створюється новий Promise.</li>
+              <li>Одразу запускається функція-виконавець.</li>
+              <li>Викликається <code>resolve("Success!")</code>.</li>
+              <li>
+                Promise успішно завершується та отримує значення
+                <code>"Success!"</code>.
+              </li>
+              <li>
+                Метод <code>then()</code> отримує це значення через параметр
+                <code>result</code>.
+              </li>
+              <li>У консоль виводиться <code>Success!</code>.</li>
+            </ol>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">Функція reject()</h3>
+            <br />
+            <p class="promises__description">
+              <span>reject()</span> — це функція, яка повідомляє, що операція
+              завершилася невдало, та переводить Promise у стан відхиленого
+              (<code>rejected</code>).
+            </p>
+            <br />
+            <p class="promises__description">Приклад:</p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise = new Promise((resolve, reject) => {
+  reject("Something went wrong!");
+});
+
+promise.catch((error) => {
+  console.log(error);
+});
+
+// Something went wrong!</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ol class="promises__list m-list">
+              <li>Створюється новий Promise.</li>
+              <li>Запускається функція-виконавець.</li>
+              <li>
+                Викликається <code>reject()</code> із повідомленням про помилку.
+              </li>
+              <li>Promise переходить у стан <code>rejected</code>.</li>
+              <li>
+                Метод <code>catch()</code> отримує причину відхилення через
+                параметр <code>error</code>.
+              </li>
+              <li>Повідомлення виводиться в консоль.</li>
+            </ol>
+            <br />
+            <p class="promises__description">
+              <span>Важливо:</span> зазвичай для передачі помилок у
+              <code>reject()</code> використовують об'єкт <code>Error</code>,
+              наприклад:
+            </p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>reject(new Error("Something went wrong!"));</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">
+              Так ми зберігаємо додаткову інформацію про помилку.
+            </p>
+          </div>
+
+          <div class="promises__div border-bottom p15">
+            <h2 class="promises__title m-b15 title-adaptation">
+              3. Promise States (Стани Promise)
+            </h2>
+            <p class="promises__description">
+              Кожен Promise протягом свого існування перебуває в одному з трьох
+              станів. Від стану залежить, чи очікується результат операції, чи
+              вона вже успішно завершилася, або завершилася помилкою.
+            </p>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">Pending (Очікування)</h3>
+            <br />
+            <p class="promises__description">
+              <span>Pending (Очікування)</span> — це початковий стан Promise, у
+              якому асинхронна операція ще не завершилася, тому результат поки
+              невідомий.
+            </p>
+            <br />
+            <p class="promises__description">Це означає, що:</p>
+            <ul class="promises__list m-list">
+              <li>Promise вже створений;</li>
+              <li>операція ще виконується або очікує на завершення;</li>
+              <li>результат ще не отриманий.</li>
+            </ul>
+            <br />
+            <p class="promises__description">Приклад:</p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise = new Promise((resolve, reject) => {
+  setTimeout(() => {
+    resolve("Success!");
+  }, 2000);
+});</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">У цьому прикладі:</p>
+            <ol class="promises__list m-list">
+              <li>Створюється Promise.</li>
+              <li>Запускається таймер на 2 секунди.</li>
+              <li>
+                Протягом цих 2 секунд Promise перебуває у стані
+                <code>pending</code>.
+              </li>
+              <li>
+                Після завершення таймера викликається <code>resolve()</code>, і
+                Promise переходить у стан <code>fulfilled</code>.
+              </li>
+            </ol>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">
+              Fulfilled (Успішно виконаний)
+            </h3>
+            <br />
+            <p class="promises__description">
+              <span>Fulfilled (Успішно виконаний)</span> — це стан Promise, у
+              якому асинхронна операція успішно завершилася та повернула
+              результат.
+            </p>
+            <br />
+            <p class="promises__description">Це означає, що:</p>
+            <ul class="promises__list m-list">
+              <li>операція завершилася успішно;</li>
+              <li>Promise отримав результат;</li>
+              <li>
+                цей результат можна обробити за допомогою методу
+                <code>then()</code>.
+              </li>
+            </ul>
+            <br />
+            <p class="promises__description">Приклад:</p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise = new Promise((resolve, reject) => {
+  resolve("Success!");
+});
+
+promise.then((result) => {
+  console.log(result);
+});
+
+// Success!</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">
+              У цьому прикладі <code>resolve("Success!")</code> успішно завершує
+              Promise та передає йому значення <code>"Success!"</code>.
+            </p>
+            <br />
+            <p class="promises__description">
+              Після цього метод <code>then()</code> отримує результат через
+              параметр <code>result</code>.
+            </p>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">
+              Rejected (Відхилений)
+            </h3>
+            <br />
+            <p class="promises__description">
+              <span>Rejected (Відхилений)</span> — це стан Promise, у якому
+              асинхронна операція завершилася невдало або виникла помилка.
+            </p>
+            <br />
+            <p class="promises__description">Це означає, що:</p>
+            <ul class="promises__list m-list">
+              <li>операція не завершилася успішно;</li>
+              <li>Promise отримав причину відхилення;</li>
+              <li>
+                помилку можна обробити за допомогою методу
+                <code>catch()</code>.
+              </li>
+            </ul>
+            <br />
+            <p class="promises__description">Приклад:</p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise = new Promise((resolve, reject) => {
+  reject(new Error("Something went wrong!"));
+});
+
+promise.catch((error) => {
+  console.log(error.message);
+});
+
+// Something went wrong!</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">
+              У цьому прикладі <code>reject()</code> відхиляє Promise та передає
+              йому об'єкт помилки.
+            </p>
+            <br />
+            <p class="promises__description">
+              Метод <code>catch()</code> отримує цю помилку через параметр
+              <code>error</code>.
+            </p>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">
+              Як змінюються стани Promise?
+            </h3>
+            <br />
+            <p class="promises__description">
+              Promise починає своє існування зі стану <code>pending</code>, а
+              після завершення операції переходить в один із двох кінцевих
+              станів: <code>fulfilled</code> або <code>rejected</code>.
+            </p>
+            <br />
+            <p class="promises__description">
+              <span>Важливо запам'ятати:</span>
+            </p>
+            <ul class="promises__list m-list">
+              <li>
+                Кожен Promise спочатку перебуває у стані
+                <code>pending</code>.
+              </li>
+              <li>
+                Після успішного завершення переходить у
+                <code>fulfilled</code>.
+              </li>
+              <li>У разі помилки переходить у <code>rejected</code>.</li>
+              <li>
+                Після переходу в <code>fulfilled</code> або
+                <code>rejected</code> стан Promise більше не змінюється.
+              </li>
+            </ul>
+            <br />
+            <p class="promises__description">
+              <span>Settled (Завершений)</span> — це загальна назва для двох
+              кінцевих станів Promise: <code>fulfilled</code> та
+              <code>rejected</code>.
+            </p>
+          </div>
+
+          <div class="promises__div border-bottom p15">
+            <h2 class="promises__title m-b15 title-adaptation">
+              4. then() (Обробка успішного результату Promise)
+            </h2>
+            <p class="promises__description">
+              <span>then()</span> — це метод об'єкта Promise, який дозволяє
+              обробити результат успішно виконаної асинхронної операції.
+            </p>
+            <br />
+            <p class="promises__description">
+              Простіше кажучи, <code>then()</code> повідомляє JavaScript, що
+              потрібно зробити, коли Promise успішно завершиться.
+            </p>
+            <br />
+            <p class="promises__description">Наприклад:</p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise = new Promise((resolve, reject) => {
+  resolve("Data received");
+});
+
+promise.then((result) => {
+  console.log(result);
+});
+
+// Data received</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ol class="promises__list m-list">
+              <li>Створюється Promise.</li>
+              <li>
+                Викликається <code>resolve("Data received")</code>, тому Promise
+                переходить у стан <code>fulfilled</code>.
+              </li>
+              <li>
+                Метод <code>then()</code> отримує результат Promise через
+                параметр <code>result</code>.
+              </li>
+              <li>Виконується функція всередині <code>then()</code>.</li>
+              <li>У консоль виводиться <code>Data received</code>.</li>
+            </ol>
+            <br />
+            <p class="promises__description">
+              <span>Важливо:</span> навіть якщо Promise вже успішно завершився
+              до виклику <code>then()</code>, передана функція все одно
+              виконається. Вона виконується асинхронно через чергу мікрозадач
+              (Microtask Queue).
+            </p>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">Синтаксис then()</h3>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="promises__code-box fig-nectar">
+              <pre><code>promise.then(onFulfilled, onRejected);
+
+Де:
+- promise — об'єкт Promise,
+для якого викликається метод;
+
+- onFulfilled — функція, яка виконується
+у разі успішного завершення Promise;
+
+- onRejected — необов'язкова функція,
+яка виконується у разі відхилення Promise.</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">
+              Метод <code>then()</code> може приймати дві функції:
+            </p>
+            <ul class="promises__list m-list">
+              <li>перша обробляє успішний результат;</li>
+              <li>друга обробляє помилку.</li>
+            </ul>
+            <br />
+            <p class="promises__description">
+              Зазвичай для обробки помилок використовують окремий метод
+              <code>catch()</code>, який дозволяє відокремити обробку помилок
+              від обробки успішного результату.
+            </p>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">
+              Отримання результату через параметр
+            </h3>
+            <br />
+            <p class="promises__description">
+              Коли Promise успішно завершується, значення, передане у
+              <code>resolve()</code>, автоматично передається першій функції
+              методу <code>then()</code>.
+            </p>
+            <br />
+
+            <p class="promises__description">Приклад:</p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise = new Promise((resolve, reject) => {
+  resolve(100);
+});
+
+promise.then((result) => {
+  console.log(result);
+});
+
+// 100</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">У цьому прикладі:</p>
+            <ul class="promises__list m-list">
+              <li>
+                <code>resolve(100)</code> передає Promise значення
+                <code>100</code>;
+              </li>
+              <li><code>then()</code> отримує це значення;</li>
+              <li>
+                <code>result</code> — параметр, у якому зберігається отримане
+                значення.
+              </li>
+            </ul>
+            <br />
+            <p class="promises__description">
+              Назву <code>result</code> ми обираємо самостійно. Можна
+              використовувати, наприклад, <code>data</code>,
+              <code>value</code> або іншу зрозумілу назву.
+            </p>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">
+              Повернення значення з then()
+            </h3>
+            <br />
+            <p class="promises__description">
+              Метод <code>then()</code> завжди повертає новий Promise. Якщо
+              всередині функції <code>then()</code> повернути звичайне значення
+              через <code>return</code>, цей новий Promise успішно завершиться
+              та отримає повернуте значення.
+            </p>
+            <br />
+            <p class="promises__description">Приклад:</p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise = new Promise((resolve, reject) => {
+  resolve(10);
+});
+
+promise.then((result) => {
+  return result * 2;
+}).then((newResult) => {
+  console.log(newResult);
+});
+
+// 20</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ol class="promises__list m-list">
+              <li>Початковий Promise повертає значення <code>10</code>.</li>
+              <li>
+                Перший <code>then()</code> отримує його через
+                <code>result</code>.
+              </li>
+              <li>
+                Виконується <code>return result * 2</code>, тобто повертається
+                <code>20</code>.
+              </li>
+              <li>
+                Метод <code>then()</code> створює новий Promise, який успішно
+                завершується зі значенням <code>20</code>.
+              </li>
+              <li>
+                Наступний <code>then()</code> отримує це значення через
+                <code>newResult</code>.
+              </li>
+              <li>У консоль виводиться <code>20</code>.</li>
+            </ol>
+            <br />
+            <p class="promises__description">
+              Так можна послідовно обробляти результати асинхронних операцій.
+            </p>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">
+              Promise Chaining (Ланцюжок Promise)
+            </h3>
+            <br />
+            <p class="promises__description">
+              <span>Promise Chaining (Ланцюжок Promise)</span> — це послідовне
+              використання декількох методів <code>then()</code>, де результат
+              попереднього методу передається наступному.
+            </p>
+            <br />
+            <p class="promises__description">
+              Це дозволяє виконувати декілька операцій одну за одною,
+              використовуючи результати попередніх операцій.
+            </p>
+            <br />
+            <p class="promises__description">Приклад:</p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise = new Promise((resolve) => {
+  resolve(5);
+});
+
+promise
+  .then((result) => {
+    console.log(result);
+    return result + 5;
+  })
+  .then((result) => {
+    console.log(result);
+    return result * 2;
+  })
+  .then((result) => {
+    console.log(result);
+  });
+
+// 5
+// 10
+// 20</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ol class="promises__list m-list">
+              <li>
+                Створюється Promise, який успішно завершується зі значенням
+                <code>5</code>.
+              </li>
+              <li>
+                Перший <code>then()</code> отримує <code>5</code> і повертає
+                <code>10</code>.
+              </li>
+              <li>
+                Другий <code>then()</code> отримує <code>10</code> і повертає
+                <code>20</code>.
+              </li>
+              <li>
+                Третій <code>then()</code> отримує <code>20</code>
+                та виводить його в консоль.
+              </li>
+            </ol>
+            <br />
+            <p class="promises__description">
+              <span>Важливо:</span> кожен наступний <code>then()</code>
+              очікує на результат попереднього Promise. Якщо попередній
+              <code>then()</code> повертає Promise, наступний дочекається його
+              завершення та отримає його результат.
+            </p>
+          </div>
+
+          <div class="promises__div border-bottom p15">
+            <h2 class="promises__title m-b15 title-adaptation">
+              5. catch() — Обробка помилок Promise
+            </h2>
+            <p class="promises__description">
+              <span>catch()</span> — метод Promise, який дозволяє обробити
+              помилку або відхилений Promise (rejected). Він використовується,
+              щоб визначити, що потрібно зробити, якщо асинхронна операція
+              завершилася невдало.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="promises__code-box fig-nectar">
+              <pre><code>promise.catch(onRejected);
+
+Де:
+- promise — Promise, помилку
+якого потрібно обробити.
+
+- onRejected — функція, яка виконається
+у разі відхилення Promise.
+</code></pre>
+            </div>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">Як працює catch()?</h3>
+            <br />
+            <p class="promises__description">
+              Якщо Promise переходить у стан <b>rejected</b>, функція, передана
+              в catch(), виконується. У неї передається значення, яке було
+              передане в reject().
+            </p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise = new Promise((resolve, reject) => {
+  reject("Something went wrong!");
+});
+
+promise.catch((error) => {
+  console.log(error);
+});</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">У цьому прикладі:</p>
+            <ol class="promises__list m-list">
+              <li>Створюється Promise.</li>
+              <li>
+                Викликається reject() — Promise переходить у стан rejected.
+              </li>
+              <li>Метод catch() перехоплює відхилення Promise.</li>
+              <li>
+                Функція отримує передане в reject() значення через параметр
+                error.
+              </li>
+              <li>У консоль виводиться повідомлення про помилку.</li>
+            </ol>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">
+              Обробка об'єкта Error
+            </h3>
+            <br />
+            <p class="promises__description">
+              Для створення помилок у JavaScript зазвичай використовують
+              вбудований об'єкт <b>Error</b>. Він дозволяє передати зрозуміле
+              повідомлення про те, що саме пішло не так.
+            </p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise = new Promise((resolve, reject) => {
+  reject(new Error("Something went wrong!"));
+});
+
+promise.catch((error) => {
+  console.log(error.message);
+});</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">У цьому прикладі:</p>
+            <ul class="promises__list m-list">
+              <li><b>new Error()</b> створює об'єкт помилки.</li>
+              <li><b>reject()</b> передає цей об'єкт у відхилений Promise.</li>
+              <li>
+                <b>error</b> — параметр, через який функція catch() отримує
+                об'єкт помилки.
+              </li>
+              <li>
+                <b>error.message</b> — властивість, яка містить текст
+                повідомлення про помилку.
+              </li>
+            </ul>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">
+              Обробка помилок у ланцюжку Promise
+            </h3>
+            <br />
+            <p class="promises__description">
+              Метод catch() може обробляти не тільки помилки, передані через
+              reject(), а й помилки, які виникають під час виконання функцій у
+              попередніх методах then().
+            </p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise = new Promise((resolve) => {
+  resolve("Success!");
+});
+
+promise
+  .then((result) => {
+    console.log(result);
+    throw new Error("Something went wrong!");
+  })
+  .catch((error) => {
+    console.log(error.message);
+  });</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">У цьому прикладі:</p>
+            <ol class="promises__list m-list">
+              <li>
+                Promise успішно завершується та передає значення "Success!".
+              </li>
+              <li>Перший then() отримує це значення.</li>
+              <li>
+                Команда <b>throw new Error()</b> створює та викидає помилку.
+              </li>
+              <li>
+                Виконання поточного ланцюжка переходить до найближчого
+                наступного обробника помилок — catch().
+              </li>
+              <li>catch() отримує помилку та виводить її повідомлення.</li>
+            </ol>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">Що повертає catch()?</h3>
+            <br />
+            <p class="promises__description">
+              Як і then(), метод catch() завжди повертає новий Promise. Тому
+              після нього можна продовжувати ланцюжок за допомогою then() або
+              іншого catch().
+            </p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise = new Promise((resolve, reject) => {
+  reject("Something went wrong!");
+});
+
+promise
+  .catch((error) => {
+    console.log(error);
+    return "Error handled";
+  })
+  .then((result) => {
+    console.log(result);
+  });</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">
+              У цьому прикладі catch() обробляє помилку та повертає звичайний
+              рядок "Error handled". Оскільки callback-функція повернула
+              звичайне значення, новий Promise стає fulfilled. Тому наступний
+              then() виконується та отримує це значення.
+            </p>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">Важливо запам'ятати^</h3>
+            <ul class="promises__list m-list">
+              <li>catch() обробляє відхилені Promise (rejected).</li>
+              <li>
+                Він також може перехоплювати помилки, які виникли в попередніх
+                then().
+              </li>
+              <li>Помилка передається у callback-функцію через її параметр.</li>
+              <li>
+                catch() повертає новий Promise, тому ланцюжок можна
+                продовжувати.
+              </li>
+              <li>
+                Якщо помилку не обробити, вона продовжить передаватися далі по
+                ланцюжку Promise.
+              </li>
+            </ul>
+          </div>
+
+          <div class="promises__div border-bottom p15">
+            <h2 class="promises__title m-b15 title-adaptation">
+              6. finally() — Виконання коду після завершення Promise
+            </h2>
+            <p class="promises__description">
+              <span>finally()</span> — метод Promise, який виконує передану
+              функцію після того, як Promise завершується, незалежно від
+              результату: успішного (fulfilled) чи невдалого (rejected).
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="promises__code-box fig-nectar">
+              <pre><code>promise.finally(onFinally);
+
+Де:
+- promise — Promise, після завершення
+якого потрібно виконати код.
+
+- onFinally — функція, яка виконається
+після завершення Promise.
+</code></pre>
+            </div>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">Як працює finally()?</h3>
+            <br />
+            <p class="promises__description">
+              Функція, передана в finally(), виконується незалежно від того, чим
+              завершився Promise. Вона не отримує результат Promise або причину
+              помилки як аргумент.
+            </p>
+            <br />
+            <p class="promises__description">
+              Розглянемо приклад успішного завершення Promise:
+            </p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise = new Promise((resolve) => {
+  resolve("Data received");
+});
+
+promise
+  .then((result) => {
+    console.log(result);
+  })
+  .finally(() => {
+    console.log("Operation completed");
+  });
+
+//Data received
+//Operation completed</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">У цьому прикладі:</p>
+            <ol class="promises__list m-list">
+              <li>Promise успішно завершується через resolve().</li>
+              <li>Метод then() отримує результат і виводить його в консоль.</li>
+              <li>
+                Після цього виконується finally() і виводить повідомлення про
+                завершення операції.
+              </li>
+            </ol>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">
+              finally() при помилці
+            </h3>
+            <br />
+            <p class="promises__description">
+              Якщо Promise завершується помилкою (rejected), finally() також
+              виконується. Для нього не має значення, чи завершилася операція
+              успішно, чи невдало.
+            </p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise = new Promise((resolve, reject) => {
+  reject(new Error("Something went wrong!"));
+});
+
+promise
+  .catch((error) => {
+    console.log(error.message);
+  })
+  .finally(() => {
+    console.log("Operation completed");
+  });
+
+//Something went wrong!
+//Operation completed</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">У цьому прикладі:</p>
+            <ol class="promises__list m-list">
+              <li>Promise відхиляється через reject().</li>
+              <li>Метод catch() обробляє помилку.</li>
+              <li>
+                Після цього виконується finally(), оскільки Promise завершився.
+              </li>
+            </ol>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">
+              Для чого використовують finally()?
+            </h3>
+            <br />
+            <p class="promises__description">
+              finally() зазвичай використовують для виконання дій, які потрібно
+              зробити після завершення операції незалежно від її результату.
+            </p>
+            <br />
+            <p class="promises__description">Наприклад:</p>
+            <ul class="promises__list m-list">
+              <li>Приховати індикатор завантаження (loading).</li>
+              <li>Завершити анімацію завантаження.</li>
+              <li>Очистити тимчасові ресурси.</li>
+              <li>Виконати спільні дії після успіху або помилки.</li>
+            </ul>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">
+              Що повертає finally()?
+            </h3>
+            <br />
+            <p class="promises__description">
+              Як і then() та catch(), метод finally() повертає новий Promise.
+              Зазвичай він зберігає початковий результат або причину помилки,
+              якщо функція finally() завершується без помилки.
+            </p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise = new Promise((resolve) => {
+  resolve("Success!");
+});
+
+promise
+  .finally(() => {
+    console.log("Finished");
+  })
+  .then((result) => {
+    console.log(result);
+  });
+
+//Finished
+//Success!</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">Результат у консолі:</p>
+            <p class="promises__description">
+              У цьому прикладі finally() виконується, але не змінює початкове
+              значення "Success!". Тому наступний then() отримує те саме
+              значення.
+            </p>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">Важливо запам'ятати:</h3>
+            <ul class="promises__list m-list">
+              <li>
+                finally() виконується після завершення Promise незалежно від
+                результату.
+              </li>
+              <li>Він не отримує результат або помилку як аргумент.</li>
+              <li>
+                Зазвичай використовується для спільних дій після завершення
+                операції.
+              </li>
+              <li>Повертає новий Promise.</li>
+              <li>
+                Якщо функція finally() завершується без помилки, початковий
+                результат або причина відхилення зберігаються.
+              </li>
+            </ul>
+          </div>
+
+          <div class="promises__div border-bottom p15">
+            <h2 class="promises__title m-b15 title-adaptation">
+              7. Promise Chaining — Ланцюжки Promise
+            </h2>
+            <p class="promises__description">
+              <span>Promise Chaining (Ланцюжок Promise)</span> — це спосіб
+              послідовного виконання кількох операцій за допомогою методів
+              then(), catch() та finally(). Результат, повернутий одним
+              обробником, може передаватися наступному обробнику в ланцюжку.
+            </p>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">
+              Як працює Promise Chaining?
+            </h3>
+            <br />
+            <p class="promises__description">
+              Кожен виклик then() повертає новий Promise. Завдяки цьому після
+              одного then() можна викликати наступний then(), створюючи
+              послідовний ланцюжок операцій.
+            </p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise = new Promise((resolve) => {
+  resolve(5);
+});
+
+promise
+  .then((result) => {
+    return result * 2;
+  })
+  .then((result) => {
+    return result + 10;
+  })
+  .then((result) => {
+    console.log(result);
+  });
+
+//20</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">У цьому прикладі:</p>
+            <ol class="promises__list m-list">
+              <li>Початковий Promise передає значення 5 через resolve().</li>
+              <li>
+                Перший then() отримує 5 і повертає результат множення на 2 — 10.
+              </li>
+              <li>Другий then() отримує 10 і додає 10 — повертає 20.</li>
+              <li>Третій then() отримує 20 та виводить його в консоль.</li>
+            </ol>
+            <br />
+            <p class="promises__description">
+              <span>Важливо:</span> наступний then() отримує значення, яке
+              повернув попередній then() через return, а не початкове значення
+              Promise.
+            </p>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">
+              Передача Promise наступному then()
+            </h3>
+            <br />
+            <p class="promises__description">
+              Обробник then() може повертати не тільки звичайне значення, а й
+              інший Promise. У такому випадку наступний then() чекатиме, поки
+              повернутий Promise завершиться, і отримає його результат.
+            </p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise = new Promise((resolve) => {
+  resolve(5);
+});
+
+promise
+  .then((result) => {
+    return new Promise((resolve) => {
+      resolve(result * 2);
+    });
+  })
+  .then((result) => {
+    console.log(result);
+  });
+
+//10</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">У цьому прикладі:</p>
+            <ol class="promises__list m-list">
+              <li>Початковий Promise передає значення 5.</li>
+              <li>Перший then() отримує це значення.</li>
+              <li>
+                Усередині нього створюється новий Promise, який повертає
+                результат 5 * 2.
+              </li>
+              <li>Наступний then() чекає на завершення цього Promise.</li>
+              <li>Після успішного завершення він отримує значення 10.</li>
+            </ol>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">
+              Обробка помилок у ланцюжку
+            </h3>
+            <br />
+            <p class="promises__description">
+              Якщо Promise відхиляється або в одному з then() виникає помилка,
+              наступні then() пропускаються до моменту, поки помилка не буде
+              оброблена через catch().
+            </p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise = new Promise((resolve) => {
+  resolve(5);
+});
+
+promise
+  .then((result) => {
+    return result * 2;
+  })
+  .then((result) => {
+    throw new Error("Something went wrong!");
+  })
+  .then((result) => {
+    console.log("This will not execute");
+  })
+  .catch((error) => {
+    console.log(error.message);
+  });
+
+//Something went wrong!</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">У цьому прикладі:</p>
+            <ol class="promises__list m-list">
+              <li>Перший then() отримує 5 та повертає 10.</li>
+              <li>Другий then() викликає throw і створює помилку.</li>
+              <li>
+                Наступний then() пропускається, оскільки ланцюжок перейшов у
+                стан rejected.
+              </li>
+              <li>catch() перехоплює помилку та виводить її повідомлення.</li>
+            </ol>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">
+              Відновлення ланцюжка після catch()
+            </h3>
+            <br />
+            <p class="promises__description">
+              Якщо catch() обробляє помилку та повертає звичайне значення,
+              Promise, який він повертає, стає fulfilled. Завдяки цьому
+              виконання ланцюжка може продовжитися через наступний then().
+            </p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise = new Promise((resolve, reject) => {
+  reject("Something went wrong!");
+});
+
+promise
+  .catch((error) => {
+    console.log(error);
+    return "Default value";
+  })
+  .then((result) => {
+    console.log(result);
+  });
+
+//Something went wrong!
+//Default value</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">
+              У цьому прикладі catch() обробляє помилку та повертає нове
+              значення. Наступний then() отримує це значення, тому ланцюжок
+              продовжує виконуватися успішно.
+            </p>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">Важливо запам'ятати:</h3>
+            <ul class="promises__list m-list">
+              <li>
+                Promise Chaining дозволяє послідовно виконувати кілька операцій.
+              </li>
+              <li>Кожен then() повертає новий Promise.</li>
+              <li>
+                Звичайне значення, повернуте через return, передається
+                наступному then().
+              </li>
+              <li>
+                Якщо then() повертає Promise, наступний then() очікує його
+                завершення.
+              </li>
+              <li>
+                Якщо виникає помилка, вона передається далі по ланцюжку до
+                catch().
+              </li>
+              <li>
+                Після обробки помилки через catch() ланцюжок може продовжитися.
+              </li>
+            </ul>
+          </div>
+
+          <div class="promises__div border-bottom p15">
+            <h2 class="promises__title m-b15 title-adaptation">
+              8. Promise.resolve() та Promise.reject()
+            </h2>
+            <p class="promises__description">
+              <span>Promise.resolve()</span> та <span>Promise.reject()</span> —
+              це статичні методи об'єкта Promise, які дозволяють створювати
+              Promise, одразу встановлюючи для нього стан fulfilled або
+              rejected.
+            </p>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">Promise.resolve()</h3>
+            <br />
+            <p class="promises__description">
+              <span>Promise.resolve()</span> — метод, який створює Promise,
+              одразу завершений успішно (fulfilled), і передає йому вказане
+              значення.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="promises__code-box fig-nectar f-s-adaptation">
+              <pre><code>Promise.resolve(value);
+
+Де:
+- value — значення, яке буде передане Promise.
+</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">Розглянемо приклад:</p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise = Promise.resolve("Success!");
+
+promise.then((result) => {
+  console.log(result);
+});
+
+//Success!</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">У цьому прикладі:</p>
+            <ol class="promises__list m-list">
+              <li>Promise.resolve() створює Promise зі станом fulfilled.</li>
+              <li>Значення "Success!" передається в Promise.</li>
+              <li>Метод then() отримує це значення через параметр result.</li>
+              <li>У консоль виводиться "Success!".</li>
+            </ol>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">Promise.reject()</h3>
+            <br />
+            <p class="promises__description">
+              <span>Promise.reject()</span> — метод, який створює Promise,
+              одразу завершений із помилкою (rejected), і передає йому вказану
+              причину відхилення.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="promises__code-box fig-nectar">
+              <pre><code>Promise.reject(reason);
+
+Де:
+- reason — причина, через яку
+Promise відхиляється.
+</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">Розглянемо приклад:</p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const promise = Promise.reject(
+  new Error("Something went wrong!")
+);
+
+promise.catch((error) => {
+  console.log(error.message);
+});
+
+//Something went wrong!</code></pre>
+            </div>
+            <br />
+            <p class="promises__description">У цьому прикладі:</p>
+            <ol class="promises__list m-list">
+              <li>Promise.reject() створює Promise зі станом rejected.</li>
+              <li>У нього передається об'єкт помилки Error.</li>
+              <li>Метод catch() перехоплює помилку.</li>
+              <li>Властивість error.message повертає текст повідомлення.</li>
+            </ol>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">
+              Чим відрізняються Promise.resolve() та Promise.reject()?
+            </h3>
+            <br />
+            <p class="promises__description">
+              Обидва методи створюють Promise, але встановлюють для нього різні
+              початкові стани:
+            </p>
+            <ul class="promises__list m-list">
+              <li>
+                <b>Promise.resolve(value)</b> — створює успішно завершений
+                Promise (fulfilled).
+              </li>
+              <li>
+                <b>Promise.reject(reason)</b> — створює відхилений Promise
+                (rejected).
+              </li>
+            </ul>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">
+              Чим ці методи відрізняються від new Promise()?
+            </h3>
+            <br />
+            <p class="promises__description">
+              За допомогою new Promise() можна самостійно визначити умови, за
+              яких Promise завершиться успішно або з помилкою. Для цього
+              використовують функції resolve() та reject().
+            </p>
+            <br />
+            <p class="promises__description">
+              Натомість Promise.resolve() та Promise.reject() дозволяють одразу
+              створити Promise з потрібним станом, коли додаткова логіка не
+              потрібна.
+            </p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>// За допомогою new Promise()
+
+const promise1 = new Promise((resolve) => {
+  resolve("Success!");
+});
+
+// За допомогою Promise.resolve()
+
+const promise2 = Promise.resolve("Success!");</code></pre>
+            </div>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">Важливо запам'ятати:</h3>
+            <ul class="promises__list m-list">
+              <li>Promise.resolve() створює Promise зі станом fulfilled.</li>
+              <li>Promise.reject() створює Promise зі станом rejected.</li>
+              <li>Обидва методи є статичними методами об'єкта Promise.</li>
+              <li>
+                Для їх використання не потрібно створювати Promise через new.
+              </li>
+              <li>
+                Обробляти результат Promise.resolve() можна через then(), а
+                помилку Promise.reject() — через catch().
+              </li>
+            </ul>
+          </div>
+
+          <div class="promises__div p15">
+            <h2 class="promises__title m-b15 title-adaptation">
+              9. Методи для роботи з кількома Promise одночасно
+            </h2>
+            <p class="promises__description">
+              JavaScript має спеціальні статичні методи класу
+              <span>Promise</span>, які дозволяють працювати з кількома Promise
+              одночасно. Вони допомагають запускати декілька асинхронних
+              операцій, очікувати на їх завершення та отримувати результати.
+            </p>
+            <br />
+            <p class="promises__description">Основні методи:</p>
+            <ul class="promises__list m-list">
+              <li>
+                <b>Promise.all()</b> — очікує успішного виконання всіх Promise.
+              </li>
+              <li>
+                <b>Promise.allSettled()</b> — очікує завершення всіх Promise
+                незалежно від результату.
+              </li>
+              <li>
+                <b>Promise.race()</b> — повертає результат першого Promise, який
+                завершився.
+              </li>
+              <li>
+                <b>Promise.any()</b> — повертає результат першого успішно
+                виконаного Promise.
+              </li>
+            </ul>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">1. Promise.all()</h3>
+            <br />
+            <p class="promises__description">
+              <span>Promise.all()</span> — метод, який приймає набір Promise та
+              повертає новий Promise, який успішно виконується лише тоді, коли
+              успішно завершаться всі Promise з переданого набору.
+            </p>
+            <br />
+            <p class="promises__description">
+              Якщо хоча б один Promise завершиться з помилкою (rejected),
+              загальний Promise також завершиться з помилкою.
+            </p>
+            <br />
+            <p><b>Як працює Promise.all()?</b></p>
+            <ul class="promises__list m-list">
+              <li>Приймає набір Promise.</li>
+              <li>Очікує завершення всіх переданих Promise.</li>
+              <li>Якщо всі Promise успішні, повертає масив результатів.</li>
+              <li>
+                Результати розташовуються в тому самому порядку, у якому Promise
+                були передані, незалежно від того, у якому порядку вони
+                завершилися.
+              </li>
+              <li>
+                Якщо хоча б один Promise завершується з помилкою, загальний
+                Promise стає rejected.
+              </li>
+            </ul>
+            <br />
+            <p class="promises__description">
+              <span>Важливо:</span> Promise.all() не скасовує інші операції,
+              якщо один із Promise завершився з помилкою.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="promises__code-box fig-nectar">
+              <pre><code>Promise.all(iterable);
+
+Де:
+- iterable — набір Promise або
+інших значень, наприклад масив.</code></pre>
+            </div>
+            <br />
+            <p><b>Приклад успішного виконання:</b></p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise1 = Promise.resolve("Перший результат");
+const promise2 = Promise.resolve("Другий результат");
+const promise3 = Promise.resolve("Третій результат");
+
+Promise.all([promise1, promise2, promise3])
+  .then((results) => {
+    console.log(results);
+  });
+
+// Очікуваний вивід:
+["Перший результат", "Другий результат", "Третій результат"]</code></pre>
+            </div>
+            <br />
+            <p><b>Приклад, коли один із Promise завершується з помилкою:</b></p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise1 = Promise.resolve("Успішно");
+const promise2 = Promise.reject("Помилка");
+const promise3 = Promise.resolve("Також успішно");
+
+Promise.all([promise1, promise2, promise3])
+  .then((results) => {
+    console.log(results);
+  })
+  .catch((error) => {
+    console.log(error);
+  });
+
+// Очікуваний вивід:
+"Помилка"</code></pre>
+            </div>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">
+              2. Promise.allSettled()
+            </h3>
+            <br />
+            <p class="promises__description">
+              <span>Promise.allSettled()</span> — метод, який приймає набір
+              Promise та повертає новий Promise, який виконується після
+              завершення всіх переданих Promise незалежно від того, успішно вони
+              завершилися чи з помилкою.
+            </p>
+            <br />
+            <p class="promises__description">
+              На відміну від Promise.all(), цей метод не припиняє очікування,
+              якщо один із Promise завершується з помилкою.
+            </p>
+            <br />
+            <p><b>Як працює Promise.allSettled()?</b></p>
+            <ul class="promises__list m-list">
+              <li>Приймає набір Promise.</li>
+              <li>Очікує завершення кожного Promise.</li>
+              <li>Повертає масив об'єктів із результатами кожного Promise.</li>
+              <li>
+                Для успішного Promise об'єкт містить властивість status зі
+                значенням "fulfilled" та value з результатом.
+              </li>
+              <li>
+                Для Promise з помилкою об'єкт містить status зі значенням
+                "rejected" та reason з причиною помилки.
+              </li>
+            </ul>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="promises__code-box fig-nectar">
+              <pre><code>Promise.allSettled(iterable);
+
+Де:
+- iterable — набір Promise або
+інших значень, наприклад масив.</code></pre>
+            </div>
+            <br />
+            <p><b>Приклад:</b></p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise1 = Promise.resolve("Дані отримано");
+const promise2 = Promise.reject("Помилка завантаження");
+const promise3 = Promise.resolve("Запит виконано");
+
+Promise.allSettled([promise1, promise2, promise3])
+  .then((results) => {
+    console.log(results);
+  });
+
+// Очікуваний вивід:
+[
+ { status: "fulfilled", value: "Дані отримано" },
+ { status: "rejected", reason: "Помилка завантаження" },
+ { status: "fulfilled", value: "Запит виконано" }
+]</code></pre>
+            </div>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">3. Promise.race()</h3>
+            <br />
+            <p class="promises__description">
+              <span>Promise.race()</span> — метод, який приймає набір Promise та
+              повертає новий Promise, результат якого визначається першим
+              Promise, що завершився.
+            </p>
+            <br />
+            <p class="promises__description">
+              Перший Promise може завершитися як успішно (fulfilled), так і з
+              помилкою (rejected).
+            </p>
+            <br />
+            <p><b>Як працює Promise.race()?</b></p>
+            <ul class="promises__list m-list">
+              <li>Приймає набір Promise.</li>
+              <li>Очікує, поки один із них завершиться першим.</li>
+              <li>Якщо перший Promise успішний, повертає його результат.</li>
+              <li>
+                Якщо перший Promise завершився з помилкою, повертає цю помилку.
+              </li>
+              <li>
+                Результати інших Promise вже не впливають на загальний Promise.
+              </li>
+            </ul>
+            <br />
+            <p class="promises__description">
+              Важливо: Promise.race() не скасовує інші операції. Вони
+              продовжують виконуватися, навіть якщо загальний Promise уже
+              отримав результат.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="promises__code-box fig-nectar">
+              <pre><code>Promise.race(iterable);
+
+Де:
+- iterable — набір Promise або
+інших значень, наприклад масив.</code></pre>
+            </div>
+            <br />
+            <p><b>Приклад:</b></p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise1 = new Promise((resolve) => {
+  setTimeout(() => resolve("Перший Promise"), 2000);
+});
+
+const promise2 = new Promise((resolve) => {
+  setTimeout(() => resolve("Другий Promise"), 1000);
+});
+
+const promise3 = new Promise((resolve) => {
+  setTimeout(() => resolve("Третій Promise"), 3000);
+});
+
+Promise.race([promise1, promise2, promise3])
+  .then((result) => {
+    console.log(result);
+  });
+
+// Очікуваний вивід через 1 секунду:
+"Другий Promise"</code></pre>
+            </div>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">4. Promise.any()</h3>
+            <br />
+            <p class="promises__description">
+              <span>Promise.any()</span> — метод, який приймає набір Promise та
+              повертає новий Promise, який успішно виконується після першого
+              успішно завершеного Promise.
+            </p>
+            <br />
+            <p class="promises__description">
+              На відміну від Promise.race(), цей метод ігнорує помилки окремих
+              Promise та продовжує очікувати на успішний результат інших.
+            </p>
+            <br />
+            <p><b>Як працює Promise.any()?</b></p>
+            <ul class="promises__list m-list">
+              <li>Приймає набір Promise.</li>
+              <li>Очікує на перший успішно виконаний Promise.</li>
+              <li>Повертає результат першого успішного Promise.</li>
+              <li>
+                Якщо один або декілька Promise завершилися з помилкою, продовжує
+                очікувати на інші.
+              </li>
+              <li>
+                Якщо всі Promise завершилися з помилкою, загальний Promise також
+                завершується з помилкою AggregateError.
+              </li>
+            </ul>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="promises__code-box fig-nectar">
+              <pre><code>Promise.any(iterable);
+
+Де:
+- iterable — набір Promise або
+інших значень, наприклад масив.</code></pre>
+            </div>
+            <br />
+            <p><b>Приклад успішного виконання:</b></p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise1 = Promise.reject("Перша помилка");
+const promise2 = new Promise((resolve) => {
+  setTimeout(() => resolve("Успішний результат"), 2000);
+});
+const promise3 = Promise.reject("Третя помилка");
+
+Promise.any([promise1, promise2, promise3])
+  .then((result) => {
+    console.log(result);
+  })
+  .catch((error) => {
+    console.log(error);
+  });
+
+// Очікуваний вивід через 2 секунди:
+"Успішний результат"</code></pre>
+            </div>
+            <br />
+            <p><b>Приклад, коли всі Promise завершуються з помилкою:</b></p>
+            <br />
+            <div
+              class="promises__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const promise1 = Promise.reject("Перша помилка");
+const promise2 = Promise.reject("Друга помилка");
+
+Promise.any([promise1, promise2])
+  .catch((error) => {
+    console.log(error.name);
+    console.log(error.errors);
+  });
+
+// Очікуваний вивід:
+"AggregateError"
+["Перша помилка", "Друга помилка"]</code></pre>
+            </div>
+            <br />
+            <h3 class="promises__subtitle velvet-dusk">Порівняння методів</h3>
+            <br />
+            <p class="promises__description">
+              Усі чотири методи працюють із кількома Promise, але кожен із них
+              має власний принцип визначення результату.
+            </p>
+            <br />
+            <ul class="promises__list m-list">
+              <li>
+                <b>Promise.all()</b> — потрібні успішні результати всіх Promise.
+                Помилка хоча б одного призводить до відхилення загального
+                Promise.
+              </li>
+              <li>
+                <b>Promise.allSettled()</b> — потрібно отримати результати всіх
+                Promise, навіть якщо деякі завершилися з помилкою.
+              </li>
+              <li>
+                <b>Promise.race()</b> — потрібен результат того Promise, який
+                завершиться першим, незалежно від успіху чи помилки.
+              </li>
+              <li>
+                <b>Promise.any()</b> — потрібен перший успішний результат, а
+                помилки окремих Promise не мають зупиняти очікування.
+              </li>
+            </ul>
+            <br />
+            <p class="promises__description">
+              <span>Зверни увагу:</span> якщо передати порожній набір Promise,
+              Promise.all() поверне успішний результат із порожнім масивом,
+              Promise.allSettled() — також успішний результат із порожнім
+              масивом, Promise.race() залишиться в стані pending, а
+              Promise.any() завершиться помилкою AggregateError.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

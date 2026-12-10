@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Work with data</title>
+    <link rel="stylesheet" href="../../fonts/stylesheet.css" />
+    <link rel="stylesheet" href="../../styles/styles.css" />
+    <link rel="stylesheet" href="../../styles/media.css" />
+  </head>
+  <body>
+    <header class="header background-accent center-txt basic-padding">
+      <div class="container">
+        <div class="header__div flex column gap">
+          <h1 class="header__title">Work with data</h1>
+          <p class="header__description peach-veil fs15">
+            working with data means storing, accessing, modifying, and
+            processing information in JavaScript
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="main background basic-padding">
+      <section class="wwd">
+        <div class="wwd__container container">
+          <div class="wwd__div border-bottom p15">
+            <br />
+            <h2 class="wwd__title m-b15 title-adaptation">
+              1. Що таке API та взаємодія клієнт–сервер
+            </h2>
+            <br />
+            <p class="wwd__description">
+              <span>API</span> — це набір правил, протоколів та інструментів,
+              які дозволяють різним програмам або компонентам взаємодіяти між
+              собою та обмінюватися даними.
+            </p>
+            <br />
+            <p class="wwd__description">
+              <span>Клієнт</span> — це сторона, яка ініціює запит і очікує на
+              дані або дію, наприклад браузер користувача чи фронтенд-додаток.
+            </p>
+            <br />
+            <p class="wwd__description">
+              <span>Сервер</span> — це віддалена програма або система, яка
+              приймає запити від клієнта, обробляє їх, звертається до баз даних
+              чи сервісів та повертає відповідь.
+            </p>
+            <br />
+            <h3 class="wwd__subtitle velvet-dusk">
+              Як відбувається обмін даними?
+            </h3>
+            <br />
+            <p class="wwd__description">
+              Взаємодія клієнта та сервера через API зазвичай будується за
+              моделлю «запит — відповідь»:
+            </p>
+            <br />
+            <ol class="wwd__list m-list">
+              <li>
+                Клієнт формує запит до певної адреси API (наприклад, на
+                отримання списку товарів або профілю користувача).
+              </li>
+              <li>
+                Сервер отримує запит, перевіряє права доступу та готує потрібні
+                дані.
+              </li>
+              <li>
+                Сервер повертає клієнту відповідь із даними та статусом
+                виконання запиту.
+              </li>
+            </ol>
+            <br />
+            <p class="wwd__description">
+              <span>Важливо:</span> фронтенду не потрібно знати, як саме
+              влаштована внутрішня логіка сервера або база даних — достатньо
+              знати правила звернення до API та формат даних, який він повертає.
+            </p>
+          </div>
+
+          <div class="wwd__div border-bottom p15">
+            <br />
+            <h2 class="wwd__title m-b15 title-adaptation">2. HTTP-запити</h2>
+            <br />
+            <p class="wwd__description">
+              <span>HTTP</span> — це протокол передачі даних, за яким клієнт і
+              сервер обмінюються запитами та відповідями у вебсередовищі.
+            </p>
+            <br />
+            <p class="wwd__description">
+              Коли фронтенд звертається до API, він формує HTTP-запит, який
+              містить адресу (URL), метод запиту, заголовки (headers) і за
+              потреби тіло (body) з даними.
+            </p>
+            <br />
+            <h3 class="wwd__subtitle velvet-dusk">Основні HTTP-методи</h3>
+            <br />
+            <p class="wwd__description">
+              <span>HTTP-метод</span> вказує на те, яку саме дію клієнт хоче
+              виконати з ресурсом на сервері:
+            </p>
+            <br />
+            <ul class="wwd__list m-list">
+              <li><code>GET</code> — отримання даних із сервера;</li>
+              <li>
+                <code>POST</code> — створення нового ресурсу або відправлення
+                даних;
+              </li>
+              <li><code>PUT</code> — повне оновлення існуючого ресурсу;</li>
+              <li>
+                <code>PATCH</code> — часткове оновлення існуючого ресурсу;
+              </li>
+              <li><code>DELETE</code> — видалення ресурсу.</li>
+            </ul>
+            <br />
+            <h3 class="wwd__subtitle velvet-dusk">Статус-коди відповідей</h3>
+            <br />
+            <p class="wwd__description">
+              <span>Статус-код</span> — це тризначне число у відповіді сервера,
+              яке показує результат обробки запиту:
+            </p>
+            <br />
+            <ul class="wwd__list m-list">
+              <li>
+                <code>200</code> / <code>201</code> — запит виконано успішно або
+                створено новий ресурс;
+              </li>
+              <li><code>400</code> — некоректний запит з боку клієнта;</li>
+              <li>
+                <code>401</code> / <code>403</code> — проблема з автентифікацією
+                або доступом;
+              </li>
+              <li>
+                <code>404</code> — ресурс за вказаною адресою не знайдено;
+              </li>
+              <li><code>500</code> — внутрішня помилка на боці сервера.</li>
+            </ul>
+            <br />
+            <p class="wwd__description">
+              <span>Важливо:</span> статус-код у групі
+              <code>4xx</code> найчастіше вказує на помилку в запиті клієнта, а
+              <code>5xx</code> — на збій або помилку на сервері.
+            </p>
+            <br />
+            <p class="wwd__description">
+              Повний перелік усіх кодів стану можна переглянути за посиланням:
+              <a
+                class="wwd__link"
+                href="https://hostiq.ua/wiki/ukr/http-status-codes/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                HTTP статус-коди на HOSTiQ Wiki </a
+              >.
+            </p>
+          </div>
+
+          <div class="wwd__div border-bottom p15">
+            <br />
+            <h2 class="wwd__title m-b15 title-adaptation">
+              3. Формат даних JSON
+            </h2>
+            <br />
+            <p class="wwd__description">
+              <span>JSON</span> — це легкий текстовий формат обміну даними, який
+              зручно читати як людям, так і машинам, та який найчастіше
+              використовується для передачі даних між клієнтом і сервером.
+            </p>
+            <br />
+            <p class="wwd__description">
+              У JSON дані подаються у вигляді пар ключ-значення, а ключі та
+              рядкові значення обов'язково беруться у подвійні лапки
+              <code>"..."</code>.
+            </p>
+            <br />
+            <h3 class="wwd__subtitle velvet-dusk">
+              Перетворення даних між JS та JSON
+            </h3>
+            <br />
+            <p class="wwd__description">
+              <span>JSON.stringify()</span> — метод, який перетворює значення
+              або об'єкт JavaScript у рядок у форматі JSON для відправлення чи
+              збереження.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="wwd__code-box fig-nectar">
+              <pre><code>JSON.stringify(value);
+
+Де:
+- value — значення або об'єкт JavaScript,
+який потрібно перетворити на JSON-рядок.</code></pre>
+            </div>
+            <br />
+            <p class="wwd__description">
+              <span>JSON.parse()</span> — метод, який розбирає рядок у форматі
+              JSON і створює відповідне значення або об'єкт JavaScript.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="wwd__code-box fig-nectar">
+              <pre><code>JSON.parse(text);
+
+Де:
+- text — валідний рядок у форматі JSON,
+який потрібно перетворити на дані JavaScript.</code></pre>
+            </div>
+            <br />
+            <p class="wwd__description">
+              <span>Наприклад:</span>
+            </p>
+            <br />
+            <div
+              class="wwd__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const user = {
+  name: "Олена",
+  age: 25,
+  isAdmin: false
+};
+
+const jsonString = JSON.stringify(user);
+console.log(jsonString);
+// '{"name":"Олена","age":25,"isAdmin":false}'
+
+const parsedUser = JSON.parse(jsonString);
+console.log(parsedUser.name);
+// Олена</code></pre>
+            </div>
+            <br />
+            <p class="wwd__description">
+              <span>Важливо:</span> у JSON не підтримуються функції,
+              <code>undefined</code>
+              та коментарі, а замикаючі коми після останнього елемента
+              заборонені.
+            </p>
+          </div>
+
+          <div class="wwd__div border-bottom p15">
+            <br />
+            <h2 class="wwd__title m-b15 title-adaptation">
+              4. AJAX та XMLHttpRequest
+            </h2>
+            <p class="wwd__description">
+              <span>AJAX</span> — це підхід до побудови вебдодатків, який
+              дозволяє обмінюватися даними із сервером у фоновому режимі та
+              оновлювати частини сторінки без повного перезавантаження всього
+              документа.
+            </p>
+            <br />
+            <p class="wwd__description">
+              <span>XMLHttpRequest</span> — це вбудований у браузер об'єкт
+              JavaScript, який історично використовувався для надсилання
+              HTTP-запитів і отримання відповідей у межах AJAX-підходу.
+            </p>
+            <br />
+            <h3 class="wwd__subtitle velvet-dusk">
+              Базовий приклад запиту через XMLHttpRequest
+            </h3>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="wwd__code-box fig-nectar">
+              <pre><code>const xhr = new XMLHttpRequest();
+xhr.open(method, url);
+xhr.send();
+
+Де:
+- method — HTTP-метод
+(наприклад, "GET" або "POST");
+
+- url — адреса ресурсу,
+до якого надсилається запит.</code></pre>
+            </div>
+            <br />
+            <p class="wwd__description">
+              <span>Наприклад:</span>
+            </p>
+            <br />
+            <div
+              class="wwd__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const xhr = new XMLHttpRequest();
+xhr.open("GET", "https://jsonplaceholder.typicode.com/posts/1");
+
+xhr.onload = function () {
+  if (xhr.status === 200) {
+    const data = JSON.parse(xhr.responseText);
+    console.log(data.title);
+  } else {
+    console.log("Помилка запиту:", xhr.status);
+  }
+};
+
+xhr.onerror = function () {
+  console.log("Мережева помилка");
+};
+
+xhr.send();</code></pre>
+            </div>
+            <br />
+            <p class="wwd__description">
+              <span>Важливо:</span> у сучасному коді
+              <code>XMLHttpRequest</code> вважається застарілим підходом,
+              оскільки він спирається на події та колбеки, а замість нього
+              частіше використовують <code>fetch()</code>. Проте розуміти його
+              корисно під час підтримки старіших проєктів.
+            </p>
+          </div>
+
+          <div class="wwd__div border-bottom p15">
+            <br />
+            <h2 class="wwd__title m-b15 title-adaptation">
+              5. Fetch API — сучасний спосіб робити запити
+            </h2>
+            <p class="wwd__description">
+              <span>Fetch API</span> — це вбудована функція
+              <code>fetch()</code> у браузері, яка допомагає отримати дані із
+              сервера або відправити їх туди. Вона працює на промісах, тому код
+              читається значно легше, ніж із <code>XMLHttpRequest</code>.
+            </p>
+            <br />
+            <p class="wwd__description">
+              Простими словами: <code>fetch()</code> працює як кур'єр — несе
+              твій запит на потрібну адресу та повертає відповідь від сервера.
+            </p>
+            <br />
+            <h3 class="wwd__subtitle velvet-dusk">
+              Як це працює на простому прикладі
+            </h3>
+            <br />
+            <p class="wwd__description">
+              <span>Наприклад:</span> забираємо один пост із тестового API і
+              виводимо його в консоль:
+            </p>
+            <br />
+            <div
+              class="wwd__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>fetch("https://jsonplaceholder.typicode.com/posts/1")
+  .then((response) => response.json())
+  .then((data) => {
+    console.log(data);
+  });</code></pre>
+            </div>
+            <br />
+            <p class="wwd__description">
+              Тут спочатку приходить відповідь сервера (<code>response</code>),
+              метод
+              <code>response.json()</code> перетворює її на зручний об'єкт JS, а
+              вже в другому <code>.then()</code> ми працюємо з готовими даними.
+            </p>
+            <br />
+            <h3 class="wwd__subtitle velvet-dusk">
+              Поглиблення: перевірка помилок і POST-запити
+            </h3>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="wwd__code-box fig-nectar">
+              <pre><code>fetch(url, options);
+
+Де:
+- url — адреса ресурсу;
+- options — об'єкт налаштувань
+(method, headers, body тощо).</code></pre>
+            </div>
+            <br />
+            <p class="wwd__description">
+              <span>Важливо:</span> <code>fetch()</code> не переходить
+              автоматично в <code>.catch()</code> при статусах
+              <code>404</code> чи <code>500</code>. Тому для надійної перевірки
+              варто дивитися на <code>response.ok</code>.
+            </p>
+            <br />
+            <p class="wwd__description">
+              <span>Наприклад:</span> відправка нових даних на сервер методом
+              <code>POST</code> із перевіркою статусу:
+            </p>
+            <br />
+            <div
+              class="wwd__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>fetch("https://jsonplaceholder.typicode.com/posts", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json; charset=UTF-8"
+  },
+  body: JSON.stringify({
+    title: "Новий пост",
+    body: "Короткий текст",
+    userId: 1
+  })
+})
+  .then((response) => {
+    if (!response.ok) {
+      throw new Error
+      ("Сервер повернув помилку: " + response.status);
+    }
+    return response.json();
+  })
+  .then((result) => {
+    console.log("Успішно створено:", result);
+  })
+  .catch((error) => {
+    console.error(error.message);
+  });</code></pre>
+            </div>
+          </div>
+
+          <div class="wwd__div p15">
+            <br />
+            <h2 class="wwd__title m-b15 title-adaptation">
+              6. Async та await разом із Fetch API
+            </h2>
+            <p class="wwd__description">
+              <span>Async/await</span> — це зручний синтаксис для роботи з
+              промісами, який дозволяє писати асинхронний код так, ніби він
+              виконується рядок за рядком зверху вниз, без довгих ланцюжків
+              <code>.then()</code>.
+            </p>
+            <br />
+            <p class="wwd__description">
+              Простими словами: <code>await</code> каже JavaScript «зачекай тут,
+              поки запит завершиться, і лише тоді йди далі», не блокуючи при
+              цьому всю сторінку.
+            </p>
+            <br />
+            <h3 class="wwd__subtitle velvet-dusk">
+              Як це виглядає на простому прикладі
+            </h3>
+            <br />
+            <p class="wwd__description">
+              <span>Наприклад:</span> отримуємо список користувачів і виводимо
+              його в консоль:
+            </p>
+            <br />
+            <div
+              class="wwd__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation-small"
+            >
+              <pre><code>async function getUsers() {
+  const response = await fetch("https://jsonplaceholder.typicode.com/users");
+  const users = await response.json();
+  console.log(users);
+}
+
+getUsers();</code></pre>
+            </div>
+            <br />
+            <p class="wwd__description">
+              Тут ми спочатку чекаємо відповідь сервера (<code
+                >await fetch(...)</code
+              >), а потім чекаємо, поки вона перетвориться на масив/об'єкт
+              (<code>await response.json()</code>).
+            </p>
+            <br />
+            <h3 class="wwd__subtitle velvet-dusk">
+              Поглиблення: перехоплення помилок через try...catch
+            </h3>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="wwd__code-box fig-nectar">
+              <pre><code>async function fetchData() {
+  try {
+    // код, у якому може виникнути помилка
+  } catch (error) {
+    // обробка помилки
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="wwd__description">
+              <span>Важливо:</span> ключове слово <code>await</code> можна
+              використовувати лише всередині функції, позначеної як
+              <code>async</code> (або в модулях верхнього рівня). А конструкція
+              <code>try...catch</code> допомагає красиво обробити і мережеві
+              збої, і помилки, які ми викинули вручну через
+              <code>throw new Error(...)</code>.
+            </p>
+            <br />
+            <p class="wwd__description">
+              <span>Наприклад:</span> безпечний запит із перевіркою
+              <code>response.ok</code>
+              та обробкою помилок:
+            </p>
+            <br />
+            <div
+              class="wwd__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation-small"
+            >
+              <pre><code>async function getPostById(id) {
+  try {
+    const response = await fetch(
+      `https://jsonplaceholder.typicode.com/posts/${id}`
+    );
+
+    if (!response.ok) {
+      throw new Error(`Помилка завантаження: статус ${response.status}`);
+    }
+
+    const post = await response.json();
+    console.log("Отримано пост:", post.title);
+    return post;
+  } catch (error) {
+    console.error("Щось пішло не так:", error.message);
+  }
+}
+
+getPostById(1);</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

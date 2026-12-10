@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Async / Await</title>
+    <link rel="stylesheet" href="../../fonts/stylesheet.css" />
+    <link rel="stylesheet" href="../../styles/styles.css" />
+    <link rel="stylesheet" href="../../styles/media.css" />
+  </head>
+  <body>
+    <header class="header background-accent center-txt basic-padding">
+      <div class="container">
+        <div class="header__div flex column gap">
+          <h1 class="header__title">Async / Await</h1>
+          <p class="header__description peach-veil fs15">
+            JavaScript keywords that make working with Promises easier and
+            asynchronous code easier to read
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="main background basic-padding">
+      <section class="aa">
+        <div class="aa__container container">
+          <div class="aa__div border-bottom p15">
+            <h2 class="aa__title m-b15 title-adaptation">
+              1. Async — асинхронні функції
+            </h2>
+            <br />
+            <p class="aa__description">
+              <span>Async</span> — ключове слово, яке використовується для
+              оголошення асинхронної функції. Така функція завжди повертає
+              Promise, навіть якщо результатом її виконання є звичайне значення.
+            </p>
+            <br />
+            <h3 class="aa__subtitle velvet-dusk">Як працює async?</h3>
+            <br />
+            <p class="aa__description">
+              Ключове слово <b>async</b> додається перед оголошенням функції та
+              дозволяє використовувати всередині неї ключове слово <b>await</b>.
+            </p>
+            <br />
+            <p class="aa__description">
+              Якщо асинхронна функція повертає звичайне значення через
+              <b>return</b>, JavaScript автоматично обгортає його в Promise зі
+              станом fulfilled.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="aa__code-box fig-nectar">
+              <pre><code>// Function Declaration
+async function functionName() {
+  return value;
+}
+
+// Function Expression
+const functionName = async function() {
+  return value;
+};
+
+// Arrow Function
+const functionName = async () => {
+  return value;
+};</code></pre>
+            </div>
+            <br />
+            <h3 class="aa__subtitle velvet-dusk">Приклад використання async</h3>
+            <br />
+            <div
+              class="aa__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>async function getNumber() {
+  return 10;
+}
+
+getNumber().then(result => {
+  console.log(result);
+});
+
+// Результат: 10</code></pre>
+            </div>
+            <br />
+            <p class="aa__description">
+              У цьому прикладі функція <b>getNumber()</b> повертає число 10, але
+              оскільки вона оголошена з ключовим словом <b>async</b>, фактично
+              результат повертається у вигляді Promise.
+            </p>
+            <br />
+            <p class="aa__description">
+              Метод <b>then()</b> дозволяє отримати значення після успішного
+              виконання Promise.
+            </p>
+            <br />
+            <h3 class="aa__subtitle velvet-dusk">
+              Async завжди повертає Promise
+            </h3>
+            <br />
+            <div
+              class="aa__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>async function getMessage() {
+  return "Hello, JavaScript!";
+}
+
+console.log(getMessage());
+
+// Promise {&lt;fulfilled&gt;: "Hello, JavaScript!"}</code></pre>
+            </div>
+            <br />
+            <p class="aa__description">
+              Навіть якщо функція повертає звичайний рядок, результатом виклику
+              такої функції буде Promise, який містить цей рядок.
+            </p>
+          </div>
+
+          <div class="aa__div border-bottom p15">
+            <h2 class="aa__title m-b15 title-adaptation">
+              2. Await — очікування результату Promise
+            </h2>
+            <br />
+            <p class="aa__description">
+              <span>Await</span> — ключове слово, яке використовується всередині
+              асинхронної функції для очікування завершення Promise. Воно
+              призупиняє виконання асинхронної функції до отримання результату
+              Promise, не блокуючи виконання всього JavaScript-коду.
+            </p>
+            <br />
+            <h3 class="aa__subtitle velvet-dusk">Як працює await?</h3>
+            <br />
+            <p class="aa__description">
+              Ключове слово <b>await</b> ставиться перед Promise. JavaScript
+              очікує його завершення, а після цього повертає отримане значення.
+            </p>
+            <br />
+            <p class="aa__description">
+              Якщо Promise успішно виконується (fulfilled),
+              <b>await</b> повертає його результат. Якщо Promise відхиляється
+              (rejected), виникає помилка, яку можна обробити за допомогою
+              <b>try...catch</b>.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="aa__code-box fig-nectar">
+              <pre><code>async function functionName() {
+  const result = await promise;
+  
+  // Код, який виконається
+  після отримання результату
+}</code></pre>
+            </div>
+            <br />
+            <h3 class="aa__subtitle velvet-dusk">Приклад використання await</h3>
+            <br />
+            <div
+              class="aa__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function getNumber() {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve(10);
+    }, 2000);
+  });
+}
+
+async function showNumber() {
+  const result = await getNumber();
+
+  console.log(result);
+}
+
+showNumber();
+
+// Через 2 секунди:
+10</code></pre>
+            </div>
+            <br />
+            <p class="aa__description">
+              У цьому прикладі функція <b>getNumber()</b> повертає Promise, який
+              успішно виконується через 2 секунди та передає значення 10.
+            </p>
+            <br />
+            <p class="aa__description">
+              Усередині функції <b>showNumber()</b> ключове слово
+              <b>await</b> очікує завершення Promise. Після цього отримане
+              значення записується у змінну <b>result</b> і виводиться в
+              консоль.
+            </p>
+            <br />
+            <h3 class="aa__subtitle velvet-dusk">
+              Await не блокує весь JavaScript-код
+            </h3>
+            <br />
+            <p class="aa__description">
+              Коли JavaScript зустрічає <b>await</b>, він призупиняє виконання
+              поточної асинхронної функції, але продовжує виконувати інший
+              доступний код.
+            </p>
+            <br />
+            <div
+              class="aa__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function getData() {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve("Дані отримано");
+    }, 2000);
+  });
+}
+
+async function showData() {
+  console.log("Початок");
+
+  const result = await getData();
+
+  console.log(result);
+}
+
+showData();
+
+console.log("Інший код");
+
+// Результат:
+Початок
+Інший код
+Через 2 секунди:
+Дані отримано</code></pre>
+            </div>
+            <br />
+            <p class="aa__description">
+              Спочатку виконується асинхронна функція до моменту <b>await</b>.
+              Потім JavaScript переходить до виконання іншого коду. Коли Promise
+              завершується, виконання функції <b>showData()</b> продовжується з
+              наступного рядка.
+            </p>
+            <br />
+            <h3 class="aa__subtitle velvet-dusk">Await поза async-функцією</h3>
+            <br />
+            <p class="aa__description">
+              Зазвичай <b>await</b> використовується всередині асинхронних
+              функцій. Однак сучасний JavaScript також підтримує
+              <b>Top-level await</b> — використання await на верхньому рівні
+              модуля без оголошення async-функції.
+            </p>
+            <br />
+            <div
+              class="aa__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>// Усередині модуля JavaScript
+
+const result = await Promise.resolve(10);
+
+console.log(result);
+
+// Результат: 10</code></pre>
+            </div>
+            <br />
+            <p class="aa__description">
+              <b>Top-level await</b> доступний у JavaScript-модулях (ES
+              Modules), але не працює на верхньому рівні звичайного скрипту.
+            </p>
+          </div>
+
+          <div class="aa__div border-bottom p15">
+            <h2 class="aa__title m-b15 title-adaptation">
+              3. Try...Catch — обробка помилок
+            </h2>
+            <p class="aa__description">
+              <span>Try...Catch</span> — конструкція JavaScript, яка
+              використовується для перехоплення та обробки помилок, що виникають
+              під час виконання коду. В асинхронних функціях вона дозволяє
+              обробляти помилки, які виникають під час очікування Promise за
+              допомогою <b>await</b>.
+            </p>
+            <br />
+            <h3 class="aa__subtitle velvet-dusk">Як працює try...catch?</h3>
+            <br />
+            <p class="aa__description">
+              Конструкція складається з двох основних блоків:
+            </p>
+            <ul class="aa__list m-list">
+              <li>
+                <b>try</b> — містить код, під час виконання якого може виникнути
+                помилка.
+              </li>
+              <li>
+                <b>catch</b> — виконується, якщо в блоці try виникає помилка.
+                Дозволяє отримати інформацію про неї та обробити її.
+              </li>
+            </ul>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="aa__code-box fig-nectar">
+              <pre><code>try {
+  // Код, який може викликати помилку
+} catch (error) {
+  // Обробка помилки
+}</code></pre>
+            </div>
+            <br />
+            <h3 class="aa__subtitle velvet-dusk">
+              Приклад використання try...catch
+            </h3>
+            <br />
+            <div
+              class="aa__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>async function getData() {
+  try {
+    const result = await Promise.reject("Помилка!");
+
+    console.log(result);
+  } catch (error) {
+    console.log("Виникла помилка:", error);
+  }
+}
+
+getData();
+
+// Результат:
+   Виникла помилка: Помилка!</code></pre>
+            </div>
+            <br />
+            <p class="aa__description">
+              У цьому прикладі <b>Promise.reject()</b> створює Promise зі станом
+              rejected, тобто відхиляє Promise та передає причину відхилення.
+            </p>
+            <br />
+            <p class="aa__description">
+              Коли виконання доходить до <b>await</b>, виникає помилка.
+              JavaScript переходить до блоку <b>catch</b>, де ця помилка
+              перехоплюється та виводиться в консоль.
+            </p>
+            <br />
+            <h3 class="aa__subtitle velvet-dusk">Об'єкт помилки Error</h3>
+            <br />
+            <p class="aa__description">
+              Для створення власної помилки в JavaScript використовується
+              конструктор <b>Error</b>. Він дозволяє передати повідомлення, яке
+              пояснює причину виникнення помилки.
+            </p>
+            <br />
+            <div
+              class="aa__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>async function checkNumber(number) {
+  try {
+    if (number < 0) {
+      throw new Error("Число не може бути від'ємним");
+    }
+
+    console.log("Число:", number);
+  } catch (error) {
+    console.log("Помилка:", error.message);
+  }
+}
+
+checkNumber(-5);
+
+// Результат:
+   Помилка: Число не може бути від'ємним</code></pre>
+            </div>
+            <br />
+            <p class="aa__description">У цьому прикладі:</p>
+            <ul class="aa__list m-list">
+              <li><b>throw</b> — оператор, який створює та викидає помилку.</li>
+              <li>
+                <b>new Error()</b> — створює об'єкт помилки з повідомленням.
+              </li>
+              <li>
+                <b>error.message</b> — дозволяє отримати текст повідомлення про
+                помилку.
+              </li>
+            </ul>
+            <br />
+            <h3 class="aa__subtitle velvet-dusk">Блок finally</h3>
+            <br />
+            <p class="aa__description">
+              <span>Finally</span> — необов'язковий блок конструкції
+              try...catch, який виконується після завершення try або catch
+              незалежно від того, чи виникла помилка.
+            </p>
+            <br />
+            <p class="aa__description">
+              Його часто використовують для виконання завершальних дій,
+              наприклад приховування індикатора завантаження або очищення
+              ресурсів.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="aa__code-box fig-nectar">
+              <pre><code>try {
+  // Основний код
+} catch (error) {
+  // Обробка помилки
+} finally {
+  // Код, який виконається
+в будь-якому випадку
+}</code></pre>
+            </div>
+            <br />
+            <div
+              class="aa__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>async function loadData() {
+  try {
+    console.log("Завантаження даних...");
+
+    const result = await Promise.resolve("Дані отримано");
+
+    console.log(result);
+  } catch (error) {
+    console.log("Помилка:", error.message);
+  } finally {
+    console.log("Завантаження завершено");
+  }
+}
+
+loadData();
+
+// Результат:
+   Завантаження даних...
+   Дані отримано
+   Завантаження завершено</code></pre>
+            </div>
+            <br />
+            <p class="aa__description">
+              У цьому прикладі Promise успішно виконується, тому блок
+              <b>catch</b> пропускається. Після завершення блоку
+              <b>try</b> виконується <b>finally</b>.
+            </p>
+          </div>
+
+          <div class="aa__div p15">
+            <h2 class="aa__title m-b15 title-adaptation">
+              4. Async / Await vs Promise — порівняння
+            </h2>
+            <p class="aa__description">
+              <span>Async / Await</span> — синтаксичний спосіб роботи з Promise,
+              який дозволяє записувати асинхронний код у більш зрозумілому та
+              послідовному вигляді. Він не замінює Promise, а використовує їх
+              для роботи з асинхронними операціями.
+            </p>
+            <br />
+            <h3 class="aa__subtitle velvet-dusk">
+              Promise — використання then() і catch()
+            </h3>
+            <br />
+            <p class="aa__description">
+              Для роботи з Promise використовуються методи <b>then()</b> та
+              <b>catch()</b>. Метод then() обробляє успішний результат, а
+              catch() — помилку.
+            </p>
+            <br />
+            <div
+              class="aa__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function getData() {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve("Дані отримано");
+    }, 2000);
+  });
+}
+
+getData()
+  .then(result => {
+    console.log(result);
+  })
+  .catch(error => {
+    console.log("Помилка:", error);
+  });</code></pre>
+            </div>
+            <br />
+            <h3 class="aa__subtitle velvet-dusk">
+              Async / Await — використання await і try...catch
+            </h3>
+            <br />
+            <p class="aa__description">
+              За допомогою async / await той самий код можна записати більш
+              послідовно. Для отримання результату Promise використовується
+              await, а для обробки помилок — try...catch.
+            </p>
+            <br />
+            <div
+              class="aa__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function getData() {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve("Дані отримано");
+    }, 2000);
+  });
+}
+
+async function showData() {
+  try {
+    const result = await getData();
+
+    console.log(result);
+  } catch (error) {
+    console.log("Помилка:", error);
+  }
+}
+
+showData();</code></pre>
+            </div>
+            <br />
+            <h3 class="aa__subtitle velvet-dusk">Основні відмінності</h3>
+            <br />
+            <table class="aa__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Promise</th>
+                  <th>Async / Await</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Використовує then() для отримання результату.</td>
+                  <td>Використовує await для очікування результату.</td>
+                </tr>
+                <tr>
+                  <td>Для обробки помилок використовує catch().</td>
+                  <td>Для обробки помилок використовує try...catch.</td>
+                </tr>
+                <tr>
+                  <td>Може створювати довгі ланцюжки then().</td>
+                  <td>Дозволяє записувати код послідовно.</td>
+                </tr>
+                <tr>
+                  <td>Зручний для побудови ланцюжків Promise.</td>
+                  <td>
+                    Зручний для послідовного виконання асинхронних операцій.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <h3 class="aa__subtitle velvet-dusk">Коли використовувати?</h3>
+            <br />
+            <p class="aa__description">
+              <b>Promise</b> зручний, коли потрібно працювати з кількома
+              асинхронними операціями одночасно, використовувати методи
+              Promise.all(), Promise.race() та інші.
+            </p>
+            <br />
+            <p class="aa__description">
+              <b>Async / Await</b> зручний, коли потрібно послідовно виконувати
+              асинхронні операції та зробити код простішим для читання.
+            </p>
+            <br />
+            <p class="aa__description">
+              Важливо пам'ятати, що async / await працює на основі Promise. Це
+              не два окремі механізми асинхронності, а два способи роботи з
+              одним механізмом.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
