@@ -1,0 +1,1842 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Storage & Cookies</title>
+    <link rel="stylesheet" href="../../fonts/stylesheet.css" />
+    <link rel="stylesheet" href="../../styles/styles.css" />
+    <link rel="stylesheet" href="../../styles/media.css" />
+  </head>
+  <body>
+    <header class="header background-accent center-txt basic-padding">
+      <div class="container header__container">
+        <div class="header__div flex column gap">
+          <h1 class="header__title">Web Storage & Cookies</h1>
+          <p class="header__description peach-veil fs15">
+            browser technologies used to store data on the client side
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="background basic-padding">
+      <section class="web">
+        <div class="container web__container">
+          <div class="web__div border-bottom p15">
+            <h2 class="web__title m-b15 title-adaptation">
+              1. Основи Web Storage (Web Storage Basics)
+            </h2>
+            <p class="web__description">
+              <span>Web Storage API</span> — це вбудований механізм браузера,
+              який дозволяє JavaScript зберігати дані безпосередньо на пристрої
+              користувача.
+            </p>
+            <br />
+            <p class="web__description">
+              Завдяки Web Storage вебзастосунки можуть зберігати певну
+              інформацію між перезавантаженнями сторінок або протягом поточної
+              сесії браузера.
+            </p>
+            <br />
+            <p class="web__description">
+              Наприклад, за допомогою Web Storage можна зберігати:
+            </p>
+            <ul class="web__list m-list">
+              <li>налаштування теми сайту (світла або темна);</li>
+              <li>мову інтерфейсу;</li>
+              <li>обрані користувачем налаштування;</li>
+              <li>стан інтерфейсу або інші невеликі обсяги даних.</li>
+            </ul>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">Де зберігаються дані?</h3>
+            <br />
+            <p class="web__description">
+              Дані Web Storage зберігаються в браузері на пристрої користувача,
+              а не на сервері. Це означає, що JavaScript може записувати та
+              отримувати їх без необхідності щоразу надсилати запит на сервер.
+            </p>
+            <br />
+            <p class="web__description">
+              Кожне сховище прив'язане до певного джерела (origin), тобто до
+              комбінації протоколу, домену та порту. Тому сторінки з різних
+              джерел не можуть безпосередньо отримувати доступ до сховищ одна
+              одної.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">Типи Web Storage</h3>
+            <br />
+            <p class="web__description">
+              Web Storage API надає два основні механізми для зберігання даних:
+            </p>
+            <ul class="web__list m-list">
+              <li>
+                <span>Local Storage</span> — зберігає дані навіть після закриття
+                браузера. Дані залишаються доступними, доки користувач або
+                програма їх не видалить.
+              </li>
+              <li>
+                <span>Session Storage</span> — зберігає дані протягом поточної
+                сесії вкладки браузера. Після закриття вкладки її дані
+                видаляються.
+              </li>
+            </ul>
+            <br />
+            <p class="web__description">
+              Обидва механізми мають схожий принцип роботи та використовують
+              однакові методи для запису, отримання й видалення даних. Основна
+              відмінність між ними полягає в тривалості зберігання та
+              доступності даних.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Важливо:</span> Web Storage призначений для зберігання
+              невеликих обсягів даних у форматі ключ — значення (key-value). Усі
+              значення зберігаються як рядки (strings), тому для роботи з
+              об'єктами та масивами зазвичай використовують JSON.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Зверни увагу:</span> Web Storage і Cookies — це різні
+              механізми зберігання даних у браузері. Cookies можуть автоматично
+              передаватися серверу разом із HTTP-запитами, тоді як дані Web
+              Storage автоматично не надсилаються на сервер.
+            </p>
+          </div>
+
+          <div class="web__div border-bottom p15">
+            <h2 class="web__title m-b15 title-adaptation">
+              2. Local Storage (Локальне сховище)
+            </h2>
+            <p class="web__description">
+              <span>Local Storage</span> — це механізм Web Storage API, який
+              дозволяє зберігати дані в браузері на пристрої користувача
+              протягом необмеженого часу, доки вони не будуть видалені програмно
+              або користувачем.
+            </p>
+            <br />
+            <p class="web__description">
+              Дані Local Storage зберігаються навіть після:
+            </p>
+            <ul class="web__list m-list">
+              <li>перезавантаження сторінки;</li>
+              <li>закриття та повторного відкриття вкладки;</li>
+              <li>закриття та повторного запуску браузера;</li>
+              <li>перезавантаження пристрою.</li>
+            </ul>
+            <br />
+            <p class="web__description">
+              Це робить Local Storage зручним для збереження інформації, яку
+              потрібно використовувати під час наступних відвідувань сайту.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">Особливості Local Storage</h3>
+            <br />
+            <ul class="web__list m-list">
+              <li>Дані зберігаються без визначеного терміну дії.</li>
+              <li>Дані залишаються доступними після перезапуску браузера.</li>
+              <li>
+                Кожен сайт має власне сховище, доступне лише для сторінок із
+                відповідного origin.
+              </li>
+              <li>Дані зберігаються у форматі ключ — значення (key-value).</li>
+              <li>
+                Усі значення автоматично перетворюються на рядки (strings).
+              </li>
+              <li>
+                Дані не передаються на сервер автоматично разом із
+                HTTP-запитами.
+              </li>
+            </ul>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              Для чого використовують Local Storage?
+            </h3>
+            <br />
+            <p class="web__description">
+              Local Storage підходить для зберігання невеликих обсягів даних,
+              які не потрібно видаляти після завершення поточної сесії.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Наприклад:</span>
+            </p>
+            <ul class="web__list m-list">
+              <li>вибір світлої або темної теми сайту;</li>
+              <li>збереження мови інтерфейсу;</li>
+              <li>збереження налаштувань користувача;</li>
+              <li>
+                збереження обраних товарів або інших налаштувань інтерфейсу.
+              </li>
+            </ul>
+            <br />
+            <p class="web__description">
+              <span>Важливо:</span> Local Storage не варто використовувати для
+              зберігання паролів, платіжних даних та іншої конфіденційної
+              інформації, оскільки JavaScript на цій сторінці може отримати
+              доступ до цих даних.
+            </p>
+          </div>
+
+          <div class="web__div border-bottom p15">
+            <h2 class="web__title m-b15 title-adaptation">
+              3. Session Storage (Сесійне сховище)
+            </h2>
+            <p class="web__description">
+              <span>Session Storage</span> — це механізм Web Storage API, який
+              дозволяє зберігати дані в браузері протягом поточної сесії
+              вкладки.
+            </p>
+            <br />
+            <p class="web__description">
+              Дані Session Storage зберігаються навіть після перезавантаження
+              сторінки, але видаляються після закриття відповідної вкладки
+              браузера.
+            </p>
+            <br />
+            <p class="web__description">
+              Кожна вкладка має власне ізольоване сховище Session Storage.
+              Навіть якщо відкрити той самий сайт у кількох вкладках, їхні
+              сховища не будуть спільними.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              Особливості Session Storage
+            </h3>
+            <br />
+            <ul class="web__list m-list">
+              <li>Дані зберігаються протягом поточної сесії вкладки.</li>
+              <li>
+                Дані залишаються доступними після перезавантаження сторінки.
+              </li>
+              <li>Після закриття вкладки її сховище очищується.</li>
+              <li>Кожна вкладка має окреме сховище.</li>
+              <li>Дані зберігаються у форматі ключ — значення (key-value).</li>
+              <li>
+                Усі значення автоматично перетворюються на рядки (strings).
+              </li>
+              <li>
+                Дані не передаються на сервер автоматично разом із
+                HTTP-запитами.
+              </li>
+            </ul>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              Для чого використовують Session Storage?
+            </h3>
+            <br />
+            <p class="web__description">
+              Session Storage підходить для зберігання тимчасових даних, які
+              потрібні лише протягом роботи з конкретною вкладкою.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Наприклад:</span>
+            </p>
+            <ul class="web__list m-list">
+              <li>
+                збереження введених даних у формі під час переходів між
+                сторінками;
+              </li>
+              <li>збереження поточного кроку багатокрокової форми;</li>
+              <li>тимчасове збереження стану інтерфейсу;</li>
+              <li>
+                збереження інформації про поточну сесію проходження тесту.
+              </li>
+            </ul>
+            <br />
+            <p class="web__description">
+              <span>Важливо:</span> Session Storage прив'язаний не просто до
+              сайту, а до конкретної вкладки браузера. Тому відкриття того
+              самого сайту в іншій вкладці не надає доступу до даних першої
+              вкладки.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Зверни увагу:</span> якщо вкладку закрити, а потім відкрити
+              сайт заново, попередні дані Session Storage будуть недоступні.
+              Водночас дублювання вкладки або відкриття сторінки через посилання
+              з іншої вкладки може мати особливості початкового копіювання
+              сховища, але надалі ці сховища працюють незалежно.
+            </p>
+          </div>
+
+          <div class="web__div border-bottom p15">
+            <h2 class="web__title m-b15 title-adaptation">
+              4. Методи Web Storage (Storage Methods)
+            </h2>
+            <p class="web__description">
+              <span>Storage Methods</span> — це набір методів і властивостей Web
+              Storage API, які дозволяють додавати, отримувати, видаляти та
+              перевіряти дані у сховищах Local Storage і Session Storage.
+            </p>
+            <br />
+            <p class="web__description">
+              Обидва сховища використовують однаковий набір методів, тому
+              принцип роботи з ними практично не відрізняється.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">Доступ до сховищ</h3>
+            <br />
+            <p class="web__description">
+              Для взаємодії зі сховищами JavaScript використовує такі
+              властивості об'єкта window:
+            </p>
+            <div class="web__code-box fig-nectar">
+              <pre><code>window.localStorage;
+window.sessionStorage;</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              Оскільки <code>window</code> є глобальним об'єктом браузера, його
+              можна опускати:
+            </p>
+            <div class="web__code-box fig-nectar">
+              <pre><code>localStorage;
+sessionStorage;</code></pre>
+            </div>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              Основні методи та властивості
+            </h3>
+            <br />
+            <table class="web__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Метод / властивість</th>
+                  <th>Що робить</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>setItem()</code></td>
+                  <td>
+                    Додає нове значення або оновлює вже наявне за вказаним
+                    ключем.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>getItem()</code></td>
+                  <td>Отримує значення за вказаним ключем.</td>
+                </tr>
+                <tr>
+                  <td><code>removeItem()</code></td>
+                  <td>Видаляє запис за вказаним ключем.</td>
+                </tr>
+                <tr>
+                  <td><code>clear()</code></td>
+                  <td>Видаляє всі записи зі сховища.</td>
+                </tr>
+                <tr>
+                  <td><code>key()</code></td>
+                  <td>Повертає назву ключа за його індексом.</td>
+                </tr>
+                <tr>
+                  <td><code>length</code></td>
+                  <td>Повертає кількість записів у сховищі.</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">1. setItem()</h3>
+            <br />
+            <p class="web__description">
+              <span>setItem()</span> — метод, який додає нову пару ключ —
+              значення до сховища або оновлює значення, якщо такий ключ уже
+              існує.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="web__code-box fig-nectar f-s-adaptation">
+              <pre><code>storage.setItem(key, value);
+
+Де:
+- storage — localStorage або sessionStorage;
+- key — назва ключа, за яким зберігається значення;
+- value — значення, яке потрібно зберегти.</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>localStorage.setItem("username", "Alex");
+localStorage.setItem("theme", "dark");
+
+// У Local Storage зберігаються:
+// username → Alex
+// theme → dark</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              Якщо ключ уже існує, нове значення замінить попереднє.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">2. getItem()</h3>
+            <br />
+            <p class="web__description">
+              <span>getItem()</span> — метод, який отримує значення зі сховища
+              за вказаним ключем.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="web__code-box fig-nectar f-s-adaptation">
+              <pre><code>storage.getItem(key);
+
+Де:
+- storage — localStorage або sessionStorage;
+- key — назва ключа, значення якого
+потрібно отримати.</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>localStorage.setItem("username", "Alex");
+
+const username = localStorage.getItem("username");
+
+console.log(username);
+// Alex</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              Якщо ключ не існує у сховищі, метод повертає <code>null</code>.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">3. removeItem()</h3>
+            <br />
+            <p class="web__description">
+              <span>removeItem()</span> — метод, який видаляє зі сховища запис
+              із зазначеним ключем.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="web__code-box fig-nectar">
+              <pre><code>storage.removeItem(key);
+
+Де:
+- storage — localStorage або sessionStorage;
+- key — назва ключа, який потрібно видалити.</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>localStorage.setItem("username", "Alex");
+
+localStorage.removeItem("username");
+
+console.log(localStorage.getItem("username"));
+// null</code></pre>
+            </div>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">4. clear()</h3>
+            <br />
+            <p class="web__description">
+              <span>clear()</span> — метод, який видаляє всі записи з поточного
+              сховища.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="web__code-box fig-nectar">
+              <pre><code>storage.clear();</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>localStorage.setItem("username", "Alex");
+localStorage.setItem("theme", "dark");
+
+localStorage.clear();
+
+console.log(localStorage.length);
+// 0</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              <span>Важливо:</span> <code>clear()</code> видаляє всі записи саме
+              з того сховища, для якого його викликали. Наприклад,
+              <code>localStorage.clear()</code> не видаляє дані з
+              <code>sessionStorage</code>.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">5. key()</h3>
+            <br />
+            <p class="web__description">
+              <span>key()</span> — метод, який повертає назву ключа за його
+              порядковим індексом у сховищі.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="web__code-box fig-nectar">
+              <pre><code>storage.key(index);
+
+Де:
+- storage — localStorage або sessionStorage;
+- index — порядковий індекс ключа,
+починаючи з 0.</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>localStorage.setItem("username", "Alex");
+localStorage.setItem("theme", "dark");
+
+console.log(localStorage.key(0));
+// username
+console.log(localStorage.key(1));
+// theme</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              Якщо індекс не відповідає жодному ключу, метод повертає
+              <code>null</code>. Не варто покладатися на конкретний порядок
+              ключів, оскільки він не призначений для використання як стабільне
+              сортування записів.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">6. length</h3>
+            <br />
+            <p class="web__description">
+              <span>length</span> — властивість, яка повертає кількість пар ключ
+              — значення, що зберігаються у сховищі.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="web__code-box fig-nectar">
+              <pre><code>storage.length;</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>localStorage.setItem("username", "Alex");
+localStorage.setItem("theme", "dark");
+localStorage.setItem("language", "uk");
+
+console.log(localStorage.length);
+// 3</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              <span>Зверни увагу:</span> <code>length</code> — це властивість, а
+              не метод, тому після неї не ставляться круглі дужки.
+            </p>
+          </div>
+
+          <div class="web__div border-bottom p15">
+            <h2 class="web__title m-b15 title-adaptation">
+              5. Робота з даними (Working with Data)
+            </h2>
+            <p class="web__description">
+              <span>Working with Data</span> — це процес збереження, отримання
+              та перетворення даних під час роботи з Local Storage і Session
+              Storage.
+            </p>
+            <br />
+            <p class="web__description">
+              Web Storage використовує формат ключ — значення (key-value), у
+              якому всі значення зберігаються як рядки (strings).
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              Збереження різних типів даних
+            </h3>
+            <br />
+            <p class="web__description">
+              Під час використання методу <code>setItem()</code> JavaScript
+              автоматично перетворює передане значення на рядок.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>localStorage.setItem("username", "Alex");
+localStorage.setItem("age", 25);
+localStorage.setItem("isStudent", true);
+
+console.log(localStorage.getItem("username"));
+// "Alex"
+console.log(localStorage.getItem("age"));
+// "25"
+console.log(localStorage.getItem("isStudent"));
+// "true"</code></pre>
+            </div>
+            <br />
+            <p class="web__description">У цьому прикладі:</p>
+            <ul class="web__list m-list">
+              <li><code>"Alex"</code> залишається рядком;</li>
+              <li>
+                число <code>25</code> перетворюється на рядок <code>"25"</code>;
+              </li>
+              <li>
+                логічне значення <code>true</code> перетворюється на рядок
+                <code>"true"</code>.
+              </li>
+            </ul>
+            <br />
+            <p class="web__description">
+              <span>Важливо:</span> після отримання значення через
+              <code>getItem()</code> воно також буде рядком. Якщо потрібно знову
+              отримати число або логічне значення, його необхідно перетворити
+              вручну.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              Збереження об'єктів та масивів
+            </h3>
+            <br />
+            <p class="web__description">
+              Web Storage не може безпосередньо зберігати JavaScript-об'єкти та
+              масиви у їхньому початковому вигляді. Якщо передати об'єкт або
+              масив у <code>setItem()</code>, він буде перетворений на рядок за
+              допомогою звичайного перетворення типів, що не збереже його
+              структуру.
+            </p>
+            <br />
+            <p class="web__description">
+              Щоб правильно зберігати такі дані, використовують методи JSON.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">JSON.stringify()</h3>
+            <br />
+            <p class="web__description">
+              <span>JSON.stringify()</span> — метод, який перетворює
+              JavaScript-значення, наприклад об'єкт або масив, на JSON-рядок.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="web__code-box fig-nectar">
+              <pre><code>JSON.stringify(value);
+
+Де:
+- value — значення, яке потрібно
+перетворити на JSON-рядок.</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const user = {
+  name: "Alex",
+  age: 25
+};
+
+const jsonUser = JSON.stringify(user);
+
+console.log(jsonUser);
+// '{"name":"Alex","age":25}'</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              Тепер об'єкт перетворений на рядок, який можна зберегти у Web
+              Storage:
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const user = {
+  name: "Alex",
+  age: 25
+};
+
+localStorage.setItem("user", JSON.stringify(user));</code></pre>
+            </div>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">JSON.parse()</h3>
+            <br />
+            <p class="web__description">
+              <span>JSON.parse()</span> — метод, який перетворює JSON-рядок
+              назад на відповідне JavaScript-значення, наприклад об'єкт або
+              масив.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="web__code-box fig-nectar">
+              <pre><code>JSON.parse(text);
+
+Де:
+- text — JSON-рядок, який потрібно
+перетворити на JavaScript-значення.</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const jsonUser = localStorage.getItem("user");
+
+const user = JSON.parse(jsonUser);
+
+console.log(user.name);
+// Alex
+console.log(user.age); 
+// 25</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              У цьому прикладі JSON-рядок, отриманий зі сховища, знову
+              перетворюється на звичайний JavaScript-об'єкт, з яким можна
+              працювати.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">Робота з масивами</h3>
+            <br />
+            <p class="web__description">
+              За допомогою <code>JSON.stringify()</code> та
+              <code>JSON.parse()</code> можна зберігати не лише об'єкти, а й
+              масиви.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const fruits = ["Apple", "Banana", "Orange"];
+
+// Перетворюємо масив на JSON-рядок
+localStorage.setItem("fruits", JSON.stringify(fruits));
+
+// Отримуємо рядок зі сховища
+const jsonFruits = localStorage.getItem("fruits");
+
+// Перетворюємо рядок назад на масив
+const savedFruits = JSON.parse(jsonFruits);
+
+console.log(savedFruits);
+// ["Apple", "Banana", "Orange"]</code></pre>
+            </div>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              Перетворення чисел та логічних значень
+            </h3>
+            <br />
+            <p class="web__description">
+              Якщо потрібно отримати число або логічне значення з Web Storage,
+              можна використати відповідні засоби JavaScript для перетворення
+              типів.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>// Збереження числа
+localStorage.setItem("age", 25);
+
+// Отримання та перетворення на число
+const age = Number(localStorage.getItem("age"));
+
+console.log(age);
+// 25
+console.log(typeof age);
+// "number"
+
+// Збереження логічного значення
+localStorage.setItem("isStudent", true);
+
+// Отримання та перетворення на boolean
+const isStudent = localStorage.getItem("isStudent") === "true";
+
+console.log(isStudent);
+// true
+console.log(typeof isStudent);
+// "boolean"</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              <span>Важливо:</span> <code>JSON.parse()</code> та
+              <code>JSON.stringify()</code> не є методами Web Storage API. Це
+              вбудовані методи JavaScript, які використовують разом із Web
+              Storage для перетворення даних.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Зверни увагу:</span> <code>JSON.parse()</code> може
+              викликати помилку, якщо отриманий рядок не є коректним JSON. Тому
+              під час роботи з даними, які можуть бути відсутніми або
+              пошкодженими, варто використовувати перевірки та обробку помилок.
+            </p>
+          </div>
+
+          <div class="web__div border-bottom p15">
+            <h2 class="web__title m-b15 title-adaptation">
+              6. Подія Storage (Storage Event)
+            </h2>
+            <p class="web__description">
+              <span>Storage Event</span> — це подія браузера, яка спрацьовує,
+              коли змінюються дані у Local Storage або Session Storage в іншому
+              документі, що має доступ до відповідного сховища.
+            </p>
+            <br />
+            <p class="web__description">
+              Вона дозволяє різним вкладкам або вікнам одного сайту реагувати на
+              зміни даних у сховищі без необхідності постійно перевіряти їх
+              вручну.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">Як працює подія Storage?</h3>
+            <br />
+            <p class="web__description">
+              Коли одна вкладка змінює дані у сховищі, браузер може повідомити
+              про цю зміну інші вкладки, які мають доступ до того самого
+              сховища.
+            </p>
+            <br />
+            <p class="web__description">Наприклад:</p>
+            <ol class="web__list m-list">
+              <li>Відкрито дві вкладки одного сайту.</li>
+              <li>У першій вкладці змінюється значення в Local Storage.</li>
+              <li>У другій вкладці спрацьовує подія <code>storage</code>.</li>
+              <li>
+                Друга вкладка отримує інформацію про зміну та може виконати
+                відповідні дії.
+              </li>
+            </ol>
+            <br />
+            <p class="web__description">
+              <span>Важливо:</span> подія <code>storage</code> не спрацьовує у
+              тій самій вкладці, яка змінила дані. Вона спрацьовує в інших
+              документах, які мають доступ до відповідного сховища.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              addEventListener('storage', ...)
+            </h3>
+            <br />
+            <p class="web__description">
+              <span>addEventListener('storage', ...)</span> — спосіб підписатися
+              на подію <code>storage</code> та виконати функцію у відповідь на
+              зміну сховища.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="web__code-box fig-nectar f-s-adaptation">
+              <pre><code>window.addEventListener("storage", (event) => {
+  // Код, який виконується після зміни сховища
+});
+
+Де:
+- "storage" — назва події;
+- event — об'єкт події
+з інформацією про зміну сховища.</code></pre>
+            </div>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              Властивості об'єкта StorageEvent
+            </h3>
+            <br />
+            <p class="web__description">
+              Об'єкт події <code>event</code> містить інформацію про те, які
+              саме дані змінилися.
+            </p>
+            <br />
+            <table class="web__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Властивість</th>
+                  <th>Що повертає</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>event.key</code></td>
+                  <td>Ключ, значення якого було змінено.</td>
+                </tr>
+                <tr>
+                  <td><code>event.newValue</code></td>
+                  <td>Нове значення після зміни.</td>
+                </tr>
+                <tr>
+                  <td><code>event.oldValue</code></td>
+                  <td>Попереднє значення до зміни.</td>
+                </tr>
+                <tr>
+                  <td><code>event.storageArea</code></td>
+                  <td>
+                    Сховище, у якому відбулася зміна (Local Storage або Session
+                    Storage).
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>event.url</code></td>
+                  <td>URL документа, який змінив дані.</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="web__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>window.addEventListener("storage", (event) => {
+  console.log("Key:", event.key);
+  console.log("Old value:", event.oldValue);
+  console.log("New value:", event.newValue);
+  console.log("Storage:", event.storageArea);
+  console.log("URL:", event.url);
+});</code></pre>
+            </div>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              Приклад взаємодії між вкладками
+            </h3>
+            <br />
+            <p class="web__description">
+              Розглянемо простий приклад: одна вкладка змінює тему сайту, а інша
+              автоматично отримує інформацію про цю зміну.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Перша вкладка — зміна теми:</span>
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>localStorage.setItem("theme", "dark");</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              <span>Друга вкладка — відстеження зміни:</span>
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>window.addEventListener("storage", (event) => {
+  if (event.key === "theme") {
+    console.log("New theme:", event.newValue);
+  }
+});
+
+// Коли перша вкладка змінить тему:
+// New theme: dark</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              <span>Зверни увагу:</span> подія <code>storage</code> має різну
+              поведінку для двох типів сховищ:
+            </p>
+            <br />
+            <ul class="web__list m-list">
+              <li>
+                <code>localStorage</code> — подія може спрацьовувати в інших
+                вкладках і вікнах того самого origin, які використовують це
+                сховище.
+              </li>
+              <li>
+                <code>sessionStorage</code> — подія спрацьовує лише в інших
+                документах у межах тієї самої сесії вкладки, наприклад в iframe
+                з тим самим origin. Вона не передається між звичайними окремими
+                вкладками.
+              </li>
+            </ul>
+            <br />
+            <p class="web__description">
+              <span>Важливо:</span> подія <code>storage</code> спрацьовує під
+              час зміни, видалення або очищення даних сховища. Якщо запис має те
+              саме значення, що й раніше, подія не генерується.
+            </p>
+          </div>
+
+          <div class="web__div border-bottom p15">
+            <h2 class="web__title m-b15 title-adaptation">
+              7. Cookies (HTTP Cookies)
+            </h2>
+            <p class="web__description">
+              <span>Cookies</span> — це невеликі фрагменти даних у вигляді пар
+              ключ — значення (key-value), які браузер зберігає для певного
+              сайту та може автоматично передавати серверу разом із
+              HTTP-запитами.
+            </p>
+            <br />
+            <p class="web__description">
+              Cookies використовуються для збереження інформації про
+              користувача, підтримки авторизації, запам'ятовування налаштувань
+              та відстеження взаємодії із сайтом.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Наприклад:</span>
+            </p>
+            <ul class="web__list m-list">
+              <li>збереження інформації про авторизацію користувача;</li>
+              <li>запам'ятовування налаштувань сайту;</li>
+              <li>збереження вмісту кошика інтернет-магазину;</li>
+              <li>аналітика та відстеження активності користувачів.</li>
+            </ul>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">Як працюють Cookies?</h3>
+            <br />
+            <p class="web__description">
+              Cookies можуть створюватися як сервером, так і JavaScript у
+              браузері. Після створення браузер зберігає їх відповідно до
+              встановлених параметрів.
+            </p>
+            <br />
+            <p class="web__description">Основний принцип роботи:</p>
+            <ol class="web__list m-list">
+              <li>
+                Сервер або JavaScript створює Cookie та передає її браузеру.
+              </li>
+              <li>Браузер зберігає Cookie відповідно до її атрибутів.</li>
+              <li>
+                Під час наступних HTTP-запитів до відповідного сайту браузер
+                автоматично додає відповідні Cookies до запиту.
+              </li>
+              <li>
+                Сервер отримує ці дані та може використовувати їх для
+                ідентифікації користувача або інших завдань.
+              </li>
+            </ol>
+            <br />
+            <p class="web__description">
+              <span>Важливо:</span> на відміну від Local Storage та Session
+              Storage, Cookies можуть автоматично передаватися серверу разом із
+              HTTP-запитами. Саме тому вони часто використовуються для роботи з
+              авторизацією та сесіями користувачів.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">Створення Cookies</h3>
+            <br />
+            <p class="web__description">
+              Для роботи з Cookies у JavaScript використовується властивість
+              <code>document.cookie</code>. За її допомогою можна створювати
+              нові Cookies та змінювати вже наявні.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="web__code-box fig-nectar f-s-adaptation">
+              <pre><code>document.cookie = "name=value; attribute=value";
+
+Де:
+- name — назва Cookie;
+- value — значення Cookie;
+- attribute — додатковий атрибут, який
+визначає правила зберігання
+та використання Cookie.</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>document.cookie = "username=Alex";
+
+console.log(document.cookie);
+// username=Alex</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              У цьому прикладі створюється Cookie з назвою
+              <code>username</code> та значенням <code>Alex</code>.
+            </p>
+            <br />
+            <p class="web__description">
+              На відміну від Web Storage, кожне присвоєння
+              <code>document.cookie</code> не замінює всі Cookies. Воно додає
+              нову Cookie або оновлює наявну з таким самим ім'ям і відповідними
+              параметрами області дії.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">Читання Cookies</h3>
+            <br />
+            <p class="web__description">
+              <span>document.cookie</span> — властивість, яка повертає рядок із
+              доступними для поточного документа Cookies у форматі
+              <code>name=value</code>, розділеними крапкою з комою.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>document.cookie = "username=Alex";
+document.cookie = "theme=dark";
+
+console.log(document.cookie);
+// username=Alex; theme=dark</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              <span>Зверни увагу:</span> на відміну від
+              <code>localStorage.getItem()</code>, властивість
+              <code>document.cookie</code> повертає один рядок із доступними
+              Cookies, а не окреме значення за ключем. Для отримання конкретної
+              Cookie потрібно знайти її у цьому рядку та відокремити значення.
+            </p>
+            <br />
+            <p class="web__description">
+              Також JavaScript не може прочитати Cookies, які мають атрибут
+              <code>HttpOnly</code>.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">Видалення Cookies</h3>
+            <br />
+            <p class="web__description">
+              <span>Видалення Cookie</span> — це процес завершення терміну її
+              дії шляхом встановлення дати в минулому або нульового значення
+              <code>Max-Age</code>.
+            </p>
+            <br />
+            <p class="web__description">
+              Для видалення Cookie необхідно вказати її ім'я та відповідні
+              атрибути <code>Path</code> і <code>Domain</code>, якщо вони
+              використовувалися під час створення.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>document.cookie = "username=; Max-Age=0; Path=/";</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              У цьому прикладі термін дії Cookie
+              <code>username</code> встановлюється на нуль, тому браузер видаляє
+              її.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">Основні атрибути Cookies</h3>
+            <br />
+            <p class="web__description">
+              Під час створення Cookies можна використовувати додаткові
+              атрибути, які визначають термін дії, область доступу та правила
+              безпеки.
+            </p>
+            <br />
+            <table class="web__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Атрибут</th>
+                  <th>Що робить</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Expires</code></td>
+                  <td>
+                    Визначає конкретну дату та час, після яких Cookie стає
+                    недійсною.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>Max-Age</code></td>
+                  <td>Визначає термін дії Cookie у секундах.</td>
+                </tr>
+                <tr>
+                  <td><code>Path</code></td>
+                  <td>Визначає шлях на сайті, для якого Cookie доступна.</td>
+                </tr>
+                <tr>
+                  <td><code>Domain</code></td>
+                  <td>Визначає домен, для якого Cookie доступна.</td>
+                </tr>
+                <tr>
+                  <td><code>Secure</code></td>
+                  <td>
+                    Дозволяє передавати Cookie лише через захищене
+                    HTTPS-з'єднання.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>HttpOnly</code></td>
+                  <td>Забороняє доступ до Cookie через JavaScript.</td>
+                </tr>
+                <tr>
+                  <td><code>SameSite</code></td>
+                  <td>
+                    Визначає правила передавання Cookie під час запитів з інших
+                    сайтів.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="web__description">
+              <span>Розглянемо деякі атрибути детальніше:</span>
+            </p>
+            <br />
+            <p><b>1. Expires та Max-Age</b></p>
+            <br />
+            <p class="web__description">
+              Ці атрибути визначають, як довго браузер повинен зберігати Cookie.
+            </p>
+            <br />
+            <ul class="web__list m-list">
+              <li>
+                <code>Expires</code> — задає конкретну дату завершення дії.
+              </li>
+              <li>
+                <code>Max-Age</code> — задає кількість секунд до завершення дії.
+              </li>
+            </ul>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>// Cookie діє протягом 1 години
+document.cookie = "username=Alex; Max-Age=3600";
+
+// Cookie діє до вказаної дати
+document.cookie = "theme=dark; Expires=Wed, 31 Dec 2026 23:59:59 GMT";</code></pre>
+            </div>
+            <br />
+            <p><b>2. Path та Domain</b></p>
+            <br />
+            <p class="web__description">
+              Ці атрибути визначають, на яких сторінках і доменах Cookie може
+              використовуватися.
+            </p>
+            <br />
+            <ul class="web__list m-list">
+              <li>
+                <code>Path=/</code> — робить Cookie доступною для всіх шляхів
+                відповідного сайту.
+              </li>
+              <li>
+                <code>Domain</code> — дозволяє визначити домен, для якого Cookie
+                буде доступною, зокрема його піддомени, якщо це дозволено
+                правилами браузера.
+              </li>
+            </ul>
+            <br />
+            <p><b>3. Secure та HttpOnly</b></p>
+            <br />
+            <p class="web__description">
+              Ці атрибути допомагають захистити Cookies:
+            </p>
+            <br />
+            <ul class="web__list m-list">
+              <li>
+                <code>Secure</code> — обмежує передавання Cookie захищеними
+                HTTPS-з'єднаннями.
+              </li>
+              <li>
+                <code>HttpOnly</code> — забороняє читання та зміну Cookie через
+                JavaScript.
+              </li>
+            </ul>
+            <br />
+            <p class="web__description">
+              <span>Важливо:</span> атрибут <code>HttpOnly</code> неможливо
+              встановити через <code>document.cookie</code>. Його може
+              встановити сервер у заголовку HTTP-відповіді
+              <code>Set-Cookie</code>.
+            </p>
+            <br />
+            <p><b>4. SameSite</b></p>
+            <br />
+            <p class="web__description">
+              Цей атрибут контролює, чи буде Cookie передаватися під час
+              запитів, ініційованих з інших сайтів.
+            </p>
+            <br />
+            <ul class="web__list m-list">
+              <li>
+                <code>Strict</code> — Cookie не передається під час більшості
+                міжсайтових запитів.
+              </li>
+              <li>
+                <code>Lax</code> — дозволяє передавання Cookie під час деяких
+                міжсайтових переходів верхнього рівня, наприклад звичайного
+                переходу за посиланням.
+              </li>
+              <li>
+                <code>None</code> — дозволяє передавання Cookie у міжсайтових
+                запитах. Для цього значення також обов'язково потрібен атрибут
+                <code>Secure</code>.
+              </li>
+            </ul>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              Приклад створення Cookie з атрибутами
+            </h3>
+            <br />
+            <p class="web__description">
+              Розглянемо приклад створення Cookie з кількома атрибутами:
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>document.cookie =
+  "username=Alex; Max-Age=3600; Path=/; Secure; SameSite=Lax";</code></pre>
+            </div>
+            <br />
+            <p class="web__description">У цьому прикладі:</p>
+            <ul class="web__list m-list">
+              <li><code>username=Alex</code> — ім'я та значення Cookie;</li>
+              <li>
+                <code>Max-Age=3600</code> — термін дії становить одну годину;
+              </li>
+              <li>
+                <code>Path=/</code> — Cookie доступна на всіх шляхах сайту;
+              </li>
+              <li>
+                <code>Secure</code> — Cookie передається лише через HTTPS;
+              </li>
+              <li>
+                <code>SameSite=Lax</code> — обмежує передавання Cookie у
+                міжсайтових запитах.
+              </li>
+            </ul>
+            <br />
+            <p class="web__description">
+              <span>Важливо:</span> Cookie без атрибутів
+              <code>Expires</code> або <code>Max-Age</code> зазвичай є сесійною
+              (session cookie). Вона не має заданого терміну зберігання, але
+              браузер може відновлювати її після перезапуску залежно від
+              налаштувань відновлення сесії.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Зверни увагу:</span> Cookies мають обмежений розмір
+              (зазвичай близько 4 КБ на одну Cookie), тому вони не призначені
+              для зберігання великих обсягів інформації.
+            </p>
+          </div>
+
+          <div class="web__div border-bottom p15">
+            <h2 class="web__title m-b15 title-adaptation">
+              8. Порівняння Local Storage, Session Storage та Cookies
+            </h2>
+            <p class="web__description">
+              <span>Local Storage, Session Storage та Cookies</span> — це
+              механізми браузера, які дозволяють зберігати дані на пристрої
+              користувача. Вони мають різні принципи роботи, терміни зберігання
+              та способи взаємодії із сервером.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">Основні відмінності</h3>
+            <br />
+            <table class="web__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Критерій</th>
+                  <th>Local Storage</th>
+                  <th>Session Storage</th>
+                  <th>Cookies</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Призначення</td>
+                  <td>Постійне зберігання даних</td>
+                  <td>Тимчасове зберігання даних</td>
+                  <td>Зберігання даних для взаємодії браузера із сервером</td>
+                </tr>
+                <tr>
+                  <td>Термін зберігання</td>
+                  <td>До ручного або програмного видалення</td>
+                  <td>Протягом сесії вкладки</td>
+                  <td>До завершення терміну дії або видалення</td>
+                </tr>
+                <tr>
+                  <td>Обсяг</td>
+                  <td>Зазвичай близько 5–10 МБ</td>
+                  <td>Зазвичай близько 5–10 МБ</td>
+                  <td>Зазвичай близько 4 КБ на одну Cookie</td>
+                </tr>
+                <tr>
+                  <td>Формат даних</td>
+                  <td>Рядки (strings)</td>
+                  <td>Рядки (strings)</td>
+                  <td>Рядки (strings)</td>
+                </tr>
+                <tr>
+                  <td>Доступ через JavaScript</td>
+                  <td>Так</td>
+                  <td>Так</td>
+                  <td>Так, крім HttpOnly Cookies</td>
+                </tr>
+                <tr>
+                  <td>Передавання на сервер</td>
+                  <td>Ні, не автоматично</td>
+                  <td>Ні, не автоматично</td>
+                  <td>Так, автоматично за відповідних умов</td>
+                </tr>
+                <tr>
+                  <td>Доступність між вкладками</td>
+                  <td>Спільне сховище для одного origin</td>
+                  <td>Окреме сховище для кожної вкладки</td>
+                  <td>Залежить від Domain, Path та інших атрибутів</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="web__description">
+              <span>Примітка:</span> обсяг сховищ є орієнтовним і залежить від
+              браузера та його налаштувань. Для Cookies обмеження зазвичай
+              становить близько 4 КБ на одну Cookie.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              Коли використовувати кожен механізм?
+            </h3>
+            <br />
+            <p>
+              <b>Local Storage</b> - використовують, коли потрібно зберігати
+              дані протягом тривалого часу, навіть після закриття браузера.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Наприклад:</span>
+            </p>
+            <ul class="web__list m-list">
+              <li>налаштування теми сайту;</li>
+              <li>мова інтерфейсу;</li>
+              <li>налаштування користувача.</li>
+            </ul>
+            <br />
+            <p>
+              <b>Session Storage</b> - використовують, коли потрібно зберігати
+              тимчасові дані лише протягом роботи з конкретною вкладкою.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Наприклад:</span>
+            </p>
+            <ul class="web__list m-list">
+              <li>тимчасові дані форм;</li>
+              <li>поточний крок проходження тесту;</li>
+              <li>стан інтерфейсу під час роботи з вкладкою.</li>
+            </ul>
+            <br />
+            <p>
+              <b>Cookies</b> - використовують, коли потрібно передавати невеликі
+              обсяги інформації між браузером і сервером.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Наприклад:</span>
+            </p>
+            <ul class="web__list m-list">
+              <li>ідентифікатор користувацької сесії;</li>
+              <li>підтримка авторизації;</li>
+              <li>налаштування, які сервер має отримувати під час запитів.</li>
+            </ul>
+            <br />
+            <p class="web__description">
+              <span>Важливо:</span> для авторизації часто використовують Cookies
+              з атрибутами <code>HttpOnly</code>, <code>Secure</code> та
+              <code>SameSite</code>. Це дозволяє серверу безпечніше працювати з
+              ідентифікаторами сесій.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">Головний висновок</h3>
+            <br />
+            <ul class="web__list m-list">
+              <li>
+                <span>Local Storage</span> — для даних, які потрібно зберігати
+                довгостроково.
+              </li>
+              <li>
+                <span>Session Storage</span> — для тимчасових даних поточної
+                вкладки.
+              </li>
+              <li>
+                <span>Cookies</span> — для невеликих даних, які можуть
+                автоматично передаватися серверу.
+              </li>
+            </ul>
+          </div>
+
+          <div class="web__div border-bottom p15">
+            <h2 class="web__title m-b15 title-adaptation">
+              9. Обмеження Web Storage (Web Storage Limitations)
+            </h2>
+            <p class="web__description">
+              Web Storage має певні обмеження, які потрібно враховувати під час
+              роботи з <code>localStorage</code> та <code>sessionStorage</code>.
+              Вони впливають на обсяг даних, швидкість роботи та способи їх
+              зберігання.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              Обмежений обсяг пам'яті (Storage Limit)
+            </h3>
+            <br />
+            <p class="web__description">
+              Браузери обмежують кількість даних, які можна зберігати за
+              допомогою Web Storage. Зазвичай для одного джерела (origin)
+              доступно приблизно 5 MiB для <code>localStorage</code> та 5 MiB
+              для <code>sessionStorage</code>, хоча конкретні обмеження залежать
+              від браузера.
+            </p>
+            <br />
+            <p class="web__description">
+              Якщо спробувати зберегти більше даних, ніж дозволяє браузер, може
+              виникнути помилка <code>QuotaExceededError</code>.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              Зберігання лише рядків (Strings Only)
+            </h3>
+            <br />
+            <p class="web__description">
+              Web Storage може зберігати лише текстові значення (strings). Якщо
+              потрібно зберегти об'єкт, масив або число, їх необхідно
+              перетворити на рядок за допомогою <code>JSON.stringify()</code>.
+              Для отримання початкового значення використовується
+              <code>JSON.parse()</code>.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              Синхронна робота (Synchronous API)
+            </h3>
+            <br />
+            <p class="web__description">
+              Методи <code>localStorage</code> та <code>sessionStorage</code>
+              працюють синхронно. Це означає, що JavaScript очікує завершення
+              операції читання або запису, перш ніж перейти до наступного коду.
+            </p>
+            <br />
+            <p class="web__description">
+              Для невеликої кількості даних це зазвичай не створює проблем, але
+              робота з великими обсягами інформації може затримувати виконання
+              JavaScript та погіршувати продуктивність сторінки.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              Прив'язка до джерела (Origin-based Storage)
+            </h3>
+            <br />
+            <p class="web__description">
+              Дані Web Storage прив'язані до конкретного джерела (origin), яке
+              визначається протоколом, доменом і портом. Тому сторінки з різними
+              джерелами не можуть безпосередньо отримувати доступ до сховища
+              одна одної.
+            </p>
+            <br />
+            <p class="web__description">
+              Наприклад, <code>http://example.com</code> та
+              <code>https://example.com</code> мають різні сховища, оскільки
+              використовують різні протоколи.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Важливо:</span> Web Storage призначений для зберігання
+              невеликих обсягів даних на стороні браузера, а не для роботи з
+              великими файлами або складними базами даних.
+            </p>
+          </div>
+
+          <div class="web__div border-bottom p15">
+            <h2 class="web__title m-b15 title-adaptation">
+              10. Безпека Web Storage (Web Storage Security)
+            </h2>
+            <p class="web__description">
+              Дані, які зберігаються в <code>localStorage</code> та
+              <code>sessionStorage</code>, не є повністю захищеними. Будь-який
+              JavaScript-код, який виконується в межах того самого джерела
+              (origin), може отримати доступ до цих даних.
+            </p>
+            <br />
+            <p class="web__description">
+              Тому Web Storage не підходить для зберігання конфіденційної
+              інформації, наприклад паролів, секретних ключів або інших даних,
+              витік яких може зашкодити користувачу.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              XSS-атаки (Cross-Site Scripting)
+            </h3>
+            <br />
+            <p class="web__description">
+              <span>XSS (Cross-Site Scripting)</span> — це тип атаки, під час
+              якої зловмисник може впровадити шкідливий JavaScript-код на
+              вебсторінку, щоб виконати його в браузері користувача.
+            </p>
+            <br />
+            <p class="web__description">
+              Якщо на сторінці є XSS-вразливість, шкідливий скрипт може отримати
+              доступ до даних Web Storage та передати їх зловмиснику.
+            </p>
+            <br />
+            <p class="web__description">
+              Наприклад, якщо в <code>localStorage</code> зберігається токен
+              авторизації, шкідливий код може прочитати його:
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>// Отримання токена з localStorage
+const token = localStorage.getItem("authToken");
+
+// Шкідливий скрипт може спробувати
+// передати цей токен сторонньому серверу.</code></pre>
+            </div>
+            <br />
+            <p class="web__description">
+              <span>Важливо:</span> Саме зберігання даних у Web Storage не
+              створює XSS-вразливість. Проблема виникає тоді, коли зловмисник
+              отримує можливість виконати власний JavaScript-код на сторінці.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              Відсутність захисту від JavaScript (No HttpOnly Protection)
+            </h3>
+            <br />
+            <p class="web__description">
+              На відміну від cookies, Web Storage не підтримує прапорець
+              <code>HttpOnly</code>, який забороняє JavaScript отримувати доступ
+              до значення cookie.
+            </p>
+            <br />
+            <p class="web__description">
+              Це означає, що будь-який скрипт, який виконується в межах
+              відповідного джерела, може прочитати дані з
+              <code>localStorage</code> або <code>sessionStorage</code>.
+            </p>
+            <br />
+            <p class="web__description">
+              Тому для зберігання чутливих сесійних ідентифікаторів часто
+              використовують cookies із параметрами <code>HttpOnly</code>,
+              <code>Secure</code> та <code>SameSite</code>.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              Відсутність автоматичного шифрування (No Automatic Encryption)
+            </h3>
+            <br />
+            <p class="web__description">
+              Web Storage не шифрує дані автоматично. Інформація зберігається у
+              браузері у вигляді, доступному для читання через JavaScript та
+              інструменти розробника.
+            </p>
+            <br />
+            <p class="web__description">
+              Навіть якщо вручну зашифрувати дані перед збереженням, це не
+              гарантує безпеки, якщо ключ шифрування також доступний
+              JavaScript-коду сторінки.
+            </p>
+            <br />
+            <p class="web__description">
+              <span>Висновок:</span> Web Storage підходить для зберігання
+              несекретних даних, але не повинен використовуватися як захищене
+              сховище паролів, секретних ключів або інших конфіденційних даних.
+            </p>
+          </div>
+
+          <div class="web__div p15">
+            <h2 class="web__title m-b15 title-adaptation">
+              11. Рекомендації щодо використання (Web Storage Best Practices)
+            </h2>
+            <p class="web__description">
+              Щоб використовувати <code>localStorage</code> та
+              <code>sessionStorage</code> правильно й безпечно, потрібно
+              враховувати їхні обмеження та дотримуватися певних рекомендацій.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              1. Не зберігати конфіденційні дані
+            </h3>
+            <br />
+            <p class="web__description">
+              Не варто зберігати у Web Storage паролі, секретні ключі, платіжні
+              дані та іншу конфіденційну інформацію. Якщо сторінка стане
+              вразливою до XSS-атаки, такі дані можуть бути викрадені через
+              JavaScript.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              2. Перевіряти дані перед використанням
+            </h3>
+            <br />
+            <p class="web__description">
+              Дані, отримані з Web Storage, потрібно перевіряти перед
+              використанням. Не можна вважати їх автоматично безпечними,
+              оскільки користувач або сторонній скрипт можуть змінити їхній
+              вміст.
+            </p>
+            <br />
+            <p class="web__description">
+              Особливо важливо перевіряти дані перед відображенням їх на
+              сторінці або використанням у логіці програми.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              3. Обробляти можливі помилки
+            </h3>
+            <br />
+            <p class="web__description">
+              Під час роботи зі сховищем можуть виникати помилки. Наприклад,
+              браузер може заборонити доступ до Web Storage або в ньому може не
+              вистачити доступного місця.
+            </p>
+            <br />
+            <p class="web__description">
+              Тому операції читання та запису бажано виконувати з використанням
+              <code>try...catch</code>.
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>try {
+  localStorage.setItem("theme", "dark");
+
+  const theme = localStorage.getItem("theme");
+
+  console.log(theme);
+} catch (error) {
+  console.error("Web Storage error:", error);
+}</code></pre>
+            </div>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              4. Зберігати лише необхідні дані
+            </h3>
+            <br />
+            <p class="web__description">
+              Web Storage призначений для невеликих обсягів інформації. Не
+              потрібно зберігати в ньому великі об'єкти, файли або дані, які
+              можна отримати з іншого джерела.
+            </p>
+            <br />
+            <p class="web__description">
+              Краще зберігати лише ту інформацію, яка справді потрібна для
+              роботи застосунку, наприклад налаштування теми, мову інтерфейсу
+              або стан певних елементів сторінки.
+            </p>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              5. Очищати непотрібні дані
+            </h3>
+            <br />
+            <p class="web__description">
+              Якщо збережені дані більше не потрібні, їх варто видаляти. Це
+              допомагає уникнути накопичення застарілої інформації та зайвого
+              використання доступного сховища.
+            </p>
+            <br />
+            <div
+              class="web__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>// Видалити конкретний запис
+localStorage.removeItem("theme");
+
+// Очистити все сховище поточного origin
+localStorage.clear();</code></pre>
+            </div>
+            <br />
+            <h3 class="web__subtitle velvet-dusk">
+              6. Обирати відповідне сховище
+            </h3>
+            <br />
+            <p class="web__description">
+              Потрібно обирати тип сховища залежно від того, як довго дані мають
+              зберігатися:
+            </p>
+            <ul class="web__list m-list">
+              <li>
+                <code>localStorage</code> — для даних, які потрібно зберігати
+                після закриття браузера та повторного відкриття сторінки.
+              </li>
+              <li>
+                <code>sessionStorage</code> — для даних, які потрібні лише
+                протягом поточної сесії вкладки браузера.
+              </li>
+            </ul>
+            <br />
+            <p class="web__description">
+              <span>Висновок:</span> Web Storage найкраще використовувати для
+              невеликих обсягів несекретних даних, наприклад налаштувань
+              користувача. Для конфіденційної інформації потрібно
+              використовувати безпечніші механізми зберігання.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

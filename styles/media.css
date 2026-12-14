@@ -9,7 +9,8 @@
   .operators__box,
   .console__div,
   .functions-common__div,
-  .js-section__div {
+  .js-section__div,
+  .html__div {
     grid-template-columns: repeat(2, 1fr);
   }
   .conditions__subdiv {
@@ -42,7 +43,8 @@
   .functions-common__div,
   .js-section__div,
   .bom__subdiv,
-  .subsection__div {
+  .subsection__div,
+  .html__div {
     grid-template-columns: repeat(1, 1fr);
     place-items: center;
   }
@@ -137,6 +139,9 @@
   }
   .f-s-adaptation {
     font-size: 10px;
+  }
+  .fs-small {
+    font-size: 7px;
   }
 }
 @media (max-width: 412px) {

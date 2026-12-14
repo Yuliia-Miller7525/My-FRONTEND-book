@@ -1,0 +1,3961 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FORMS</title>
+    <link rel="stylesheet" href="../../fonts/stylesheet.css" />
+    <link rel="stylesheet" href="../../styles/styles.css" />
+    <link rel="stylesheet" href="../../styles/media.css" />
+  </head>
+  <body>
+    <header class="header background-accent center-txt basic-padding">
+      <div class="container">
+        <div class="header__div flex column gap">
+          <h1 class="header__title">Forms</h1>
+          <p class="header__description peach-veil fs15">
+            HTML structures that allow users to enter and submit data on a
+            website
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="background basic-padding">
+      <section class="forms">
+        <div class="forms__container container">
+          <div class="forms__div border-bottom p15">
+            <h2 class="forms__title m-b15 title-adaptation">
+              1. Web Forms Basics (Основи веб-форм)
+            </h2>
+            <h3 class="forms__subtitle velvet-dusk">
+              Що таке веб-форми та для чого вони потрібні?
+            </h3>
+            <br />
+            <p class="forms__description">
+              <span>Web Form (Веб-форма)</span> — це спеціальна область
+              вебсторінки, яка містить елементи для введення, вибору та
+              надсилання даних користувачем.
+            </p>
+            <br />
+            <p class="forms__description">
+              Простіше кажучи, веб-форма дозволяє користувачеві передавати
+              інформацію вебсайту за допомогою різних полів і кнопок.
+            </p>
+            <br />
+            <p class="forms__description">
+              За допомогою веб-форм користувач може:
+            </p>
+            <ul class="forms__list m-list">
+              <li>зареєструватися на сайті;</li>
+              <li>увійти до свого облікового запису;</li>
+              <li>надіслати повідомлення або відгук;</li>
+              <li>знайти потрібну інформацію через пошуковий рядок;</li>
+              <li>оформити замовлення в інтернет-магазині;</li>
+              <li>завантажити файл або надіслати контактні дані.</li>
+            </ul>
+            <br />
+            <p class="forms__description">
+              Основне призначення веб-форм — забезпечити взаємодію між
+              користувачем і вебсайтом, дозволяючи отримувати від користувача
+              необхідні дані.
+            </p>
+            <br />
+            <h3 class="forms__subtitle velvet-dusk">Як працюють веб-форми?</h3>
+            <br />
+            <p class="forms__description">
+              Робота веб-форми полягає в тому, що користувач вводить або вибирає
+              потрібні дані, після чого браузер збирає їх і може надіслати на
+              сервер для подальшої обробки.
+            </p>
+            <br />
+            <p class="forms__description">
+              Зазвичай цей процес складається з кількох послідовних етапів:
+            </p>
+            <ol class="forms__list m-list">
+              <li>
+                <span>Введення даних.</span> Користувач заповнює поля форми:
+                вводить ім'я, електронну пошту, пароль або вибирає потрібні
+                варіанти.
+              </li>
+              <li>
+                <span>Перевірка даних.</span> Браузер може перевірити введену
+                інформацію за допомогою вбудованих HTML-правил або JavaScript.
+              </li>
+              <li>
+                <span>Відправлення форми.</span> Користувач натискає кнопку
+                Submit, після чого браузер збирає дані заповнених полів і готує
+                їх до відправлення.
+              </li>
+              <li>
+                <span>Передавання даних.</span> Браузер надсилає інформацію на
+                сервер відповідно до налаштувань форми.
+              </li>
+              <li>
+                <span>Обробка даних.</span> Сервер отримує інформацію, перевіряє
+                її та виконує потрібні дії, наприклад створює обліковий запис
+                або зберігає повідомлення.
+              </li>
+              <li>
+                <span>Відповідь сервера.</span> Сервер повертає відповідь
+                браузеру. Це може бути сторінка з повідомленням про успішну
+                реєстрацію, результат операції або інформація про помилку.
+              </li>
+            </ol>
+            <br />
+            <p class="forms__description">
+              Розглянемо приклад простої форми реєстрації:
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form action="/register" method="POST"&gt;
+  &lt;label for="username"&gt;Ім'я:&lt;/label&gt;
+  &lt;input type="text" id="username" name="username"&gt;
+
+  &lt;label for="email"&gt;Email:&lt;/label&gt;
+  &lt;input type="email" id="email" name="email"&gt;
+
+  &lt;button type="submit"&gt;Зареєструватися&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="forms__list m-list">
+              <li>Користувач вводить своє ім'я та електронну пошту.</li>
+              <li>Натискає кнопку «Зареєструватися».</li>
+              <li>
+                Браузер збирає значення полів, які мають атрибут
+                <code>name</code>.
+              </li>
+              <li>
+                Дані надсилаються на адресу <code>/register</code> методом
+                <code>POST</code>.
+              </li>
+              <li>Сервер отримує дані та обробляє їх.</li>
+              <li>
+                Браузер отримує відповідь сервера та відображає результат.
+              </li>
+            </ol>
+            <br />
+            <h3 class="forms__subtitle velvet-dusk">Структура HTML-форми</h3>
+            <br />
+            <p class="forms__description">
+              <span>HTML Form Structure (Структура HTML-форми)</span> — це
+              організація елементів форми, які разом дозволяють користувачеві
+              вводити, вибирати та надсилати інформацію.
+            </p>
+            <br />
+            <p class="forms__description">
+              HTML-форма зазвичай складається з кількох основних частин:
+            </p>
+            <ul class="forms__list m-list">
+              <li>
+                <span><code>form</code></span> — основний контейнер, який
+                об'єднує всі елементи форми;
+              </li>
+              <li>
+                <span><code>label</code></span> — текстова назва поля, яка
+                пояснює, що потрібно ввести;
+              </li>
+              <li>
+                <span><code>input</code></span> — поле для введення даних;
+              </li>
+              <li>
+                <span><code>button</code></span> — кнопка для відправлення форми
+                або виконання іншої дії.
+              </li>
+            </ul>
+            <br />
+            <p class="forms__description">Приклад простої HTML-форми:</p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form&gt;
+  &lt;label for="username"&gt;Ваше ім'я:&lt;/label&gt;
+  &lt;input type="text" id="username" name="username"&gt;
+
+  &lt;label for="email"&gt;Email:&lt;/label&gt;
+  &lt;input type="email" id="email" name="email"&gt;
+
+  &lt;button type="submit"&gt;Надіслати&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              <span>Розглянемо основні частини:</span>
+            </p>
+            <br />
+            <ol class="forms__list m-list">
+              <li>
+                <code>&lt;form&gt;</code> — створює форму та визначає її межі.
+                Усі елементи, розміщені всередині, можуть належати до цієї
+                форми.
+              </li>
+              <li>
+                <code>&lt;label&gt;</code> — створює текстову назву поля.
+                Атрибут <code>for</code> пов'язує напис із відповідним елементом
+                через його <code>id</code>.
+              </li>
+              <li>
+                <code>&lt;input&gt;</code> — створює поле, у яке користувач
+                вводить інформацію. Атрибут <code>type</code> визначає тип поля,
+                а <code>name</code> — його ім'я під час відправлення даних.
+              </li>
+              <li>
+                <code>&lt;button&gt;</code> — створює кнопку. Атрибут
+                <code>type="submit"</code> вказує, що натискання кнопки має
+                відправити форму.
+              </li>
+            </ol>
+            <br />
+            <p class="forms__description">
+              Усі елементи форми працюють разом: <code>form</code> об'єднує їх,
+              <code>label</code> пояснює призначення поля,
+              <code>input</code> дозволяє ввести дані, а
+              <code>button</code> запускає відправлення.
+            </p>
+            <br />
+            <h3 class="forms__subtitle velvet-dusk">Елемент &lt;form&gt;</h3>
+            <br />
+            <p class="forms__description">
+              <span>&lt;form&gt;</span> — це HTML-елемент, який створює форму та
+              об'єднує елементи керування, призначені для введення, вибору й
+              відправлення даних користувачем.
+            </p>
+            <br />
+            <p class="forms__description">
+              Саме елемент <code>&lt;form&gt;</code> визначає межі форми та
+              налаштовує спосіб передавання даних за допомогою спеціальних
+              атрибутів.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="forms__code-box fig-nectar">
+              <pre><code>&lt;form action="URL" method="GET|POST"&gt;
+  <!-- Елементи форми -->
+&lt;/form&gt;
+
+Де:
+action — адреса, на яку надсилаються дані;
+method — HTTP-метод відправлення даних.</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              Відкривальний тег <code>&lt;form&gt;</code> починає форму, а
+              закривальний <code>&lt;/form&gt;</code> визначає її кінець.
+              Усередині розміщуються поля введення, списки, кнопки та інші
+              елементи керування.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>Основні атрибути елемента &lt;form&gt;:</span>
+            </p>
+            <br />
+            <ul class="forms__list m-list">
+              <li>
+                <code>action</code> — визначає адресу, на яку браузер надсилає
+                дані форми.
+              </li>
+              <li>
+                <code>method</code> — визначає HTTP-метод відправлення даних.
+                Найчастіше застосовуються <code>GET</code> і <code>POST</code>.
+              </li>
+              <li>
+                <code>enctype</code> — визначає формат кодування даних під час
+                відправлення методом <code>POST</code>.
+              </li>
+              <li>
+                <code>target</code> — визначає, де відображатиметься відповідь
+                сервера, наприклад у поточній або новій вкладці.
+              </li>
+              <li>
+                <code>autocomplete</code> — вказує браузеру, чи можна
+                автоматично заповнювати поля форми.
+              </li>
+              <li>
+                <code>novalidate</code> — вимикає стандартну HTML-валідацію під
+                час відправлення форми.
+              </li>
+              <li>
+                <code>name</code> — задає ім'я форми, за яким її можна
+                ідентифікувати в HTML та JavaScript.
+              </li>
+            </ul>
+            <br />
+            <p class="forms__description">Розглянемо приклад використання:</p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form action="/register" method="POST"&gt;
+  &lt;label for="username"&gt;Ім'я:&lt;/label&gt;
+  &lt;input type="text" id="username" name="username" required&gt;
+
+  &lt;label for="email"&gt;Email:&lt;/label&gt;
+  &lt;input type="email" id="email" name="email" required&gt;
+
+  &lt;button type="submit"&gt;Зареєструватися&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="forms__list m-list">
+              <li>
+                Створюється форма за допомогою елемента
+                <code>&lt;form&gt;</code>.
+              </li>
+              <li>
+                <code>action="/register"</code> вказує адресу, на яку потрібно
+                надіслати дані.
+              </li>
+              <li>
+                <code>method="POST"</code> визначає спосіб передавання даних.
+              </li>
+              <li>Користувач вводить ім'я та електронну пошту.</li>
+              <li>
+                Атрибут <code>required</code> вимагає заповнення обох полів
+                перед стандартним відправленням форми.
+              </li>
+              <li>Після натискання кнопки браузер надсилає дані на сервер.</li>
+            </ol>
+            <br />
+            <p class="forms__description">
+              <span>Особливості використання &lt;form&gt;:</span>
+            </p>
+            <br />
+            <ul class="forms__list m-list">
+              <li>
+                Елемент <code>&lt;form&gt;</code> може містити різні елементи
+                керування, наприклад <code>input</code>, <code>textarea</code>,
+                <code>select</code> та кнопки.
+              </li>
+              <li>
+                Для стандартного передавання значень полям зазвичай потрібен
+                атрибут <code>name</code>.
+              </li>
+              <li>
+                Кнопка з <code>type="submit"</code> запускає відправлення форми.
+              </li>
+              <li>
+                Якщо атрибут <code>action</code> не вказаний, форма за
+                замовчуванням надсилається на поточну адресу сторінки.
+              </li>
+              <li>
+                Якщо атрибут <code>method</code> не вказаний, за замовчуванням
+                використовується метод <code>GET</code>.
+              </li>
+              <li>
+                Форми не можна вкладати одна в одну. Вкладений елемент
+                <code>&lt;form&gt;</code> є недопустимим HTML.
+              </li>
+            </ul>
+            <br />
+            <p class="forms__description">
+              <span>Важливо:</span> елемент <code>&lt;form&gt;</code> не
+              обробляє дані самостійно. Він визначає правила їх збирання та
+              відправлення, а фактичну обробку зазвичай виконує сервер або
+              JavaScript.
+            </p>
+            <br />
+            <p class="forms__description">
+              Також не кожен елемент, який візуально розташований усередині
+              форми, автоматично передає свої дані на сервер. Для стандартного
+              відправлення елемент керування повинен мати атрибут
+              <code>name</code>, не бути вимкненим через
+              <code>disabled</code> та відповідати правилам відправлення
+              HTML-форм.
+            </p>
+          </div>
+
+          <div class="forms__div border-bottom p15">
+            <h2 class="forms__title m-b15 title-adaptation">
+              2. Form Controls (Елементи керування формами)
+            </h2>
+            <h3 class="forms__subtitle velvet-dusk">
+              Елемент &lt;input&gt; та його основні типи
+            </h3>
+            <br />
+            <p class="forms__description">
+              <span>&lt;input&gt;</span> — це HTML-елемент, який створює
+              інтерактивне поле для введення або вибору даних користувачем.
+            </p>
+            <br />
+            <p class="forms__description">
+              Це один із найчастіше використовуваних елементів веб-форм. Його
+              зовнішній вигляд і поведінка залежать від атрибута
+              <code>type</code>.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>Синтаксис:</span>
+            </p>
+            <div class="forms__code-box fig-nectar f-s-adaptation">
+              <pre><code>&lt;input type="тип" name="назва" value="значення"&gt;
+
+Де:
+type — визначає тип поля та його поведінку;
+name — задає ім'я поля для передавання даних;
+value — задає початкове значення поля.</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              Елемент <code>&lt;input&gt;</code> є порожнім елементом (void
+              element), тому він не має закривального тегу.
+            </p>
+            <br />
+            <p class="forms__description">
+              Атрибут <code>type</code> визначає, який саме елемент керування
+              буде відображатися на сторінці. Розглянемо основні типи:
+            </p>
+            <br />
+            <p><b>1. Текстові поля</b></p>
+            <ul class="forms__list m-list">
+              <li>
+                <code>text</code> — звичайне однорядкове поле для введення
+                тексту.
+              </li>
+              <li>
+                <code>password</code> — поле для введення пароля, у якому
+                символи зазвичай приховуються.
+              </li>
+              <li>
+                <code>email</code> — поле для введення електронної пошти з
+                базовою перевіркою формату.
+              </li>
+              <li>
+                <code>search</code> — поле для введення пошукового запиту.
+              </li>
+              <li>
+                <code>tel</code> — поле для введення номера телефону. Самостійно
+                не перевіряє правильність номера.
+              </li>
+              <li>
+                <code>url</code> — поле для введення вебадреси з базовою
+                перевіркою формату URL.
+              </li>
+            </ul>
+            <br />
+            <p><b>2. Числові поля</b></p>
+            <ul class="forms__list m-list">
+              <li>
+                <code>number</code> — поле для введення числового значення.
+              </li>
+              <li>
+                <code>range</code> — повзунок для вибору числа в заданому
+                діапазоні.
+              </li>
+            </ul>
+            <br />
+            <p><b>3. Поля для вибору дати та часу</b></p>
+            <ul class="forms__list m-list">
+              <li><code>date</code> — вибір дати;</li>
+              <li><code>time</code> — вибір часу;</li>
+              <li>
+                <code>datetime-local</code> — вибір дати та часу без часового
+                поясу;
+              </li>
+              <li><code>month</code> — вибір місяця та року;</li>
+              <li><code>week</code> — вибір тижня та року.</li>
+            </ul>
+            <br />
+            <p><b>4. Елементи вибору</b></p>
+            <ul class="forms__list m-list">
+              <li>
+                <code>checkbox</code> — прапорець, який дозволяє вибирати один
+                або кілька незалежних варіантів;
+              </li>
+              <li>
+                <code>radio</code> — перемикач, який дозволяє вибрати лише один
+                варіант із групи перемикачів з однаковим значенням
+                <code>name</code>.
+              </li>
+            </ul>
+            <br />
+            <p><b>5. Інші типи</b></p>
+            <ul class="forms__list m-list">
+              <li>
+                <code>file</code> — поле для вибору файлу з пристрою
+                користувача;
+              </li>
+              <li><code>color</code> — елемент для вибору кольору;</li>
+              <li>
+                <code>hidden</code> — приховане поле, значення якого не
+                відображається на сторінці, але може передаватися разом із
+                формою.
+              </li>
+            </ul>
+            <br />
+            <p><b>6. Типи кнопок</b></p>
+            <ul class="forms__list m-list">
+              <li><code>submit</code> — кнопка для відправлення форми;</li>
+              <li>
+                <code>reset</code> — кнопка для повернення полів форми до
+                початкових значень;
+              </li>
+              <li>
+                <code>button</code> — звичайна кнопка, яка сама по собі не
+                виконує жодної дії без додаткового JavaScript;
+              </li>
+              <li>
+                <code>image</code> — кнопка відправлення форми у вигляді
+                зображення.
+              </li>
+            </ul>
+            <br />
+            <p class="forms__description">Приклад використання різних типів:</p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form&gt;
+  &lt;!-- Текстові поля --&gt;
+  &lt;input type="text" name="username" placeholder="Ваше ім'я"&gt;
+  &lt;input type="password" name="password" placeholder="Пароль"&gt;
+  &lt;input type="email" name="email" placeholder="Email"&gt;
+
+  &lt;!-- Числове поле --&gt;
+  &lt;input type="number" name="age" min="1" max="100"&gt;
+
+  &lt;!-- Вибір дати --&gt;
+  &lt;input type="date" name="birthday"&gt;
+
+  &lt;!-- Прапорець --&gt;
+  &lt;input type="checkbox" name="subscribe" value="yes"&gt;
+
+  &lt;!-- Перемикачі --&gt;
+  &lt;input type="radio" name="gender" value="male"&gt;
+  &lt;input type="radio" name="gender" value="female"&gt;
+
+  &lt;!-- Вибір файлу --&gt;
+  &lt;input type="file" name="document"&gt;
+
+  &lt;!-- Кнопка відправлення --&gt;
+  &lt;input type="submit" value="Надіслати"&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <h3 class="forms__subtitle velvet-dusk">
+              Елемент &lt;textarea&gt;
+            </h3>
+            <br />
+            <p class="forms__description">
+              <span>&lt;textarea&gt;</span> — це HTML-елемент, який створює
+              багаторядкове текстове поле для введення або редагування великого
+              обсягу тексту.
+            </p>
+            <br />
+            <p class="forms__description">
+              На відміну від <code>&lt;input type="text"&gt;</code>, який
+              призначений для введення тексту в один рядок,
+              <code>&lt;textarea&gt;</code> дозволяє вводити текст у кілька
+              рядків.
+            </p>
+            <br />
+            <p class="forms__description">
+              Його використовують для коментарів, повідомлень, відгуків та інших
+              текстових даних.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>Синтаксис:</span>
+            </p>
+            <div class="forms__code-box fig-nectar">
+              <pre><code>&lt;textarea name="message" rows="4" cols="30"&gt;
+  Початковий текст
+&lt;/textarea&gt;
+
+Де:
+name — ім'я поля для передавання даних;
+rows — початкова кількість видимих рядків;
+cols — приблизна ширина поля в символах.</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              На відміну від <code>&lt;input&gt;</code>, початкове значення
+              <code>&lt;textarea&gt;</code> розміщується між відкривальним і
+              закривальним тегами, а не в атрибуті <code>value</code>.
+            </p>
+            <br />
+            <p class="forms__description">Приклад використання:</p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form&gt;
+  &lt;label for="message"&gt;Ваше повідомлення:&lt;/label&gt;
+
+  &lt;textarea
+    id="message"
+    name="message"
+    rows="5"
+    cols="40"
+    placeholder="Введіть повідомлення..."
+  &gt;&lt;/textarea&gt;
+
+  &lt;button type="submit"&gt;Надіслати&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              <span>Важливі атрибути:</span>
+            </p>
+            <ul class="forms__list m-list">
+              <li>
+                <code>rows</code> — визначає початкову кількість видимих рядків;
+              </li>
+              <li>
+                <code>cols</code> — визначає приблизну ширину поля в символах;
+              </li>
+              <li>
+                <code>placeholder</code> — показує підказку, поки поле порожнє;
+              </li>
+              <li>
+                <code>maxlength</code> — обмежує максимальну кількість символів;
+              </li>
+              <li>
+                <code>minlength</code> — задає мінімальну кількість символів;
+              </li>
+              <li>
+                <code>required</code> — вимагає заповнення поля перед
+                відправленням форми;
+              </li>
+              <li>
+                <code>readonly</code> — забороняє редагування тексту, але
+                дозволяє його передавання разом із формою.
+              </li>
+            </ul>
+            <br />
+            <h3 class="forms__subtitle velvet-dusk">
+              Елементи &lt;select&gt; та &lt;option&gt;
+            </h3>
+            <br />
+            <p class="forms__description">
+              <span>&lt;select&gt;</span> — це HTML-елемент, який створює список
+              із варіантами для вибору користувачем.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>&lt;option&gt;</span> — це HTML-елемент, який визначає
+              окремий варіант вибору всередині списку
+              <code>&lt;select&gt;</code>.
+            </p>
+            <br />
+            <p class="forms__description">
+              Зазвичай користувач може вибрати один варіант зі списку. Якщо
+              додати атрибут <code>multiple</code>, можна буде вибирати кілька
+              варіантів одночасно.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>Синтаксис:</span>
+            </p>
+            <div class="forms__code-box fig-nectar f-s-adaptation">
+              <pre><code>&lt;select name="назва"&gt;
+  &lt;option value="значення"&gt;Текст варіанта&lt;/option&gt;
+&lt;/select&gt;
+
+Де:
+select — створює список;
+option — визначає окремий варіант;
+value — задає значення, яке буде передано
+під час відправлення форми.</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">Приклад використання:</p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;label for="country"&gt;Оберіть країну:&lt;/label&gt;
+
+&lt;select id="country" name="country"&gt;
+  &lt;option value=""&gt;Оберіть країну&lt;/option&gt;
+  &lt;option value="ukraine"&gt;Україна&lt;/option&gt;
+  &lt;option value="poland"&gt;Польща&lt;/option&gt;
+  &lt;option value="germany"&gt;Німеччина&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              <span>Важливі атрибути:</span>
+            </p>
+            <ul class="forms__list m-list">
+              <li>
+                <code>value</code> — задає значення варіанта, яке буде передане
+                разом із формою;
+              </li>
+              <li>
+                <code>selected</code> — позначає варіант, вибраний за
+                замовчуванням;
+              </li>
+              <li>
+                <code>disabled</code> — робить варіант недоступним для вибору;
+              </li>
+              <li>
+                <code>multiple</code> — дозволяє вибирати кілька варіантів;
+              </li>
+              <li>
+                <code>size</code> — визначає кількість видимих варіантів списку.
+              </li>
+            </ul>
+            <br />
+            <h3 class="forms__subtitle velvet-dusk">Елемент &lt;button&gt;</h3>
+            <br />
+            <p class="forms__description">
+              <span>&lt;button&gt;</span> — це HTML-елемент, який створює
+              інтерактивну кнопку для виконання певної дії, наприклад
+              відправлення форми, очищення полів або запуску JavaScript-коду.
+            </p>
+            <br />
+            <p class="forms__description">
+              На відміну від <code>&lt;input type="button"&gt;</code>, елемент
+              <code>&lt;button&gt;</code> може містити всередині текст,
+              зображення та інші елементи HTML.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>Синтаксис:</span>
+            </p>
+            <div class="forms__code-box fig-nectar">
+              <pre><code>&lt;button type="тип"&gt;
+  Текст або вміст кнопки
+&lt;/button&gt;
+
+Де:
+type — визначає призначення кнопки.</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">Основні типи кнопок:</p>
+            <ul class="forms__list m-list">
+              <li>
+                <span><code>submit</code></span> — відправляє форму. Якщо
+                атрибут <span><code>type</code></span> не вказаний і кнопка
+                належить до форми, за замовчуванням вона зазвичай працює як
+                кнопка відправлення;
+              </li>
+              <li>
+                <span><code>reset</code></span> — повертає поля форми до
+                початкових значень;
+              </li>
+              <li>
+                <span><code>button</code></span> — звичайна кнопка без
+                стандартної дії відправлення або скидання форми.
+              </li>
+            </ul>
+            <br />
+            <p class="forms__description">Приклад використання:</p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form&gt;
+  &lt;input type="text" name="username" placeholder="Ваше ім'я"&gt;
+
+  &lt;button type="submit"&gt;Надіслати&lt;/button&gt;
+  &lt;button type="reset"&gt;Очистити&lt;/button&gt;
+  &lt;button type="button" onclick="alert('Привіт!')"&gt;
+    Натисни мене
+  &lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              <span>Важливо:</span> якщо кнопка розташована всередині форми,
+              завжди бажано явно вказувати її атрибут <code>type</code>. Це
+              допомагає уникнути випадкового відправлення форми.
+            </p>
+            <br />
+            <h3 class="forms__subtitle velvet-dusk">Елемент &lt;label&gt;</h3>
+            <br />
+            <p class="forms__description">
+              <span>&lt;label&gt;</span> — це HTML-елемент, який створює
+              текстову мітку для елемента керування форми та пояснює
+              користувачеві призначення відповідного поля.
+            </p>
+            <br />
+            <p class="forms__description">
+              Елемент <code>&lt;label&gt;</code> також допомагає зробити форму
+              доступнішою: користувач може натиснути на текст мітки, щоб
+              активувати пов'язане поле, наприклад установити прапорець або
+              перемістити фокус на текстове поле.
+            </p>
+            <br />
+            <p class="forms__description">
+              Існує два способи пов'язування <code>&lt;label&gt;</code> з
+              елементом форми.
+            </p>
+            <br />
+            <p><b>1. За допомогою атрибута for</b></p>
+            <br />
+            <p class="forms__description">
+              Значення атрибута <code>for</code> має збігатися зі значенням
+              <code>id</code> відповідного елемента.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;label for="email"&gt;Електронна пошта:&lt;/label&gt;
+&lt;input type="email" id="email" name="email"&gt;</code></pre>
+            </div>
+            <br />
+            <p><b>2. Через вкладення елемента всередину label</b></p>
+            <br />
+            <p class="forms__description">
+              У цьому випадку поле розміщується безпосередньо всередині елемента
+              <code>&lt;label&gt;</code>, тому додатковий атрибут
+              <code>for</code> не потрібен.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>&lt;label&gt;
+  Ваше ім'я:
+  &lt;input type="text" name="username"&gt;
+&lt;/label&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              <span>Важливо:</span> кожне поле введення, для якого потрібна
+              текстова назва, бажано супроводжувати відповідним
+              <code>&lt;label&gt;</code>. Атрибут <code>placeholder</code> не
+              замінює повноцінну мітку.
+            </p>
+            <br />
+            <h3 class="forms__subtitle velvet-dusk">
+              Елементи &lt;fieldset&gt; та &lt;legend&gt;
+            </h3>
+            <br />
+            <p class="forms__description">
+              <span>&lt;fieldset&gt;</span> — це HTML-елемент, який об'єднує
+              пов'язані між собою елементи форми в одну логічну групу.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>&lt;legend&gt;</span> — це HTML-елемент, який задає назву
+              або заголовок для групи, створеної за допомогою
+              <code>&lt;fieldset&gt;</code>.
+            </p>
+            <br />
+            <p class="forms__description">
+              Ці елементи допомагають організувати великі форми, зробити їх
+              зрозумілішими та доступнішими для користувачів.
+            </p>
+            <br />
+            <p class="forms__description">Приклад використання:</p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Особиста інформація&lt;/legend&gt;
+
+    &lt;label for="name"&gt;Ім'я:&lt;/label&gt;
+    &lt;input type="text" id="name" name="name"&gt;
+
+    &lt;label for="email"&gt;Email:&lt;/label&gt;
+    &lt;input type="email" id="email" name="email"&gt;
+  &lt;/fieldset&gt;
+
+  &lt;fieldset&gt;
+    &lt;legend&gt;Стать&lt;/legend&gt;
+
+    &lt;label&gt;
+      &lt;input type="radio" name="gender" value="male"&gt;
+      Чоловіча
+    &lt;/label&gt;
+
+    &lt;label&gt;
+      &lt;input type="radio" name="gender" value="female"&gt;
+      Жіноча
+    &lt;/label&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              <span>Важливо:</span> <code>&lt;fieldset&gt;</code> зазвичай
+              відображається браузером як група з рамкою, а
+              <code>&lt;legend&gt;</code> розташовується на її верхній межі.
+              Також <code>fieldset</code> підтримує атрибут
+              <code>disabled</code>, який вимикає елементи керування всередині
+              групи.
+            </p>
+            <br />
+            <h3 class="forms__subtitle velvet-dusk">
+              Елементи &lt;datalist&gt; та &lt;output&gt;
+            </h3>
+            <br />
+            <p class="forms__description">
+              <span>&lt;datalist&gt;</span> — це HTML-елемент, який містить
+              список попередньо визначених варіантів, що можуть пропонуватися
+              користувачеві під час введення тексту в пов'язане поле
+              <code>&lt;input&gt;</code>.
+            </p>
+            <br />
+            <p class="forms__description">
+              На відміну від <code>&lt;select&gt;</code>, де користувач зазвичай
+              вибирає варіант із готового списку,
+              <code>&lt;datalist&gt;</code> дозволяє вводити власне значення,
+              навіть якщо його немає серед запропонованих варіантів.
+            </p>
+            <br />
+            <p class="forms__description">Приклад використання:</p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;label for="browser"&gt;Оберіть браузер:&lt;/label&gt;
+
+&lt;input list="browsers" id="browser" name="browser"&gt;
+
+&lt;datalist id="browsers"&gt;
+  &lt;option value="Chrome"&gt;
+  &lt;option value="Firefox"&gt;
+  &lt;option value="Safari"&gt;
+  &lt;option value="Edge"&gt;
+&lt;/datalist&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У цьому прикладі атрибут <code>list</code> елемента
+              <code>&lt;input&gt;</code> пов'язує поле зі списком
+              <code>&lt;datalist&gt;</code> через однакове значення
+              <code>id</code>.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>&lt;output&gt;</span> — це HTML-елемент, який
+              використовується для відображення результату обчислення або іншої
+              дії, виконаної за допомогою форми чи JavaScript.
+            </p>
+            <br />
+            <p class="forms__description">
+              Наприклад, його можна використовувати для відображення суми,
+              результату математичної операції або значення, отриманого після
+              зміни повзунка.
+            </p>
+            <br />
+            <p class="forms__description">Приклад використання:</p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>&lt;form oninput="result.value = Number(a.value) + Number(b.value)"&gt;
+  &lt;input type="number" id="a" name="a" value="10"&gt;
+
+  +
+
+  &lt;input type="number" id="b" name="b" value="5"&gt;
+
+  =
+
+  &lt;output name="result" for="a b"&gt;15&lt;/output&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">У цьому прикладі:</p>
+            <ul class="forms__list m-list">
+              <li>користувач вводить два числа;</li>
+              <li>
+                подія <code>input</code> запускає обчислення після зміни
+                значень;
+              </li>
+              <li>JavaScript додає два числа;</li>
+              <li>
+                елемент <code>&lt;output&gt;</code> відображає отриманий
+                результат.
+              </li>
+            </ul>
+            <br />
+            <p class="forms__description">
+              <span>Важливо:</span> <code>&lt;output&gt;</code> призначений
+              насамперед для відображення результатів. Він не є звичайним полем
+              введення та не передає своє значення як стандартне поле форми.
+            </p>
+            <br />
+            <p class="forms__description">
+              Таким чином, HTML надає різні елементи керування, які можна
+              комбінувати для створення зручних і функціональних веб-форм. Кожен
+              елемент має власне призначення та допомагає організувати взаємодію
+              користувача з вебсайтом.
+            </p>
+          </div>
+
+          <div class="forms__div border-bottom p15">
+            <h2 class="forms__title m-b15 title-adaptation">
+              3. Form Attributes (Атрибути HTML-форм)
+            </h2>
+
+            <h3 class="forms__subtitle velvet-dusk">
+              Атрибути action і method
+            </h3>
+            <br />
+            <p class="forms__description">
+              Атрибути <span>action</span> і <span>method</span> визначають,
+              куди та яким способом браузер надсилає дані форми.
+            </p>
+            <br />
+            <ul class="forms__list m-list">
+              <li>
+                <code>action</code> — визначає адресу, на яку браузер надсилає
+                дані форми. Якщо атрибут не вказаний, дані надсилаються на
+                поточну адресу сторінки.
+              </li>
+              <li>
+                <code>method</code> — визначає HTTP-метод, який використовується
+                для відправлення даних. Найчастіше застосовуються
+                <code>GET</code> і <code>POST</code>.
+              </li>
+            </ul>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="forms__code-box fig-nectar">
+              <pre><code>&lt;form action="/submit" method="POST"&gt;
+  ...
+&lt;/form&gt;
+
+Де:
+action — адреса для надсилання даних;
+method — HTTP-метод (GET або POST).</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              Якщо використовується <code>GET</code>, дані форми додаються до
+              URL у вигляді параметрів запиту. Якщо використовується
+              <code>POST</code>, дані передаються в тілі HTTP-запиту.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">Атрибути name і value</h3>
+            <br />
+            <p class="forms__description">
+              Атрибути <span>name</span> і <span>value</span> визначають назву
+              та значення даних, які надсилаються разом із формою.
+            </p>
+            <br />
+            <ul class="forms__list m-list">
+              <li>
+                <code>name</code> — задає ім'я поля. Саме воно використовується
+                як назва параметра під час надсилання даних.
+              </li>
+              <li>
+                <code>value</code> — визначає значення поля, яке буде надіслане.
+              </li>
+            </ul>
+            <br />
+            <p class="forms__description">
+              Щоб звичайне поле було включене до відправлених даних, воно
+              зазвичай повинно мати атрибут <code>name</code>. Без нього браузер
+              не передає значення цього поля.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form&gt;
+  &lt;input type="text" name="username" value="Alex"&gt;
+  &lt;input type="email" name="email" value="alex@example.com"&gt;
+
+  &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У цьому прикладі браузер передасть два параметри:
+              <code>username=Alex</code> і <code>email=alex@example.com</code>.
+            </p>
+            <br />
+            <p class="forms__description">
+              Для прапорців <code>checkbox</code> і перемикачів
+              <code>radio</code> атрибут <code>value</code> визначає значення,
+              яке буде надіслане, якщо відповідний елемент вибраний. Якщо
+              <code>value</code> не вказати, стандартним значенням буде
+              <code>on</code>.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">
+              Атрибути placeholder і required
+            </h3>
+            <br />
+            <p class="forms__description">
+              Атрибути <span>placeholder</span> і
+              <span>required</span> допомагають користувачеві правильно
+              заповнювати поля форми.
+            </p>
+            <br />
+            <ul class="forms__list m-list">
+              <li>
+                <code>placeholder</code> — показує коротку підказку всередині
+                поля до того, як користувач введе значення. Він не замінює
+                елемент <code>&lt;label&gt;</code>.
+              </li>
+              <li>
+                <code>required</code> — вказує, що поле обов'язково потрібно
+                заповнити перед відправленням форми. Браузер автоматично
+                перевіряє наявність значення.
+              </li>
+            </ul>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form&gt;
+  &lt;label for="username"&gt;Username:&lt;/label&gt;
+  &lt;input
+    type="text"
+    id="username"
+    name="username"
+    placeholder="Enter your name"
+    required
+  &gt;
+
+  &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              Якщо користувач спробує надіслати форму з порожнім обов'язковим
+              полем, браузер не відправить її та покаже повідомлення про
+              помилку. Водночас така перевірка не замінює валідацію на сервері.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">
+              Атрибути disabled і readonly
+            </h3>
+            <br />
+            <p class="forms__description">
+              Атрибути <span>disabled</span> і <span>readonly</span> обмежують
+              можливість користувача змінювати значення поля, але працюють
+              по-різному.
+            </p>
+            <br />
+            <ul class="forms__list m-list">
+              <li>
+                <code>disabled</code> — повністю вимикає елемент форми.
+                Користувач не може взаємодіяти з ним, а його значення не
+                надсилається разом із формою.
+              </li>
+              <li>
+                <code>readonly</code> — робить поле доступним лише для читання.
+                Користувач не може змінити його значення, але може сфокусуватися
+                на ньому, а саме значення буде надіслане разом із формою.
+              </li>
+            </ul>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>&lt;form&gt;
+  &lt;input type="text" name="username" value="Alex" disabled&gt;
+
+  &lt;input type="text" name="country" value="Ukraine" readonly&gt;
+
+  &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У цьому прикладі значення <code>username</code> не буде надіслане,
+              оскільки поле вимкнене. Значення <code>country</code> буде
+              надіслане, хоча користувач не може його змінити.
+            </p>
+            <br />
+            <p class="forms__description">
+              Важливо: <code>readonly</code> застосовується до текстових полів,
+              наприклад <code>text</code>, <code>email</code>,
+              <code>password</code> і <code>textarea</code>. Його не можна
+              використовувати для <code>checkbox</code>, <code>radio</code> або
+              <code>select</code>.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">
+              Атрибути checked і selected
+            </h3>
+            <br />
+            <p class="forms__description">
+              Атрибути <span>checked</span> і <span>selected</span> визначають,
+              які варіанти форми будуть вибрані за замовчуванням.
+            </p>
+            <br />
+            <ul class="forms__list m-list">
+              <li>
+                <code>checked</code> — встановлює початковий стан прапорця
+                <code>checkbox</code> або перемикача <code>radio</code> як
+                вибраний.
+              </li>
+              <li>
+                <code>selected</code> — визначає початково вибраний варіант
+                елемента <code>&lt;option&gt;</code> всередині
+                <code>&lt;select&gt;</code>.
+              </li>
+            </ul>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form&gt;
+  &lt;label&gt;
+    &lt;input type="checkbox" name="agreement" checked&gt;
+    I agree
+  &lt;/label&gt;
+
+  &lt;label&gt;
+    &lt;input type="radio" name="gender" value="male" checked&gt;
+    Male
+  &lt;/label&gt;
+
+  &lt;select name="country"&gt;
+    &lt;option value="ukraine" selected&gt;Ukraine&lt;/option&gt;
+    &lt;option value="poland"&gt;Poland&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              Якщо атрибут <code>checked</code> або <code>selected</code> не
+              вказаний, відповідний елемент зазвичай не буде вибраний за
+              замовчуванням.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">Атрибут autocomplete</h3>
+            <br />
+            <p class="forms__description">
+              <span>autocomplete</span> — дозволяє браузеру автоматично
+              підставляти раніше збережені або відомі йому дані у поля форми,
+              наприклад ім'я, електронну пошту чи адресу.
+            </p>
+            <br />
+            <p class="forms__description">
+              Атрибут можна встановити для всієї форми або окремого поля.
+            </p>
+            <br />
+            <ul class="forms__list m-list">
+              <li>
+                <code>autocomplete="on"</code> — дозволяє браузеру
+                використовувати автозаповнення.
+              </li>
+              <li>
+                <code>autocomplete="off"</code> — просить браузер не
+                використовувати автозаповнення.
+              </li>
+              <li>
+                Можна вказувати конкретний тип даних, наприклад
+                <code>name</code>, <code>email</code>, <code>username</code>,
+                <code>current-password</code> або <code>new-password</code>.
+              </li>
+            </ul>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>&lt;form autocomplete="on"&gt;
+  &lt;input type="text" name="username" autocomplete="name"&gt;
+
+  &lt;input type="email" name="email" autocomplete="email"&gt;
+
+  &lt;input type="password" name="password" autocomplete="new-password"&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              Правильні значення <code>autocomplete</code> допомагають браузерам
+              і менеджерам паролів краще розпізнавати призначення полів.
+              Значення <code>off</code> не гарантує, що браузер повністю вимкне
+              автозаповнення.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">Атрибут enctype</h3>
+            <br />
+            <p class="forms__description">
+              <span>enctype</span> — визначає спосіб кодування даних форми під
+              час їх надсилання методом <code>POST</code>. Особливо важливий цей
+              атрибут під час завантаження файлів.
+            </p>
+            <br />
+            <p class="forms__description">Основні значення:</p>
+            <br />
+            <ul class="forms__list m-list">
+              <li>
+                <code>application/x-www-form-urlencoded</code> — стандартне
+                значення. Дані кодуються у форматі параметрів, розділених
+                символами <code>&amp;</code>.
+              </li>
+              <li>
+                <code>multipart/form-data</code> — використовується для
+                надсилання файлів разом з іншими даними форми.
+              </li>
+              <li>
+                <code>text/plain</code> — надсилає дані у звичайному текстовому
+                форматі. Використовується рідко, переважно для тестування.
+              </li>
+            </ul>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>&lt;form
+  action="/upload"
+  method="POST"
+  enctype="multipart/form-data"
+&gt;
+  &lt;input type="file" name="photo"&gt;
+
+  &lt;button type="submit"&gt;Upload&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              Для завантаження файлів потрібно використовувати
+              <code>method="POST"</code> і
+              <code>enctype="multipart/form-data"</code>. Без правильного типу
+              кодування файл не буде переданий серверу належним чином.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">
+              Інші корисні атрибути форм
+            </h3>
+            <br />
+            <p class="forms__description">
+              Крім основних атрибутів, HTML має багато додаткових атрибутів, які
+              допомагають налаштовувати поведінку форми та її елементів. Важливо
+              пам'ятати, що частина з них належить елементу
+              <code>&lt;form&gt;</code>, а частина — окремим полям форми.
+            </p>
+            <br />
+            <p><b>Атрибути елемента &lt;form&gt;:</b></p>
+            <br />
+            <ul class="forms__list m-list">
+              <li>
+                <span>target</span> — визначає, де відкривати відповідь після
+                надсилання форми. Наприклад, <span>_self</span> відкриває її у
+                поточній вкладці, а <span>_blank</span> — у новій.
+              </li>
+              <li>
+                <span>novalidate</span> — вимикає стандартну браузерну перевірку
+                полів перед надсиланням форми.
+              </li>
+              <li>
+                <span>accept-charset</span> — визначає кодування символів, яке
+                використовується під час надсилання форми. Зазвичай
+                використовується UTF-8.
+              </li>
+            </ul>
+            <br />
+            <p><b>Атрибути елементів керування:</b></p>
+            <br />
+            <ul class="forms__list m-list">
+              <li>
+                <span>multiple</span> — дозволяє вибрати декілька файлів або
+                варіантів, якщо це підтримує відповідний елемент.
+              </li>
+              <li>
+                <span>min</span> і <span>max</span> — задають мінімальне та
+                максимальне допустимі значення для числових і деяких інших
+                полів.
+              </li>
+              <li>
+                <span>step</span> — визначає крок зміни числового значення.
+              </li>
+              <li>
+                <span>minlength</span> і <span>maxlength</span> — встановлюють
+                мінімальну та максимальну довжину текстового значення.
+              </li>
+              <li>
+                <span>pattern</span> — задає регулярний вираз, якому повинно
+                відповідати введене значення.
+              </li>
+              <li>
+                <span>inputmode</span> — підказує пристрою, яку екранну
+                клавіатуру краще показати, наприклад числову.
+              </li>
+              <li>
+                <span>autofocus</span> — автоматично встановлює фокус на
+                елементі після завантаження сторінки.
+              </li>
+              <li>
+                <span>form</span> — дозволяє пов'язати елемент керування з
+                формою, навіть якщо він розташований за межами елемента
+                <span>&lt;form&gt;</span>. Значенням є <span>id</span> потрібної
+                форми.
+              </li>
+            </ul>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form id="registration" action="/register" method="POST"&gt;
+  &lt;input
+    type="number"
+    name="age"
+    min="18"
+    max="100"
+    step="1"
+  &gt;
+
+  &lt;input
+    type="text"
+    name="username"
+    minlength="3"
+    maxlength="20"
+    pattern="[A-Za-z]+"
+  &gt;
+
+  &lt;button type="submit"&gt;Register&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;!-- Поле пов'язане з формою через атрибут form --&gt;
+&lt;input type="email" name="email" form="registration"&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              Атрибут <code>form</code> дозволяє пов'язувати поля з формою
+              незалежно від їхнього розташування в HTML-документі. Це корисно,
+              коли елементи форми потрібно розмістити в різних частинах
+              сторінки.
+            </p>
+          </div>
+
+          <div class="forms__div border-bottom p15">
+            <h2 class="forms__title m-b15 title-adaptation">
+              4. Form Submission (Відправлення даних форми)
+            </h2>
+            <p class="forms__description">
+              <span>Form Submission (Відправлення форми)</span> — це процес
+              передавання даних, які користувач ввів у форму, на сервер для
+              подальшої обробки.
+            </p>
+            <br />
+            <p class="forms__description">
+              Коли користувач натискає кнопку відправлення або іншим способом
+              відправляє форму, браузер виконує декілька дій:
+            </p>
+            <br />
+            <ul class="forms__list m-list">
+              <li>
+                Перевіряє поля форми, якщо для них передбачена HTML-валідація.
+              </li>
+              <li>
+                Збирає значення успішних елементів форми — тих, які беруть
+                участь у відправленні.
+              </li>
+              <li>Формує HTTP-запит відповідно до атрибутів форми.</li>
+              <li>
+                Надсилає запит на адресу, вказану в атрибуті
+                <code>action</code>.
+              </li>
+              <li>
+                Отримує відповідь сервера та зазвичай відображає її у браузері.
+              </li>
+            </ul>
+            <br />
+            <p class="forms__description">
+              До відправлених даних зазвичай потрапляють поля, які мають атрибут
+              <code>name</code>, не вимкнені через <code>disabled</code> і
+              відповідають правилам відправлення. Наприклад, невибрані прапорці
+              <code>checkbox</code> не надсилаються.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">HTTP-методи GET і POST</h3>
+            <br />
+            <p class="forms__description">
+              <span>GET</span> і <span>POST</span> — це HTTP-методи, які
+              визначають, як дані форми передаються на сервер.
+            </p>
+            <br />
+            <p class="forms__description">
+              Метод <span><code>GET</code> </span>використовується переважно для
+              отримання даних. Значення полів додаються до URL у вигляді рядка
+              запиту (query string).
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>&lt;form action="/search" method="GET"&gt;
+  &lt;input type="text" name="query"&gt;
+  &lt;button type="submit"&gt;Search&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              Якщо користувач введе слово <code>JavaScript</code>, браузер
+              сформує URL приблизно такого вигляду:
+            </p>
+            <br />
+            <div class="forms__code-box fig-nectar">
+              <pre><code>/search?query=JavaScript</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">Особливості GET:</p>
+            <ul class="forms__list m-list">
+              <li>Дані передаються в URL після символу <code>?</code>.</li>
+              <li>
+                Параметри запиту можна побачити в адресному рядку браузера.
+              </li>
+              <li>
+                URL можна зберегти в закладках або надіслати іншому
+                користувачеві.
+              </li>
+              <li>
+                Не підходить для передавання паролів та інших конфіденційних
+                даних.
+              </li>
+              <li>
+                Не призначений для завантаження файлів через звичайне надсилання
+                форми.
+              </li>
+            </ul>
+            <br />
+            <p class="forms__description">
+              Метод <span><code>POST</code></span> використовується для
+              передавання даних на сервер, наприклад під час реєстрації,
+              авторизації або створення нового запису.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>&lt;form action="/register" method="POST"&gt;
+  &lt;input type="text" name="username"&gt;
+  &lt;input type="email" name="email"&gt;
+  &lt;button type="submit"&gt;Register&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">Особливості POST:</p>
+            <ul class="forms__list m-list">
+              <li>Дані передаються в тілі HTTP-запиту, а не в URL.</li>
+              <li>Підходить для передавання великих обсягів даних і файлів.</li>
+              <li>
+                Часто використовується для операцій, які змінюють дані на
+                сервері.
+              </li>
+              <li>
+                Дані не відображаються безпосередньо в адресному рядку браузера.
+              </li>
+            </ul>
+            <br />
+            <p class="forms__description">
+              Важливо: метод <code>POST</code> сам по собі не забезпечує
+              шифрування або захист конфіденційної інформації. Для безпечного
+              передавання даних потрібно використовувати HTTPS.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">
+              Роль атрибутів action і method
+            </h3>
+            <br />
+            <p class="forms__description">
+              Атрибути <code>action</code> і <code>method</code> визначають
+              основні параметри відправлення форми:
+            </p>
+            <br />
+            <ul class="forms__list m-list">
+              <li>
+                <code>action</code> — вказує адресу, на яку буде надісланий
+                HTTP-запит. Якщо його не вказати, форма зазвичай надсилається на
+                поточну адресу документа.
+              </li>
+              <li>
+                <code>method</code> — визначає HTTP-метод. Якщо атрибут не
+                вказаний, за замовчуванням використовується <code>GET</code>.
+              </li>
+            </ul>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form action="/contact" method="POST"&gt;
+  &lt;input type="text" name="username"&gt;
+  &lt;textarea name="message"&gt;&lt;/textarea&gt;
+  &lt;button type="submit"&gt;Send message&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У цьому прикладі браузер відправить дані форми методом
+              <code>POST</code> на адресу <code>/contact</code>.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">Кнопки Submit і Reset</h3>
+            <br />
+            <p class="forms__description">
+              Для керування відправленням і очищенням форми використовуються
+              спеціальні типи кнопок.
+            </p>
+            <br />
+            <ul class="forms__list m-list">
+              <li>
+                <code>type="submit"</code> — запускає процес відправлення форми.
+                Перед відправленням браузер виконує стандартну HTML-валідацію,
+                якщо вона не вимкнена.
+              </li>
+              <li>
+                <code>type="reset"</code> — повертає поля форми до їхніх
+                початкових значень, визначених HTML-розміткою.
+              </li>
+              <li>
+                <code>type="button"</code> — створює звичайну кнопку, яка сама
+                по собі не відправляє та не очищає форму. Зазвичай
+                використовується разом із JavaScript.
+              </li>
+            </ul>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form&gt;
+  &lt;input type="text" name="username" placeholder="Username"&gt;
+
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+  &lt;button type="reset"&gt;Reset&lt;/button&gt;
+  &lt;button type="button"&gt;Custom action&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              Важливо: якщо кнопка розташована всередині форми та не має явно
+              вказаного атрибута <code>type</code>, для елемента
+              <code>&lt;button&gt;</code> за замовчуванням використовується тип
+              <code>submit</code>. Тому краще завжди вказувати тип кнопки явно.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">
+              Поведінка браузера під час відправлення
+            </h3>
+            <br />
+            <p class="forms__description">
+              Після запуску відправлення форми браузер виконує стандартний
+              алгоритм, який визначає, чи можна надсилати дані та як саме це
+              зробити.
+            </p>
+            <br />
+            <p><b>Основні етапи:</b></p>
+            <br />
+            <ol class="forms__list m-list">
+              <li>
+                <b>Запуск відправлення.</b> Користувач натискає кнопку
+                <code>submit</code> або відправлення запускається іншим
+                способом.
+              </li>
+              <li>
+                <b>Перевірка полів.</b> Браузер перевіряє обмеження, задані
+                атрибутами на кшталт <code>required</code>, <code>min</code>,
+                <code>max</code> і <code>pattern</code>.
+              </li>
+              <li>
+                <b>Подія submit.</b> Якщо перевірка пройшла успішно, на формі
+                виникає подія <code>submit</code>. JavaScript може перехопити її
+                та змінити стандартну поведінку.
+              </li>
+              <li>
+                <b>Формування запиту.</b> Браузер збирає дані полів і формує
+                HTTP-запит відповідно до налаштувань форми.
+              </li>
+              <li>
+                <b>Надсилання та відповідь.</b> Запит надсилається серверу,
+                після чого браузер обробляє отриману відповідь.
+              </li>
+            </ol>
+            <br />
+            <p class="forms__description">
+              Якщо поле не проходить вбудовану перевірку, браузер зазвичай
+              зупиняє відправлення, показує повідомлення про помилку та
+              переводить фокус на поле, яке потребує виправлення.
+            </p>
+            <br />
+            <p class="forms__description">
+              Якщо потрібно самостійно керувати відправленням за допомогою
+              JavaScript, можна обробити подію <code>submit</code> і викликати
+              <code>event.preventDefault()</code>, щоб скасувати стандартне
+              надсилання форми. Детальніше це розглянемо в темі роботи з формами
+              через JavaScript.
+            </p>
+          </div>
+
+          <div class="forms__div border-bottom p15">
+            <h2 class="forms__title m-b15 title-adaptation">
+              5. Form Validation (Валідація форм)
+            </h2>
+
+            <p class="forms__description">
+              <span>Form Validation (Валідація форми)</span> — це процес
+              перевірки даних, які користувач вводить у поля форми, щоб
+              переконатися, що вони відповідають певним правилам і вимогам.
+            </p>
+            <br />
+            <p class="forms__description">
+              Простіше кажучи, валідація допомагає перевірити, чи правильно
+              користувач заповнив форму, перш ніж надсилати її.
+            </p>
+            <br />
+            <p class="forms__description">
+              Наприклад, під час реєстрації на сайті потрібно переконатися, що:
+            </p>
+            <ul class="forms__list m-list">
+              <li>користувач ввів свою електронну пошту;</li>
+              <li>пароль містить необхідну кількість символів;</li>
+              <li>обов'язкові поля не залишилися порожніми;</li>
+              <li>вік користувача відповідає встановленим обмеженням;</li>
+              <li>введені дані мають правильний формат.</li>
+            </ul>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">
+              Навіщо потрібна валідація?
+            </h3>
+            <br />
+            <p class="forms__description">Валідація потрібна для того, щоб:</p>
+            <ul class="forms__list m-list">
+              <li>запобігати введенню неправильних або неповних даних;</li>
+              <li>
+                повідомляти користувачам про помилки та допомагати їх
+                виправляти;
+              </li>
+              <li>забезпечувати правильний формат отриманої інформації;</li>
+              <li>
+                зменшувати ризик обробки некоректних або небезпечних даних.
+              </li>
+            </ul>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">Види валідації</h3>
+            <br />
+            <p class="forms__description">
+              Валідація може виконуватися на двох основних рівнях:
+            </p>
+            <p class="forms__description">
+              <span>1. Client-side Validation (Клієнтська валідація)</span> —
+              перевірка даних безпосередньо у браузері користувача.
+            </p>
+            <p class="forms__description">
+              Для цього використовують вбудовані можливості HTML або JavaScript.
+              Наприклад, браузер може перевірити, чи заповнене обов'язкове поле,
+              і показати повідомлення про помилку ще до надсилання форми.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>2. Server-side Validation (Серверна валідація)</span> —
+              перевірка даних на сервері після їх надсилання з браузера.
+            </p>
+            <p class="forms__description">
+              Сервер повторно перевіряє отримані дані, щоб переконатися, що вони
+              відповідають вимогам. Це необхідно, оскільки клієнтську перевірку
+              можна обійти.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>Важливо:</span> клієнтська та серверна валідація доповнюють
+              одна одну. Клієнтська забезпечує зручність для користувача, а
+              серверна необхідна для надійної перевірки отриманих даних.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">
+              Вбудована HTML-валідація (HTML Form Validation)
+            </h3>
+            <br />
+            <p class="forms__description">
+              <span>HTML Form Validation</span> — це вбудований механізм
+              перевірки даних, який надає HTML. Він дозволяє встановлювати
+              правила для полів форми за допомогою спеціальних атрибутів без
+              написання JavaScript.
+            </p>
+            <br />
+            <p class="forms__description">
+              Браузер автоматично перевіряє введені дані перед надсиланням
+              форми. Якщо якесь правило порушене, він не дозволяє надіслати
+              форму та показує користувачеві відповідне повідомлення.
+            </p>
+            <br />
+            <p class="forms__description">
+              Наприклад, можна зробити поле обов'язковим, обмежити кількість
+              символів або встановити допустимий діапазон чисел.
+            </p>
+            <br />
+            <p class="forms__description">
+              Для цього використовують такі атрибути:
+            </p>
+            <br />
+            <table class="forms__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Атрибут</th>
+                  <th>Що робить</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>required</code></td>
+                  <td>Вказує, що поле обов'язково потрібно заповнити.</td>
+                </tr>
+                <tr>
+                  <td><code>min</code></td>
+                  <td>
+                    Встановлює мінімально допустиме числове значення або дату.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>max</code></td>
+                  <td>
+                    Встановлює максимально допустиме числове значення або дату.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>minlength</code></td>
+                  <td>
+                    Встановлює мінімальну кількість символів у текстовому полі.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>maxlength</code></td>
+                  <td>
+                    Встановлює максимальну кількість символів у текстовому полі.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>pattern</code></td>
+                  <td>
+                    Визначає шаблон, якому має відповідати введений текст.
+                    Використовує регулярні вирази.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">Атрибути HTML-валідації</h3>
+            <br />
+            <p class="forms__description">
+              <span>1. required</span> — робить поле обов'язковим для
+              заповнення. Якщо користувач залишить його порожнім, браузер не
+              дозволить надіслати форму.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form&gt;
+  &lt;label for="username"&gt;Ім'я:&lt;/label&gt;
+  &lt;input type="text" id="username" required&gt;
+
+  &lt;button type="submit"&gt;Надіслати&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+
+            <p class="forms__description">
+              <span>2. min та max</span> — встановлюють мінімальне та
+              максимальне допустиме значення для числових полів або полів із
+              датою.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form&gt;
+  &lt;label for="age"&gt;Вік:&lt;/label&gt;
+  &lt;input type="number" id="age" min="18" max="100"&gt;
+
+  &lt;button type="submit"&gt;Надіслати&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У цьому прикладі користувач може ввести число від 18 до 100.
+              Значення за межами цього діапазону не пройдуть валідацію.
+            </p>
+            <br />
+
+            <p class="forms__description">
+              <span>3. minlength та maxlength</span> — обмежують кількість
+              символів, які користувач може ввести в текстове поле.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form&gt;
+  &lt;label for="password"&gt;Пароль:&lt;/label&gt;
+  &lt;input
+    type="password"
+    id="password"
+    minlength="8"
+    maxlength="20"
+    required
+  &gt;
+
+  &lt;button type="submit"&gt;Надіслати&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У цьому прикладі пароль повинен містити щонайменше 8 та не більше
+              20 символів.
+            </p>
+            <br />
+
+            <p class="forms__description">
+              <span>4. pattern</span> — дозволяє встановити спеціальний шаблон,
+              якому має відповідати введений текст. Для створення шаблону
+              використовуються регулярні вирази (Regular Expressions).
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form&gt;
+  &lt;label for="username"&gt;Логін:&lt;/label&gt;
+  &lt;input
+    type="text"
+    id="username"
+    pattern="[A-Za-z]{3,10}"
+    required
+  &gt;
+
+  &lt;button type="submit"&gt;Надіслати&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У цьому прикладі логін повинен містити від 3 до 10 латинських
+              літер верхнього або нижнього регістру. Пробіли та цифри не
+              допускаються.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>Важливо:</span> атрибут <code>pattern</code> перевіряє
+              відповідність усього значення шаблону, тому додавати символи
+              початку та кінця рядка <code>^</code> і <code>$</code> зазвичай не
+              потрібно.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">
+              Валідація за допомогою JavaScript (JavaScript Validation)
+            </h3>
+            <br />
+            <p class="forms__description">
+              <span>JavaScript Validation</span> — це перевірка введених
+              користувачем даних за допомогою JavaScript. Вона дозволяє
+              створювати власні правила валідації, перевіряти значення полів та
+              показувати користувачеві повідомлення про помилки.
+            </p>
+            <br />
+            <p class="forms__description">
+              На відміну від стандартної HTML-валідації, JavaScript дає більше
+              можливостей для налаштування перевірок. Наприклад, можна
+              перевірити, чи збігаються два паролі, чи містить поле заборонені
+              символи або чи відповідають декілька полів певним умовам.
+            </p>
+            <br />
+            <p class="forms__description">
+              Розглянемо простий приклад перевірки форми:
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form id="registrationForm"&gt;
+  &lt;label for="username"&gt;Ім'я:&lt;/label&gt;
+  &lt;input type="text" id="username"&gt;
+
+  &lt;button type="submit"&gt;Зареєструватися&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;p id="message"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const form = document.querySelector("#registrationForm");
+  const username = document.querySelector("#username");
+  const message = document.querySelector("#message");
+
+  form.addEventListener("submit", (event) =&gt; {
+    event.preventDefault();
+
+    if (username.value.trim() === "") {
+      message.textContent = "Введіть своє ім'я!";
+    } else {
+      message.textContent = "Форму успішно заповнено!";
+    }
+  });
+&lt;/script&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="forms__list m-list">
+              <li>
+                За допомогою <code>querySelector()</code> отримуємо доступ до
+                форми, поля введення та елемента для повідомлення.
+              </li>
+              <li>
+                За допомогою <code>addEventListener()</code> відстежуємо подію
+                <code>submit</code>, яка виникає під час надсилання форми.
+              </li>
+              <li>
+                Метод <code>preventDefault()</code> скасовує стандартне
+                надсилання форми та перезавантаження сторінки.
+              </li>
+              <li>
+                Властивість <code>value</code> отримує значення, введене
+                користувачем.
+              </li>
+              <li>
+                Метод <code>trim()</code> видаляє пробіли на початку та в кінці
+                рядка, щоб поле з одних пробілів також вважалося порожнім.
+              </li>
+              <li>
+                Умова <code>if</code> перевіряє, чи залишилося поле порожнім.
+              </li>
+              <li>
+                За допомогою <code>textContent</code> виводимо відповідне
+                повідомлення.
+              </li>
+            </ol>
+            <br />
+            <p class="forms__description">
+              JavaScript-валідація дозволяє створювати гнучкі перевірки, але для
+              стандартних правил часто достатньо вбудованих HTML-атрибутів.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">
+              Constraint Validation API
+            </h3>
+            <br />
+            <p class="forms__description">
+              <span>Constraint Validation API</span> — це вбудований браузерний
+              API, який дозволяє за допомогою JavaScript перевіряти валідність
+              полів форми, отримувати інформацію про помилки та керувати
+              повідомленнями про валідацію.
+            </p>
+            <br />
+            <p class="forms__description">
+              Він працює разом із HTML-атрибутами валідації, такими як
+              <code>required</code>, <code>min</code>, <code>max</code>,
+              <code>minlength</code> та <code>pattern</code>.
+            </p>
+            <br />
+            <p class="forms__description">
+              API надає кілька важливих властивостей і методів:
+            </p>
+            <br />
+            <table class="forms__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Властивість / Метод</th>
+                  <th>Що робить</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>checkValidity()</code></td>
+                  <td>
+                    Перевіряє, чи відповідає поле або форма встановленим
+                    правилам. Повертає <code>true</code> або <code>false</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>reportValidity()</code></td>
+                  <td>
+                    Перевіряє валідність і показує стандартне повідомлення
+                    браузера, якщо знайдено помилку.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>setCustomValidity()</code></td>
+                  <td>Встановлює власне повідомлення про помилку валідації.</td>
+                </tr>
+                <tr>
+                  <td><code>validity</code></td>
+                  <td>
+                    Повертає об'єкт із властивостями, які описують стан
+                    валідації елемента.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>validationMessage</code></td>
+                  <td>
+                    Повертає повідомлення про помилку валідації або порожній
+                    рядок, якщо помилок немає.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>willValidate</code></td>
+                  <td>
+                    Показує, чи буде елемент перевірятися під час валідації
+                    форми.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">Метод checkValidity()</h3>
+            <br />
+            <p class="forms__description">
+              <span>checkValidity()</span> — перевіряє, чи відповідає поле або
+              форма встановленим правилам валідації.
+            </p>
+            <br />
+            <p class="forms__description">
+              Якщо всі правила виконані, метод повертає <code>true</code>, якщо
+              хоча б одне порушене — <code>false</code>.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const email = document.querySelector("#email");
+
+if (email.checkValidity()) {
+  console.log("Email is valid");
+} else {
+  console.log("Email is invalid");
+}</code></pre>
+            </div>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">Метод reportValidity()</h3>
+            <br />
+            <p class="forms__description">
+              <span>reportValidity()</span> — перевіряє поле або форму та, якщо
+              виявляє помилку, показує стандартне повідомлення браузера.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const email = document.querySelector("#email");
+
+email.reportValidity();</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              Якщо значення поля не відповідає встановленим правилам, браузер
+              повідомить користувача про помилку.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">
+              Метод setCustomValidity()
+            </h3>
+            <br />
+            <p class="forms__description">
+              <span>setCustomValidity()</span> — дозволяє встановити власне
+              повідомлення про помилку замість стандартного повідомлення
+              браузера.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const username = document.querySelector("#username");
+
+username.setCustomValidity("Ім'я повинно бути заповнене!");
+
+// Щоб прибрати власну помилку:
+username.setCustomValidity("");</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              <span>Важливо:</span> якщо передати непорожній рядок у
+              <code>setCustomValidity()</code>, поле вважатиметься невалідним.
+              Щоб скасувати власну помилку, потрібно передати порожній рядок
+              <code>""</code>.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">Об'єкт validity</h3>
+            <br />
+            <p class="forms__description">
+              <span>validity</span> — це об'єкт, який містить інформацію про те,
+              чому поле не пройшло валідацію.
+            </p>
+            <br />
+            <p class="forms__description">Він має такі важливі властивості:</p>
+            <ul class="forms__list m-list">
+              <li>
+                <span>valid</span> — <span>true</span>, якщо поле пройшло всі
+                перевірки.
+              </li>
+              <li>
+                <span>valueMissing</span> — поле обов'язкове, але залишилося
+                порожнім.
+              </li>
+              <li>
+                <span>typeMismatch</span> — значення не відповідає типу поля,
+                наприклад неправильний формат email.
+              </li>
+              <li>
+                <span>patternMismatch</span> — значення не відповідає шаблону
+                атрибута <span>pattern</span>.
+              </li>
+              <li>
+                <span>tooShort</span> — введено менше символів, ніж дозволяє
+                <span>minlength</span>.
+              </li>
+              <li>
+                <span>tooLong</span> — введено більше символів, ніж дозволяє
+                <span>maxlength</span>.
+              </li>
+              <li>
+                <span>rangeUnderflow</span> — значення менше за встановлене
+                <span>min</span>.
+              </li>
+              <li>
+                <span>rangeOverflow</span> — значення більше за встановлене
+                <span>max</span>.
+              </li>
+              <li>
+                <span>stepMismatch</span> — значення не відповідає встановленому
+                кроку <span>step</span>.
+              </li>
+              <li>
+                <span>customError</span> — для поля встановлено власне
+                повідомлення про помилку через <span>setCustomValidity()</span>.
+              </li>
+            </ul>
+            <br />
+            <p class="forms__description">Розглянемо приклад:</p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const email = document.querySelector("#email");
+
+if (email.validity.valueMissing) {
+  console.log("Email is required");
+}
+
+if (email.validity.typeMismatch) {
+  console.log("Invalid email format");
+}</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У цьому прикладі ми перевіряємо конкретні причини помилки: чи
+              залишилося поле порожнім та чи правильно введено електронну пошту.
+            </p>
+            <br />
+            <h3 class="forms__subtitle velvet-dusk">
+              Підсумок: HTML Validation та JavaScript Validation
+            </h3>
+            <br />
+            <table class="forms__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>HTML Validation</th>
+                  <th>JavaScript Validation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Використовує вбудовані HTML-атрибути.</td>
+                  <td>Використовує власну JavaScript-логіку.</td>
+                </tr>
+                <tr>
+                  <td>Не потребує написання JavaScript.</td>
+                  <td>Дозволяє створювати складніші перевірки.</td>
+                </tr>
+                <tr>
+                  <td>Підходить для стандартних правил.</td>
+                  <td>Підходить для індивідуальних правил перевірки.</td>
+                </tr>
+                <tr>
+                  <td>Браузер сам показує стандартні повідомлення.</td>
+                  <td>Можна налаштовувати повідомлення та поведінку форми.</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="forms__description">
+              <span>Головне:</span> HTML-валідація дозволяє швидко налаштувати
+              стандартні правила перевірки, JavaScript — реалізувати складнішу
+              логіку, а Constraint Validation API допомагає керувати процесом
+              валідації за допомогою JavaScript.
+            </p>
+            <br />
+            <p class="forms__description">
+              Жоден із цих способів не замінює серверну перевірку даних.
+            </p>
+          </div>
+
+          <div class="forms__div border-bottom p15">
+            <h2 class="forms__title m-b15 title-adaptation">
+              6. Working with Forms in JavaScript (Робота з формами через
+              JavaScript)
+            </h2>
+
+            <h3 class="forms__subtitle velvet-dusk">
+              Отримання доступу до форми та її елементів
+            </h3>
+            <br />
+            <p class="forms__description">
+              JavaScript дозволяє отримувати доступ до HTML-форм та їхніх
+              елементів, щоб читати введені користувачем дані, перевіряти їх,
+              змінювати значення та обробляти надсилання форми.
+            </p>
+            <br />
+            <p class="forms__description">
+              Для отримання доступу до форми можна використовувати знайомі
+              методи DOM, наприклад <code>querySelector()</code> або
+              <code>getElementById()</code>.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form id="registrationForm"&gt;
+  &lt;label for="username"&gt;Ім'я:&lt;/label&gt;
+  &lt;input type="text" id="username" name="username"&gt;
+
+  &lt;label for="email"&gt;Email:&lt;/label&gt;
+  &lt;input type="email" id="email" name="email"&gt;
+
+  &lt;button type="submit"&gt;Зареєструватися&lt;/button&gt;
+&lt;/form&gt;
+
+// Отримуємо доступ до форми
+const form = document.querySelector("#registrationForm");
+
+// Отримуємо доступ до окремих полів
+const username = document.querySelector("#username");
+const email = document.querySelector("#email");</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У цьому прикладі ми отримали посилання на форму та два її поля.
+              Тепер можемо працювати з ними за допомогою JavaScript.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">
+              Властивість form.elements
+            </h3>
+            <br />
+            <p class="forms__description">
+              <span>form.elements</span> — це властивість об'єкта форми, яка
+              повертає колекцію всіх елементів керування, що належать цій формі.
+            </p>
+            <br />
+            <p class="forms__description">
+              До цієї колекції можуть входити поля введення, кнопки, списки
+              вибору, текстові області та інші елементи форми.
+            </p>
+            <br />
+            <p class="forms__description">
+              Отримати доступ до елементів можна за їхнім індексом або атрибутом
+              <code>name</code>.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form id="myForm"&gt;
+  &lt;input type="text" name="username"&gt;
+  &lt;input type="email" name="email"&gt;
+  &lt;button type="submit"&gt;Надіслати&lt;/button&gt;
+&lt;/form&gt;
+
+const form = document.querySelector("#myForm");
+
+// Отримання елементів за індексом
+console.log(form.elements[0]);
+console.log(form.elements[1]);
+
+// Отримання елементів за атрибутом name
+console.log(form.elements.username);
+console.log(form.elements.email);</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У цьому прикладі <code>form.elements[0]</code> повертає перший
+              елемент форми, а <code>form.elements.username</code> — елемент, у
+              якого атрибут <code>name</code> має значення
+              <code>username</code>.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>Важливо:</span> для отримання елементів за їхніми іменами
+              використовується саме атрибут <code>name</code>, а не
+              <code>id</code>.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">
+              Метод form.elements.namedItem()
+            </h3>
+            <br />
+            <p class="forms__description">
+              <span>namedItem()</span> — це метод колекції
+              <code>form.elements</code>, який дозволяє отримати елемент форми
+              за його атрибутом <code>name</code> або <code>id</code>.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const form = document.querySelector("#myForm");
+
+// Отримуємо поле за атрибутом name
+const username = form.elements.namedItem("username");
+
+console.log(username);</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              Якщо елемента з указаним ім'ям або ідентифікатором немає, метод
+              повертає
+              <code>null</code>.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>Особливість:</span> якщо декілька елементів мають однаковий
+              атрибут <code>name</code>, наприклад група радіокнопок, метод може
+              повернути колекцію <code>RadioNodeList</code>, а не один елемент.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">Подія submit</h3>
+            <br />
+            <p class="forms__description">
+              <span>submit</span> — це подія, яка виникає, коли користувач
+              надсилає форму, наприклад натискає кнопку з атрибутом
+              <code>type="submit"</code> або використовує клавішу Enter у
+              відповідному полі.
+            </p>
+            <br />
+            <p class="forms__description">
+              За допомогою JavaScript можна відстежувати цю подію та виконувати
+              необхідні дії перед надсиланням форми.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const form = document.querySelector("#myForm");
+
+form.addEventListener("submit", (event) =&gt; {
+  console.log("Form submitted!");
+});</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У цьому прикладі ми додаємо обробник події <code>submit</code>.
+              Коли користувач надсилає форму, виконується функція та виводиться
+              повідомлення в консоль.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>Важливо:</span> подія <code>submit</code> виникає на самій
+              формі, а не на кнопці надсилання. Тому обробник зазвичай додають
+              саме до елемента <code>form</code>.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">Метод preventDefault()</h3>
+            <br />
+            <p class="forms__description">
+              <span>preventDefault()</span> — це метод об'єкта події, який
+              скасовує стандартну дію браузера для цієї події.
+            </p>
+            <br />
+            <p class="forms__description">
+              Під час стандартного надсилання форми браузер зазвичай відправляє
+              дані на адресу, зазначену в атрибуті <code>action</code>, та може
+              перезавантажити сторінку.
+            </p>
+            <br />
+            <p class="forms__description">
+              Якщо ми обробляємо форму за допомогою JavaScript, часто потрібно
+              скасувати цю стандартну поведінку. Для цього використовують
+              <code>preventDefault()</code>.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const form = document.querySelector("#myForm");
+
+form.addEventListener("submit", (event) =&gt; {
+  event.preventDefault();
+
+  console.log("Default form submission prevented!");
+});</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У цьому прикладі форма не надсилається стандартним способом, а
+              JavaScript отримує можливість самостійно обробити введені дані.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>Зверни увагу:</span> <code>preventDefault()</code> не
+              зупиняє виконання JavaScript-коду та не припиняє поширення події.
+              Він лише скасовує її стандартну дію.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">
+              Отримання значень полів форми
+            </h3>
+            <br />
+            <p class="forms__description">
+              Щоб отримати дані, які користувач ввів у поле форми,
+              використовують властивість <code>value</code>.
+            </p>
+            <p class="forms__description">
+              <span>value</span> — це властивість елемента форми, яка містить
+              його поточне значення.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form id="myForm"&gt;
+  &lt;input type="text" name="username" id="username"&gt;
+  &lt;input type="email" name="email" id="email"&gt;
+  &lt;button type="submit"&gt;Надіслати&lt;/button&gt;
+&lt;/form&gt;
+
+const form = document.querySelector("#myForm");
+
+form.addEventListener("submit", (event) =&gt; {
+  event.preventDefault();
+
+  const username = form.elements.username.value;
+  const email = form.elements.email.value;
+
+  console.log(username);
+  console.log(email);
+});</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У цьому прикладі після надсилання форми ми отримуємо значення
+              полів
+              <code>username</code> та <code>email</code> і виводимо їх у
+              консоль.
+            </p>
+            <br />
+            <p class="forms__description">
+              Для отримання значень різних типів полів також використовують:
+            </p>
+            <ul class="forms__list m-list">
+              <li>
+                <code>value</code> — для текстових полів, email, password,
+                textarea, select та інших елементів.
+              </li>
+              <li>
+                <code>checked</code> — для перевірки стану прапорців
+                <code>checkbox</code> та перемикачів <code>radio</code>.
+              </li>
+              <li>
+                <code>selected</code> — для перевірки, чи вибраний певний
+                елемент <code>option</code>.
+              </li>
+            </ul>
+            <br />
+            <p class="forms__description">
+              Наприклад, щоб перевірити, чи встановлений прапорець:
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const checkbox = document.querySelector("#agree");
+
+console.log(checkbox.checked);</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              Властивість <code>checked</code> повертає <code>true</code>, якщо
+              прапорець встановлений, або <code>false</code>, якщо ні.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">Об'єкт FormData</h3>
+            <br />
+            <p class="forms__description">
+              <span>FormData</span> — це вбудований об'єкт JavaScript, який
+              дозволяє збирати дані HTML-форми у форматі пар ключ-значення, щоб
+              зручно працювати з ними або надсилати на сервер.
+            </p>
+            <br />
+            <p class="forms__description">
+              Замість того щоб отримувати значення кожного поля окремо, можна
+              створити один об'єкт <code>FormData</code>, передавши йому форму.
+              Він автоматично збере значення відповідних полів.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form id="myForm"&gt;
+  &lt;input type="text" name="username" value="Alex"&gt;
+  &lt;input type="email" name="email" value="alex@example.com"&gt;
+
+  &lt;button type="submit"&gt;Надіслати&lt;/button&gt;
+&lt;/form&gt;
+
+const form = document.querySelector("#myForm");
+
+const formData = new FormData(form);
+
+console.log(formData.get("username"));
+console.log(formData.get("email"));
+
+// Alex
+// alex@example.com</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У цьому прикладі створюється об'єкт <code>FormData</code>, якому
+              передається форма. Після цього можна отримувати значення її полів
+              за допомогою методів об'єкта.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>Важливо:</span> до <code>FormData</code> потрапляють лише
+              поля, які мають атрибут <code>name</code> та є успішними
+              елементами форми (successful controls). Наприклад, незаповнені
+              прапорці <code>checkbox</code>, неактивні поля та кнопки, які не
+              брали участі в надсиланні, зазвичай не включаються до даних.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">Методи FormData</h3>
+            <br />
+            <p class="forms__description">
+              Об'єкт <code>FormData</code> має декілька методів, які дозволяють
+              додавати, отримувати, змінювати та видаляти дані.
+            </p>
+            <br />
+
+            <p class="forms__description">
+              <span>1. append()</span> — додає нову пару ключ-значення до
+              об'єкта <code>FormData</code>. Якщо такий ключ уже існує, нове
+              значення додається до наявних, а не замінює їх.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const formData = new FormData();
+
+formData.append("username", "Alex");
+formData.append("hobby", "Reading");
+formData.append("hobby", "Coding");
+
+console.log(formData.getAll("hobby"));
+
+// ["Reading", "Coding"]</code></pre>
+            </div>
+            <br />
+
+            <p class="forms__description">
+              <span>2. get()</span> — повертає перше значення, яке відповідає
+              вказаному ключу. Якщо такого ключа немає, повертає
+              <code>null</code>.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const formData = new FormData();
+
+formData.append("username", "Alex");
+formData.append("hobby", "Reading");
+formData.append("hobby", "Coding");
+
+console.log(formData.get("username"));
+// Alex
+
+console.log(formData.get("hobby"));
+// Reading</code></pre>
+            </div>
+            <br />
+
+            <p class="forms__description">
+              <span>3. getAll()</span> — повертає масив усіх значень, які
+              відповідають вказаному ключу. Якщо ключ відсутній, повертає
+              порожній масив.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const formData = new FormData();
+
+formData.append("hobby", "Reading");
+formData.append("hobby", "Coding");
+formData.append("hobby", "Gaming");
+
+console.log(formData.getAll("hobby"));
+
+// ["Reading", "Coding", "Gaming"]</code></pre>
+            </div>
+            <br />
+
+            <p class="forms__description">
+              <span>4. set()</span> — додає нову пару ключ-значення або замінює
+              всі наявні значення з таким ключем на одне нове значення.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const formData = new FormData();
+
+formData.append("username", "Alex");
+formData.append("username", "John");
+
+formData.set("username", "Mike");
+
+console.log(formData.getAll("username"));
+
+// ["Mike"]</code></pre>
+            </div>
+            <br />
+
+            <p class="forms__description">
+              <span>5. delete()</span> — видаляє всі значення, пов'язані з
+              указаним ключем.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const formData = new FormData();
+
+formData.append("username", "Alex");
+formData.append("email", "alex@example.com");
+
+formData.delete("email");
+
+console.log(formData.get("email"));
+// null</code></pre>
+            </div>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">
+              Підсумок: робота з формами через JavaScript
+            </h3>
+            <br />
+            <table class="forms__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Властивість / Метод</th>
+                  <th>Призначення</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>form.elements</code></td>
+                  <td>Повертає колекцію елементів форми.</td>
+                </tr>
+                <tr>
+                  <td><code>namedItem()</code></td>
+                  <td>Отримує елемент за його ім'ям або ідентифікатором.</td>
+                </tr>
+                <tr>
+                  <td><code>submit</code></td>
+                  <td>Подія надсилання форми.</td>
+                </tr>
+                <tr>
+                  <td><code>preventDefault()</code></td>
+                  <td>Скасовує стандартну дію браузера.</td>
+                </tr>
+                <tr>
+                  <td><code>value</code></td>
+                  <td>Отримує поточне значення поля.</td>
+                </tr>
+                <tr>
+                  <td><code>checked</code></td>
+                  <td>Перевіряє стан прапорця або перемикача.</td>
+                </tr>
+                <tr>
+                  <td><code>FormData</code></td>
+                  <td>Збирає дані форми у форматі пар ключ-значення.</td>
+                </tr>
+                <tr>
+                  <td><code>append()</code></td>
+                  <td>Додає нове значення.</td>
+                </tr>
+                <tr>
+                  <td><code>get()</code></td>
+                  <td>Отримує перше значення за ключем.</td>
+                </tr>
+                <tr>
+                  <td><code>getAll()</code></td>
+                  <td>Отримує всі значення за ключем.</td>
+                </tr>
+                <tr>
+                  <td><code>set()</code></td>
+                  <td>Додає або замінює значення.</td>
+                </tr>
+                <tr>
+                  <td><code>delete()</code></td>
+                  <td>Видаляє значення за ключем.</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="forms__description">
+              <span>Головне:</span> JavaScript дозволяє отримувати доступ до
+              форми та її елементів, обробляти надсилання й працювати з
+              введеними даними. Об'єкт <code>FormData</code> спрощує збирання та
+              обробку цих даних, особливо коли потрібно передати їх на сервер.
+            </p>
+          </div>
+
+          <div class="forms__div border-bottom p15">
+            <h2 class="forms__title m-b15 title-adaptation">
+              7. Form Events (Події та взаємодія з полями)
+            </h2>
+
+            <p class="forms__description">
+              <span>Form Events (Події форм)</span> — це події JavaScript, які
+              виникають під час взаємодії користувача з елементами форми:
+              введення тексту, зміни значень, переходу між полями, надсилання
+              або очищення форми.
+            </p>
+            <br />
+            <p class="forms__description">
+              За допомогою цих подій можна відстежувати дії користувача та
+              реагувати на них. Наприклад, перевіряти введені дані, показувати
+              підказки, повідомляти про помилки або обробляти надсилання форми.
+            </p>
+            <br />
+            <p class="forms__description">
+              Розглянемо основні події, які використовуються під час роботи з
+              формами.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">Подія input</h3>
+            <br />
+            <p class="forms__description">
+              <span>input</span> — це подія, яка виникає щоразу, коли користувач
+              змінює значення поля введення.
+            </p>
+            <br />
+            <p class="forms__description">
+              Вона спрацьовує безпосередньо під час введення, видалення або
+              зміни тексту. Тому її часто використовують для перевірки даних у
+              реальному часі, пошуку або відображення підказок.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>&lt;input type="text" id="username" placeholder="Enter your name"&gt;
+
+const username = document.querySelector("#username");
+
+username.addEventListener("input", () =&gt; {
+  console.log(username.value);
+});</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У цьому прикладі щоразу, коли користувач змінює текст у полі,
+              подія <code>input</code> спрацьовує, а поточне значення поля
+              виводиться в консоль.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">Подія change</h3>
+            <br />
+            <p class="forms__description">
+              <span>change</span> — це подія, яка виникає, коли значення
+              елемента форми змінюється та зміна підтверджується користувачем.
+            </p>
+            <br />
+            <p class="forms__description">
+              Для текстових полів подія зазвичай спрацьовує після зміни
+              значення, коли користувач залишає поле. Для списків вибору та
+              прапорців вона виникає після зміни вибраного значення або стану.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>&lt;input type="text" id="username" placeholder="Enter your name"&gt;
+
+const username = document.querySelector("#username");
+
+username.addEventListener("change", () =&gt; {
+  console.log("Final value:", username.value);
+});</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У цьому прикладі повідомлення виводиться після того, як користувач
+              змінить значення поля та залишить його.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>Різниця між input та change:</span>
+            </p>
+            <ul class="forms__list m-list">
+              <li>
+                <code>input</code> — спрацьовує під час кожної зміни значення.
+              </li>
+              <li>
+                <code>change</code> — спрацьовує після підтвердження зміни
+                значення.
+              </li>
+            </ul>
+            <br />
+            <p class="forms__description">
+              Наприклад, якщо користувач вводить слово <code>Hello</code>, подія
+              <code>input</code> спрацює під час введення кожного символу, а
+              <code>change</code> — після завершення введення та виходу з поля.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">Події focus та blur</h3>
+            <br />
+            <p class="forms__description">
+              <span>focus</span> — це подія, яка виникає, коли елемент форми
+              отримує фокус, тобто користувач переходить до нього для введення
+              або взаємодії.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>blur</span> — це подія, яка виникає, коли елемент втрачає
+              фокус, тобто користувач переходить до іншого елемента або залишає
+              поточне поле.
+            </p>
+            <br />
+            <p class="forms__description">
+              Ці події часто використовують для показу підказок, виділення
+              активного поля та перевірки введених даних після завершення
+              введення.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>&lt;input type="text" id="username" placeholder="Enter your name"&gt;
+
+const username = document.querySelector("#username");
+
+username.addEventListener("focus", () =&gt; {
+  console.log("Field is active");
+});
+
+username.addEventListener("blur", () =&gt; {
+  console.log("Field lost focus");
+});</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">У цьому прикладі:</p>
+            <ul class="forms__list m-list">
+              <li>
+                Коли користувач переходить до поля, спрацьовує
+                <code>focus</code>.
+              </li>
+              <li>
+                Коли користувач залишає поле, спрацьовує <code>blur</code>.
+              </li>
+            </ul>
+            <br />
+            <p class="forms__description">
+              <span>Важливо:</span> події <code>focus</code> та
+              <code>blur</code>
+              не спливають (не підтримують bubbling). Якщо потрібно відстежувати
+              отримання та втрату фокуса на вкладених елементах, можна
+              використовувати
+              <code>focusin</code> та <code>focusout</code>, які спливають.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">Подія submit</h3>
+            <br />
+            <p class="forms__description">
+              <span>submit</span> — це подія, яка виникає під час надсилання
+              форми. Вона дозволяє виконати певні дії перед тим, як дані будуть
+              передані на сервер.
+            </p>
+            <br />
+            <p class="forms__description">
+              Найчастіше її використовують для перевірки введених даних,
+              підготовки інформації або надсилання форми за допомогою
+              JavaScript.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form id="myForm"&gt;
+  &lt;input type="text" name="username" required&gt;
+
+  &lt;button type="submit"&gt;Надіслати&lt;/button&gt;
+&lt;/form&gt;
+
+const form = document.querySelector("#myForm");
+
+form.addEventListener("submit", (event) =&gt; {
+  event.preventDefault();
+
+  console.log("Form submitted!");
+});</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У цьому прикладі під час надсилання форми спрацьовує обробник
+              <code>submit</code>. Метод <code>preventDefault()</code> скасовує
+              стандартне надсилання форми, щоб ми могли обробити її за допомогою
+              JavaScript.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>Важливо:</span> якщо HTML-валідація форми не пройдена, подія
+              <code>submit</code> зазвичай не виникає, оскільки браузер спочатку
+              перевіряє введені дані.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">Подія reset</h3>
+            <br />
+            <p class="forms__description">
+              <span>reset</span> — це подія, яка виникає, коли користувач скидає
+              форму до початкових значень, наприклад натискає кнопку
+              <code>type="reset"</code>.
+            </p>
+            <br />
+            <p class="forms__description">
+              Вона дозволяє відстежувати очищення форми та виконувати додаткові
+              дії, наприклад показувати повідомлення або очищати пов'язані з
+              формою дані.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form id="myForm"&gt;
+  &lt;input type="text" name="username" value="Alex"&gt;
+
+  &lt;button type="submit"&gt;Надіслати&lt;/button&gt;
+  &lt;button type="reset"&gt;Очистити&lt;/button&gt;
+&lt;/form&gt;
+
+const form = document.querySelector("#myForm");
+
+form.addEventListener("reset", () =&gt; {
+  console.log("Form reset!");
+});</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              Коли користувач натисне кнопку <code>reset</code>, виникне
+              відповідна подія, а в консоль буде виведено повідомлення.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>Важливо:</span> скидання форми повертає поля до їхніх
+              початкових значень, заданих у HTML, а не обов'язково робить їх
+              порожніми. Наприклад, якщо поле має атрибут
+              <code>value="Alex"</code>, після скидання в ньому знову буде
+              <code>Alex</code>.
+            </p>
+            <br />
+
+            <h3 class="forms__subtitle velvet-dusk">
+              Порівняння основних подій форм
+            </h3>
+            <br />
+            <table class="forms__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Подія</th>
+                  <th>Коли виникає</th>
+                  <th>Для чого використовується</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>input</code></td>
+                  <td>Під час зміни значення поля.</td>
+                  <td>Перевірка та відстеження введення в реальному часі.</td>
+                </tr>
+                <tr>
+                  <td><code>change</code></td>
+                  <td>Після підтвердження зміни значення.</td>
+                  <td>Обробка завершеної зміни.</td>
+                </tr>
+                <tr>
+                  <td><code>focus</code></td>
+                  <td>Коли елемент отримує фокус.</td>
+                  <td>Показ підказок та виділення активного поля.</td>
+                </tr>
+                <tr>
+                  <td><code>blur</code></td>
+                  <td>Коли елемент втрачає фокус.</td>
+                  <td>Перевірка поля після завершення введення.</td>
+                </tr>
+                <tr>
+                  <td><code>submit</code></td>
+                  <td>Під час надсилання форми.</td>
+                  <td>Перевірка та обробка даних форми.</td>
+                </tr>
+                <tr>
+                  <td><code>reset</code></td>
+                  <td>Під час скидання форми.</td>
+                  <td>Відстеження та обробка очищення форми.</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="forms__description">
+              <span>Головне:</span> події форм дозволяють JavaScript реагувати
+              на дії користувача. <code>input</code> та
+              <code>change</code> відстежують зміни значень,
+              <code>focus</code> та <code>blur</code> — взаємодію з окремими
+              полями, а <code>submit</code> та <code>reset</code> — надсилання і
+              скидання форми.
+            </p>
+          </div>
+
+          <div class="forms__div border-bottom p15">
+            <h2 class="forms__title m-b15 title-adaptation">
+              8. Form Accessibility (Доступність веб-форм)
+            </h2>
+            <p class="forms__description">
+              <span>Form Accessibility</span> — це створення веб-форм, якими
+              можуть зручно користуватися всі люди, зокрема ті, хто використовує
+              допоміжні технології, наприклад програми читання з екрана (screen
+              readers).
+            </p>
+            <br />
+            <p class="forms__description">
+              Доступна форма повинна мати зрозумілі назви полів, логічну
+              структуру, чіткі повідомлення про помилки та підтримувати
+              керування за допомогою клавіатури.
+            </p>
+            <br />
+            <h3 class="forms__subtitle velvet-dusk">
+              1. Використання елемента &lt;label&gt;
+            </h3>
+            <br />
+            <p class="forms__description">
+              <span>&lt;label&gt;</span> — HTML-елемент, який створює текстову
+              назву для поля форми. Він допомагає користувачам зрозуміти, яку
+              інформацію потрібно ввести, а програмам читання з екрана —
+              правильно озвучити призначення поля.
+            </p>
+            <br />
+            <p class="forms__description">
+              Існує два основні способи пов'язати <code>&lt;label&gt;</code> з
+              полем форми.
+            </p>
+            <br />
+            <p><b>Явний зв'язок (Explicit Association)</b></p>
+            <br />
+            <p class="forms__description">
+              Для цього використовують атрибут <code>for</code> у
+              <code>&lt;label&gt;</code> та атрибут <code>id</code> у
+              відповідного поля. Значення <code>for</code> має точно збігатися
+              зі значенням <code>id</code>.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;label for="username"&gt;Ім'я користувача:&lt;/label&gt;
+&lt;input type="text" id="username" name="username"&gt;</code></pre>
+            </div>
+            <br />
+            <p><b>Неявний зв'язок (Implicit Association)</b></p>
+            <br />
+            <p class="forms__description">
+              Поле форми можна розмістити безпосередньо всередині елемента
+              <code>&lt;label&gt;</code>. У такому випадку атрибути
+              <code>for</code> та <code>id</code> для зв'язку не потрібні.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>&lt;label&gt;
+  Електронна пошта:
+  &lt;input type="email" name="email"&gt;
+&lt;/label&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              Обидва способи є правильними. Коли користувач натискає на текст
+              мітки, пов'язане поле отримує фокус або змінює свій стан,
+              наприклад checkbox перемикається.
+            </p>
+            <br />
+            <p class="forms__description">
+              Важливо: атрибут <code>placeholder</code> не замінює
+              <code>&lt;label&gt;</code>. Підказка всередині поля може зникнути
+              під час введення тексту, тому вона не повинна бути єдиним
+              поясненням призначення поля.
+            </p>
+            <br />
+            <h3 class="forms__subtitle velvet-dusk">
+              2. Групування полів за допомогою &lt;fieldset&gt; та
+              &lt;legend&gt;
+            </h3>
+            <br />
+            <p class="forms__description">
+              <span>&lt;fieldset&gt;</span> — елемент, який об'єднує пов'язані
+              між собою поля форми в одну логічну групу.
+            </p>
+            <br />
+            <p class="forms__description">
+              <span>&lt;legend&gt;</span> — елемент, який задає назву або опис
+              цієї групи.
+            </p>
+            <br />
+            <p class="forms__description">
+              Ці елементи особливо корисні для груп радіокнопок
+              (<code>radio</code>) та прапорців (<code>checkbox</code>). Вони
+              допомагають користувачам зрозуміти, до якого запитання або
+              категорії належать відповідні варіанти.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Оберіть спосіб зв'язку:&lt;/legend&gt;
+
+  &lt;label for="email"&gt;
+    &lt;input type="radio" id="email" name="contact" value="email"&gt;
+    Електронна пошта
+  &lt;/label&gt;
+
+  &lt;label for="phone"&gt;
+    &lt;input type="radio" id="phone" name="contact" value="phone"&gt;
+    Телефон
+  &lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У цьому прикладі <code>&lt;fieldset&gt;</code> об'єднує дві
+              радіокнопки, а <code>&lt;legend&gt;</code> пояснює, що саме
+              потрібно обрати.
+            </p>
+            <br />
+            <h3 class="forms__subtitle velvet-dusk">
+              3. Повідомлення про помилки (Error Messages)
+            </h3>
+            <br />
+            <p class="forms__description">
+              Якщо користувач неправильно заповнив поле або пропустив
+              обов'язкову інформацію, форма повинна повідомити про помилку
+              зрозумілою мовою.
+            </p>
+            <br />
+            <p class="forms__description">
+              Хороше повідомлення про помилку має:
+            </p>
+            <br />
+            <ul class="forms__list m-list">
+              <li>Чітко пояснювати, у якому полі виникла проблема.</li>
+              <li>
+                Описувати причину помилки, а не просто повідомляти, що дані
+                неправильні.
+              </li>
+              <li>Підказувати, як виправити помилку.</li>
+              <li>Бути пов'язаним із відповідним полем форми.</li>
+              <li>Не покладатися лише на колір для позначення помилки.</li>
+            </ul>
+            <br />
+            <p><b>Використання aria-describedby</b></p>
+            <br />
+            <p class="forms__description">
+              Атрибут <code>aria-describedby</code> пов'язує поле форми з
+              додатковим текстом, наприклад підказкою або повідомленням про
+              помилку. Його значення має збігатися з
+              <code>id</code> відповідного текстового елемента.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;label for="email"&gt;Електронна пошта:&lt;/label&gt;
+
+&lt;input
+  type="email"
+  id="email"
+  name="email"
+  aria-describedby="email-error"
+  aria-invalid="true"
+&gt;
+
+&lt;p id="email-error"&gt;
+  Введіть коректну адресу електронної пошти.
+&lt;/p&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У цьому прикладі
+              <code>aria-describedby="email-error"</code> пов'язує поле з
+              повідомленням про помилку, а
+              <code>aria-invalid="true"</code> повідомляє допоміжним
+              технологіям, що введене значення не є коректним.
+            </p>
+            <br />
+            <p><b>Динамічне відображення помилок за допомогою JavaScript</b></p>
+            <br />
+            <p class="forms__description">
+              Якщо помилки створюються або змінюються через JavaScript, для
+              їхнього оновлення можна використовувати <code>textContent</code>.
+              Ця властивість вставляє звичайний текст, не інтерпретуючи його як
+              HTML.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>const emailInput = document.querySelector("#email");
+const emailError = document.querySelector("#email-error");
+
+emailInput.addEventListener("input", () => {
+  if (!emailInput.validity.valid) {
+    emailInput.setAttribute("aria-invalid", "true");
+    emailError.textContent = "Введіть коректну адресу електронної пошти.";
+  } else {
+    emailInput.removeAttribute("aria-invalid");
+    emailError.textContent = "";
+  }
+});</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              Коли значення поля неправильне, JavaScript додає атрибут
+              <code>aria-invalid="true"</code> та показує повідомлення. Після
+              виправлення значення атрибут видаляється, а повідомлення
+              очищується.
+            </p>
+            <br />
+            <p class="forms__description">
+              Для великих форм також корисно створювати загальний список помилок
+              на початку форми. Після невдалої спроби надсилання можна
+              перемістити фокус до цього списку або до першого поля з помилкою,
+              щоб користувач одразу зрозумів, що потрібно виправити.
+            </p>
+            <br />
+            <h3 class="forms__subtitle velvet-dusk">
+              4. ARIA-атрибути для форм (ARIA Attributes)
+            </h3>
+            <br />
+            <p class="forms__description">
+              <span>ARIA (Accessible Rich Internet Applications)</span> — набір
+              атрибутів, які допомагають передавати додаткову інформацію про
+              елементи сторінки допоміжним технологіям, наприклад програмам
+              читання з екрана.
+            </p>
+            <br />
+            <p class="forms__description">
+              ARIA особливо корисна для складних або динамічних елементів
+              інтерфейсу, але вона не замінює правильну HTML-структуру та
+              вбудовані можливості браузера.
+            </p>
+            <br />
+            <p><b>Основні ARIA-атрибути для форм</b></p>
+            <br />
+            <table class="forms__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Атрибут</th>
+                  <th>Що робить</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>aria-label</code></td>
+                  <td>
+                    Задає доступну назву елемента у вигляді текстового значення,
+                    якщо видимої мітки немає.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>aria-labelledby</code></td>
+                  <td>
+                    Використовує текст іншого елемента як доступну назву.
+                    Посилається на його <code>id</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>aria-describedby</code></td>
+                  <td>
+                    Пов'язує елемент із додатковим описом або повідомленням.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>aria-invalid</code></td>
+                  <td>
+                    Позначає поле як таке, що містить некоректне значення.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>aria-required</code></td>
+                  <td>
+                    Повідомляє допоміжним технологіям, що поле є обов'язковим.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>aria-live</code></td>
+                  <td>
+                    Допомагає повідомляти про динамічні зміни вмісту без
+                    необхідності переміщувати фокус.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>role="alert"</code></td>
+                  <td>
+                    Позначає важливе повідомлення, яке має бути оголошене
+                    допоміжними технологіями.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p><b>Приклад використання aria-label та aria-labelledby</b></p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;input type="search" aria-label="Пошук товарів"&gt;
+
+&lt;h3 id="delivery-title"&gt;Спосіб доставки&lt;/h3&gt;
+
+&lt;div role="group" aria-labelledby="delivery-title"&gt;
+  &lt;label&gt;
+    &lt;input type="radio" name="delivery" value="courier"&gt;
+    Кур'єр
+  &lt;/label&gt;
+
+  &lt;label&gt;
+    &lt;input type="radio" name="delivery" value="pickup"&gt;
+    Самовивіз
+  &lt;/label&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У першому прикладі <code>aria-label</code> задає назву поля
+              пошуку. У другому <code>aria-labelledby</code> використовує текст
+              заголовка як назву групи елементів.
+            </p>
+            <br />
+            <p><b>aria-required та HTML-атрибут required</b></p>
+            <br />
+            <p class="forms__description">
+              Атрибут <code>aria-required="true"</code> лише повідомляє
+              допоміжним технологіям, що поле є обов'язковим. Він самостійно не
+              перевіряє поле та не запускає вбудовану HTML-валідацію.
+            </p>
+            <br />
+            <p class="forms__description">
+              Тому для звичайних полів форми краще використовувати HTML-атрибут
+              <code>required</code>, який одночасно забезпечує семантику та
+              вбудовану перевірку браузера.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;label for="name"&gt;Ваше ім'я:&lt;/label&gt;
+&lt;input type="text" id="name" name="name" required&gt;</code></pre>
+            </div>
+            <br />
+            <p><b>aria-live та role="alert" для динамічних повідомлень</b></p>
+            <br />
+            <p class="forms__description">
+              Якщо повідомлення про помилку з'являється після взаємодії
+              користувача з формою, програма читання з екрана може не помітити
+              цю зміну автоматично. Для таких ситуацій використовують
+              <code>aria-live</code> або <code>role="alert"</code>.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;p id="form-message" aria-live="polite"&gt;&lt;/p&gt;
+
+&lt;p role="alert"&gt;
+  Не вдалося надіслати форму. Перевірте введені дані.
+&lt;/p&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              Значення <code>aria-live="polite"</code> означає, що допоміжна
+              технологія оголосить оновлений текст у відповідний момент, не
+              перериваючи поточне озвучення.
+              <code>role="alert"</code> призначений для важливих повідомлень,
+              які потрібно оголосити негайно. Не варто використовувати ці
+              атрибути надмірно, щоб не створювати зайвих оголошень.
+            </p>
+            <br />
+            <h3 class="forms__subtitle velvet-dusk">
+              5. Додаткові рекомендації щодо доступності форм
+            </h3>
+            <br />
+            <ul class="forms__list m-list">
+              <li>
+                Використовуйте семантичні HTML-елементи, наприклад
+                <code>&lt;form&gt;</code>, <code>&lt;label&gt;</code>,
+                <code>&lt;fieldset&gt;</code> та <code>&lt;legend&gt;</code>.
+              </li>
+              <li>
+                Переконайтеся, що всі поля та кнопки доступні для керування за
+                допомогою клавіатури.
+              </li>
+              <li>
+                Не видаляйте стандартний індикатор фокуса без створення помітної
+                альтернативи.
+              </li>
+              <li>
+                Забезпечуйте достатній контраст тексту та елементів форми.
+              </li>
+              <li>
+                Не позначайте помилки лише кольором — додавайте зрозумілий
+                текст.
+              </li>
+              <li>
+                Використовуйте зрозумілі назви кнопок, наприклад «Надіслати
+                форму» замість неоднозначного «OK».
+              </li>
+              <li>
+                Перевіряйте форми за допомогою клавіатури та програм читання з
+                екрана.
+              </li>
+            </ul>
+            <br />
+            <p class="forms__description">
+              Важливо пам'ятати: ARIA додає інформацію для допоміжних
+              технологій, але не створює валідацію, не змінює поведінку поля та
+              не замінює доступну HTML-розмітку. Насамперед варто
+              використовувати стандартні HTML-елементи й атрибути, а ARIA
+              додавати тоді, коли потрібної інформації недостатньо.
+            </p>
+          </div>
+
+          <div class="forms__div p15">
+            <h2 class="forms__title m-b15 title-adaptation">
+              9. Form Security (Безпека веб-форм)
+            </h2>
+            <p class="forms__description">
+              <span>Form Security</span> — це сукупність методів і правил, які
+              допомагають захистити веб-форми, введені користувачами дані та
+              сервер від несанкціонованого доступу й шкідливих дій.
+            </p>
+            <br />
+            <p class="forms__description">
+              Форми часто використовуються для реєстрації, авторизації,
+              надсилання повідомлень та оплати. Тому важливо не лише правильно
+              отримувати дані, а й перевіряти їх та захищати від потенційних
+              атак.
+            </p>
+            <br />
+            <h3 class="forms__subtitle velvet-dusk">
+              1. Клієнтська та серверна валідація (Client-side and Server-side
+              Validation)
+            </h3>
+            <br />
+            <p class="forms__description">
+              Валідація — це перевірка даних, які користувач вводить у форму.
+              Вона допомагає переконатися, що отримана інформація відповідає
+              потрібному формату та правилам.
+            </p>
+            <br />
+            <p><b>Клієнтська валідація (Client-side Validation)</b></p>
+            <br />
+            <p class="forms__description">
+              Клієнтська валідація виконується безпосередньо у браузері
+              користувача за допомогою HTML та JavaScript — ще до надсилання
+              даних на сервер.
+            </p>
+            <br />
+            <p class="forms__description">
+              Наприклад, браузер може перевірити, чи заповнене обов'язкове поле,
+              чи відповідає введена електронна адреса формату
+              <code>email</code>, або чи не перевищує довжина тексту встановлене
+              обмеження.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;form&gt;
+  &lt;label for="email"&gt;Електронна пошта:&lt;/label&gt;
+  &lt;input
+    type="email"
+    id="email"
+    name="email"
+    required
+  &gt;
+
+  &lt;button type="submit"&gt;Надіслати&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У цьому прикладі браузер перевіряє, чи заповнене поле та чи має
+              значення формат електронної адреси.
+            </p>
+            <br />
+            <p><b>Серверна валідація (Server-side Validation)</b></p>
+            <br />
+            <p class="forms__description">
+              Серверна валідація виконується на сервері після отримання даних із
+              форми. Сервер самостійно перевіряє їх, перш ніж зберігати,
+              обробляти або використовувати.
+            </p>
+            <br />
+            <p class="forms__description">
+              Наприклад, сервер може перевірити, чи відповідає електронна адреса
+              потрібному формату, чи не перевищує значення допустиму довжину та
+              чи має користувач право виконувати певну дію.
+            </p>
+            <br />
+            <p class="forms__description">
+              Навіть якщо клієнтська перевірка пройшла успішно, сервер повинен
+              повторно перевірити отримані дані.
+            </p>
+            <br />
+            <p><b>Порівняння клієнтської та серверної валідації</b></p>
+            <br />
+            <table class="forms__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Клієнтська валідація</th>
+                  <th>Серверна валідація</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Виконується у браузері.</td>
+                  <td>Виконується на сервері.</td>
+                </tr>
+                <tr>
+                  <td>Допомагає швидко повідомити користувача про помилки.</td>
+                  <td>Захищає дані під час їх обробки та збереження.</td>
+                </tr>
+                <tr>
+                  <td>Може бути обійдена користувачем.</td>
+                  <td>Є обов'язковою частиною захисту даних.</td>
+                </tr>
+                <tr>
+                  <td>Використовує HTML та JavaScript.</td>
+                  <td>
+                    Використовує серверну мову програмування та серверну логіку.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <h3 class="forms__subtitle velvet-dusk">
+              2. Чому клієнтської валідації недостатньо
+            </h3>
+            <br />
+            <p class="forms__description">
+              Клієнтська валідація покращує взаємодію з користувачем, але не
+              може гарантувати безпеку даних. Усі перевірки, які виконуються у
+              браузері, перебувають під контролем користувача.
+            </p>
+            <br />
+            <p class="forms__description">Наприклад, користувач може:</p>
+            <br />
+            <ul class="forms__list m-list">
+              <li>Вимкнути JavaScript у браузері.</li>
+              <li>
+                Видалити атрибут <code>required</code> або інші обмеження через
+                DevTools.
+              </li>
+              <li>Змінити значення полів перед надсиланням.</li>
+              <li>
+                Надіслати HTTP-запит безпосередньо на сервер, взагалі не
+                використовуючи форму.
+              </li>
+            </ul>
+            <br />
+            <p class="forms__description">
+              Тому не можна довіряти даним лише тому, що вони пройшли перевірку
+              у браузері. Сервер повинен вважати всі отримані дані потенційно
+              недовіреними та перевіряти їх самостійно.
+            </p>
+            <br />
+            <h3 class="forms__subtitle velvet-dusk">
+              3. Захист від XSS (Cross-Site Scripting)
+            </h3>
+            <br />
+            <p class="forms__description">
+              <span>XSS (Cross-Site Scripting)</span> — це тип атаки, під час
+              якої зловмисник намагається впровадити шкідливий JavaScript-код у
+              вебсторінку, щоб він виконався у браузері іншого користувача.
+            </p>
+            <br />
+            <p class="forms__description">
+              Така атака може стати можливою, якщо сайт отримує введений
+              користувачем текст і вставляє його на сторінку як HTML без
+              належної обробки.
+            </p>
+            <br />
+            <p><b>Небезпечний приклад</b></p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const userInput = "&lt;img src=x onerror=alert('XSS')&gt;";
+
+output.innerHTML = userInput;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              Властивість <code>innerHTML</code> інтерпретує переданий рядок як
+              HTML. Якщо вставити таким способом недовірені дані, браузер може
+              обробити небезпечний вміст.
+            </p>
+            <br />
+            <p><b>Безпечніший підхід — textContent</b></p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const userInput = "&lt;img src=x onerror=alert('XSS')&gt;";
+
+output.textContent = userInput;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              <code>textContent</code> вставляє значення як звичайний текст, а
+              не інтерпретує його як HTML. Тому HTML-теги та JavaScript-код не
+              виконуються.
+            </p>
+            <br />
+            <p class="forms__description">
+              Інші важливі способи захисту від XSS:
+            </p>
+            <br />
+            <ul class="forms__list m-list">
+              <li>
+                Використовувати контекстно-залежне екранування даних перед
+                вставленням у HTML.
+              </li>
+              <li>
+                Уникати вставлення недовірених даних через
+                <code>innerHTML</code>.
+              </li>
+              <li>Перевіряти та безпечно обробляти дані на сервері.</li>
+              <li>
+                Використовувати Content Security Policy (CSP) як додатковий
+                рівень захисту.
+              </li>
+            </ul>
+            <br />
+            <p class="forms__description">
+              Важливо: проста перевірка введених даних не замінює правильного
+              екранування. Захист залежить від того, де саме та як
+              використовуються отримані значення.
+            </p>
+            <br />
+            <h3 class="forms__subtitle velvet-dusk">
+              4. Захист від CSRF (Cross-Site Request Forgery)
+            </h3>
+            <br />
+            <p class="forms__description">
+              <span>CSRF (Cross-Site Request Forgery)</span> — це тип атаки, під
+              час якої зловмисник змушує браузер авторизованого користувача
+              надіслати небажаний запит до сайту, де користувач уже має активну
+              сесію.
+            </p>
+            <br />
+            <p class="forms__description">
+              Наприклад, користувач увійшов до свого облікового запису на
+              певному сайті. Після цього він відкриває іншу, шкідливу сторінку,
+              яка намагається відправити запит до першого сайту. Якщо браузер
+              автоматично додає cookie авторизації, сервер може помилково
+              сприйняти запит як дію самого користувача.
+            </p>
+            <br />
+            <p class="forms__description">
+              На відміну від XSS, CSRF не обов'язково потребує впровадження
+              JavaScript-коду на цільовий сайт. Основна проблема полягає в тому,
+              що сервер не може надійно визначити, чи справді користувач
+              ініціював запит.
+            </p>
+            <br />
+            <p><b>Основні способи захисту від CSRF</b></p>
+            <br />
+            <p><b>1. CSRF-токен (CSRF Token)</b></p>
+            <br />
+            <p class="forms__description">
+              CSRF-токен — це унікальне значення, яке сервер створює та пов'язує
+              із сесією користувача або конкретною формою. Під час надсилання
+              запиту клієнт передає цей токен, а сервер перевіряє його
+              справжність.
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>&lt;form action="/profile" method="POST"&gt;
+  &lt;input type="hidden" name="csrf_token" value="SERVER_GENERATED_TOKEN"&gt;
+
+  &lt;label for="username"&gt;Ім'я:&lt;/label&gt;
+  &lt;input type="text" id="username" name="username"&gt;
+
+  &lt;button type="submit"&gt;Зберегти&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              У прикладі приховане поле передає токен разом із формою. Сам токен
+              повинен створюватися та перевірятися сервером. Його не можна
+              просто вигадати на клієнті або використовувати як незмінне
+              значення.
+            </p>
+            <br />
+            <p><b>2. Атрибут SameSite для cookie</b></p>
+            <br />
+            <p class="forms__description">
+              Атрибут <code>SameSite</code> визначає, за яких умов браузер
+              надсилає cookie під час запитів з інших сайтів. Він допомагає
+              зменшити ризик CSRF-атак.
+            </p>
+            <br />
+            <table class="forms__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Значення</th>
+                  <th>Що робить</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Strict</code></td>
+                  <td>
+                    Браузер не надсилає cookie у запитах, ініційованих з іншого
+                    сайту.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>Lax</code></td>
+                  <td>
+                    Обмежує надсилання cookie в міжсайтових запитах, але
+                    дозволяє їх у певних безпечних навігаційних сценаріях.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>None</code></td>
+                  <td>
+                    Дозволяє надсилати cookie у міжсайтових запитах. Для цього
+                    також потрібен атрибут <code>Secure</code>.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="forms__description">
+              Приклад налаштування cookie на сервері:
+            </p>
+            <br />
+            <div
+              class="forms__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>Set-Cookie: session=abc123; HttpOnly; Secure; SameSite=Lax</code></pre>
+            </div>
+            <br />
+            <p class="forms__description">
+              <code>HttpOnly</code> забороняє доступ до cookie через JavaScript,
+              <code>Secure</code> дозволяє надсилати cookie лише через HTTPS, а
+              <code>SameSite=Lax</code> обмежує їх надсилання у міжсайтових
+              запитах.
+            </p>
+            <br />
+            <p><b>3. Перевірка походження запиту</b></p>
+            <br />
+            <p class="forms__description">
+              Сервер може перевіряти заголовки <code>Origin</code> та
+              <code>Referer</code>, щоб визначити, з якого джерела надійшов
+              запит. Це додатковий спосіб виявлення підозрілих міжсайтових
+              запитів, але він не повинен бути єдиним захистом.
+            </p>
+            <br />
+            <h3 class="forms__subtitle velvet-dusk">
+              5. Додаткові правила безпеки веб-форм
+            </h3>
+            <br />
+            <ul class="forms__list m-list">
+              <li>
+                Завжди перевіряйте дані на сервері, навіть якщо вони пройшли
+                клієнтську валідацію.
+              </li>
+              <li>
+                Використовуйте HTTPS для захищеного передавання даних між
+                браузером і сервером.
+              </li>
+              <li>
+                Не зберігайте паролі у відкритому вигляді — використовуйте
+                спеціальні алгоритми хешування паролів.
+              </li>
+              <li>
+                Не вставляйте недовірені дані безпосередньо в HTML або
+                SQL-запити.
+              </li>
+              <li>
+                Використовуйте параметризовані SQL-запити для захисту від SQL
+                Injection.
+              </li>
+              <li>
+                Обмежуйте кількість запитів, щоб зменшити ризик автоматизованих
+                атак і перебору паролів.
+              </li>
+              <li>
+                Не передавайте конфіденційні дані через URL, якщо для цього
+                немає необхідності.
+              </li>
+              <li>
+                Перевіряйте права доступу користувача на сервері перед
+                виконанням важливих операцій.
+              </li>
+            </ul>
+            <br />
+            <p class="forms__description">
+              Безпека веб-форм не обмежується перевіркою правильності введених
+              значень. Вона включає захист від шкідливого коду, підроблених
+              запитів, несанкціонованого доступу та інших загроз під час
+              передавання й обробки даних.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
