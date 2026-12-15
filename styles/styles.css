@@ -259,7 +259,8 @@ span {
 .aa__table,
 .npm__table,
 .web__table,
-.forms__table {
+.forms__table,
+.reg_exp__table {
   width: 100%;
   max-width: 700px;
   border-collapse: collapse;
@@ -280,7 +281,8 @@ span {
 .aa__table,
 .npm__table,
 .web__table,
-.forms__table {
+.forms__table,
+.reg_exp__table {
   text-align: left;
 }
 .operators__table th,
@@ -318,7 +320,9 @@ span {
 .web__table th,
 .web__table td,
 .forms__table th,
-.forms__table td {
+.forms__table td,
+.reg_exp__table th,
+.reg_exp__table td {
   padding: 5px;
   border: 1px solid #8c3c4a;
 }
@@ -339,7 +343,8 @@ span {
 .aa__table th,
 .npm__table th,
 .web__table th,
-.forms__table th {
+.forms__table th,
+.reg_exp__table th {
   background-color: #8c3c4a;
   color: #fffde5;
   font-weight: 700;
@@ -356,7 +361,8 @@ span {
 .bom__table code,
 .npm__table code,
 .web__table code,
-.forms__table code {
+.forms__table code,
+.reg_exp__table code {
   font-weight: 700;
 }
 .variables__div,

@@ -1,0 +1,2928 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Regular Expressions</title>
+    <link rel="stylesheet" href="../../fonts/stylesheet.css" />
+    <link rel="stylesheet" href="../../styles/styles.css" />
+    <link rel="stylesheet" href="../../styles/media.css" />
+  </head>
+  <body>
+    <header class="header background-accent center-txt basic-padding">
+      <div class="container">
+        <div class="header__div flex column gap">
+          <h1 class="header__title">Regular Expressions</h1>
+          <p class="header__description peach-veil fs15">
+            patterns used to search, match, validate, and manipulate text
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="background basic-padding">
+      <section class="reg_exp">
+        <div class="reg_exp__container container">
+          <div class="reg_exp__div border-bottom p15">
+            <h2 class="reg_exp__title m-b15 title-adaptation">
+              1. Основи регулярних виразів (Regular Expressions Basics)
+            </h2>
+            <p class="reg_exp__description">
+              <span>Regular Expression (Регулярний вираз, RegExp)</span> — це
+              спеціальний шаблон, який використовується для пошуку, перевірки та
+              обробки тексту відповідно до заданих правил.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Простіше кажучи, регулярний вираз дозволяє описати, який саме
+              текст ми хочемо знайти або перевірити, не перебираючи кожен символ
+              вручну.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Для чого потрібні регулярні вирази?
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              Регулярні вирази (Regular Expressions) допомагають виконувати
+              різні операції з текстом:
+            </p>
+            <ul class="reg_exp__list m-list">
+              <li>шукати певні слова, символи або послідовності символів;</li>
+              <li>перевіряти, чи відповідає текст заданому формату;</li>
+              <li>
+                перевіряти введені користувачем дані, наприклад email або номер
+                телефону;
+              </li>
+              <li>замінювати частини тексту;</li>
+              <li>витягувати потрібну інформацію з рядків.</li>
+            </ul>
+            <br />
+            <p class="reg_exp__description">
+              Наприклад, за допомогою регулярного виразу можна перевірити, чи
+              містить рядок лише цифри, чи є в ньому email або чи відповідає
+              пароль певним вимогам.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Створення регулярних виразів
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              У JavaScript регулярні вирази можна створити двома способами: за
+              допомогою літерального запису (Regular Expression Literal) або
+              конструктора <code>RegExp()</code>.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <span>1. Літеральний запис (Regular Expression Literal)</span> —
+              спосіб створення регулярного виразу за допомогою символів
+              <code>/</code>, між якими записується шаблон.
+            </p>
+            <br />
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>/pattern/flags</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              <span>Де:</span>
+            </p>
+            <ul class="reg_exp__list m-list">
+              <li><code>/</code> — символи, які обмежують регулярний вираз;</li>
+              <li>
+                <code>pattern</code> — шаблон, за яким виконується пошук або
+                перевірка;
+              </li>
+              <li>
+                <code>flags</code> — додаткові параметри, які визначають
+                поведінку регулярного виразу.
+              </li>
+            </ul>
+            <br />
+            <p class="reg_exp__description">Розглянемо простий приклад:</p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const regex = /hello/i;
+
+console.log(regex.test("Hello world"));
+// true
+
+console.log(regex.test("Good morning"));
+// false</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ol class="reg_exp__list m-list">
+              <li>Створюється регулярний вираз <code>/hello/i</code>.</li>
+              <li>
+                Шаблон <code>hello</code> означає, що потрібно знайти
+                відповідний текст.
+              </li>
+              <li>
+                Флаг <code>i</code> робить пошук нечутливим до великих і малих
+                літер.
+              </li>
+              <li>
+                Метод <code>test()</code> перевіряє, чи є відповідність шаблону
+                в рядку, і повертає <code>true</code> або <code>false</code>.
+              </li>
+            </ol>
+            <br />
+            <p class="reg_exp__description">
+              <span>2. Конструктор RegExp() (RegExp Constructor)</span> — спосіб
+              створення регулярного виразу за допомогою вбудованого конструктора
+              JavaScript.
+            </p>
+            <br />
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>new RegExp(pattern, flags)</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              <span>Де:</span>
+            </p>
+            <ul class="reg_exp__list m-list">
+              <li>
+                <code>pattern</code> — шаблон регулярного виразу у вигляді рядка
+                або іншого регулярного виразу;
+              </li>
+              <li><code>flags</code> — необов'язковий рядок із прапорцями.</li>
+            </ul>
+            <br />
+            <p class="reg_exp__description">Наприклад:</p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const regex = new RegExp("hello", "i");
+
+console.log(regex.test("Hello world"));
+// true
+
+console.log(regex.test("Good morning"));
+// false</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              У цьому прикладі шаблон <code>"hello"</code> та флаг
+              <code>"i"</code> передаються як аргументи конструктора.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Коли використовувати кожен спосіб?
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              Обидва способи створюють регулярні вирази та дозволяють виконувати
+              однакові операції. Однак між ними є практична різниця:
+            </p>
+            <ul class="reg_exp__list m-list">
+              <li>
+                <span>Літеральний запис</span> зазвичай використовують, коли
+                шаблон відомий заздалегідь і не змінюється.
+              </li>
+              <li>
+                <span>RegExp()</span> використовують, коли шаблон потрібно
+                створити динамічно, наприклад на основі введених користувачем
+                даних або значень змінних.
+              </li>
+            </ul>
+            <br />
+            <p class="reg_exp__description">
+              <span>Приклад динамічного створення:</span>
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const word = "hello";
+
+const regex = new RegExp(word, "i");
+
+console.log(regex.test("Hello world"));
+// true</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Тут шаблон створюється на основі значення змінної
+              <code>word</code>. Саме тому використовується конструктор
+              <code>RegExp()</code>.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <span>Важливо:</span> якщо динамічний текст містить спеціальні
+              символи регулярних виразів, їх потрібно екранувати, щоб вони
+              сприймалися як звичайний текст.
+            </p>
+          </div>
+
+          <div class="reg_exp__div border-bottom p15">
+            <h2 class="reg_exp__title m-b15 title-adaptation">
+              2. Флаги регулярних виразів (Regular Expression Flags)
+            </h2>
+            <p class="reg_exp__description">
+              <span>Flags (Флаги)</span> — це спеціальні параметри регулярного
+              виразу, які змінюють правила пошуку та визначають, як JavaScript
+              повинен знаходити відповідності заданому шаблону.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Флаги записуються після символу <code>/</code> у літеральному
+              записі або передаються другим аргументом конструктора
+              <code>RegExp()</code>.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Основні флаги регулярних виразів
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              У JavaScript існує сім основних флагів регулярних виразів:
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <span>1. g (Global) — глобальний пошук.</span>
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Дозволяє знаходити всі відповідності шаблону в рядку, а не лише
+              першу.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const text = "cat, dog, cat, bird";
+
+const regex = /cat/g;
+
+console.log(text.match(regex));
+// ["cat", "cat"]</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Без флага <code>g</code> метод <code>match()</code> повернув би
+              лише перший знайдений збіг. Із флагом <code>g</code> він повертає
+              всі знайдені збіги.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <span>2. i (Ignore Case) — нечутливість до регістру.</span>
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Дозволяє знаходити відповідності незалежно від того, чи
+              використовуються великі або малі літери.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const regex = /hello/i;
+
+console.log(regex.test("hello"));
+// true
+
+console.log(regex.test("HELLO"));
+// true
+
+console.log(regex.test("Hello"));
+// true</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              <span>3. m (Multiline) — багаторядковий режим.</span>
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Змінює поведінку символів <code>^</code> та <code>$</code>: вони
+              перевіряють початок і кінець кожного рядка, а не лише всього
+              тексту.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const text = "Hello\nWorld";
+
+console.log(text.match(/^World/)); 
+// null
+
+console.log(text.match(/^World/m)); 
+// ["World"]</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Без флага <code>m</code> шаблон шукає <code>World</code> на
+              початку всього рядка. Із флагом <code>m</code> він також перевіряє
+              початок кожного нового рядка.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <span>4. s (DotAll) — режим пошуку через переноси рядків.</span>
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Дозволяє символу <code>.</code> знаходити будь-який символ,
+              включно із символами переносу рядка.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const text = "Hello\nWorld";
+
+console.log(/Hello.World/.test(text)); 
+// false
+
+console.log(/Hello.World/s.test(text)); 
+// true</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Без флага <code>s</code> крапка за замовчуванням не відповідає
+              символам переносу рядка. Із флагом <code>s</code> ця поведінка
+              змінюється.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <span>5. u (Unicode) — режим Unicode.</span>
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Вмикає повноцінну обробку Unicode-символів у регулярних виразах,
+              зокрема дозволяє правильно працювати з символами, які складаються
+              з кількох кодових одиниць UTF-16, за допомогою відповідного
+              синтаксису.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const regex = /\u{1F600}/u;
+
+console.log(regex.test("😀"));
+// true</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Тут <code>\u{1F600}</code> — Unicode-код символу 😀. Флаг
+              <code>u</code> дозволяє використовувати такий запис у регулярному
+              виразі.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <span>6. y (Sticky) — пошук із фіксованої позиції.</span>
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Дозволяє шукати відповідність лише з позиції, яка вказана у
+              властивості <code>lastIndex</code>. Якщо збіг не починається саме
+              з цієї позиції, пошук не відбувається.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const text = "cat dog";
+
+const regex = /dog/y;
+
+regex.lastIndex = 4;
+
+console.log(regex.exec(text)); 
+// ["dog"]
+
+console.log(regex.lastIndex);
+// 7</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              У цьому прикладі пошук починається з позиції <code>4</code>, де
+              розташоване слово <code>dog</code>. Після успішного збігу
+              <code>lastIndex</code> переміщується на позицію після знайденого
+              тексту.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <span>7. d (Indices) — отримання індексів збігів.</span>
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Додає до результату пошуку інформацію про початкову та кінцеву
+              позиції знайдених збігів і груп захоплення у властивості
+              <code>indices</code>.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const regex = /cat(dog)?/d;
+
+const result = regex.exec("catdog");
+
+console.log(result[0]);
+// "catdog"
+console.log(result.indices[0]);
+// [0, 6]</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              У цьому прикладі <code>indices[0]</code> містить початкову та
+              кінцеву позиції всього знайденого збігу. Кінцева позиція не
+              включається в діапазон.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Поєднання декількох флагів
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              У регулярному виразі можна використовувати декілька флагів
+              одночасно. Для цього їх записують разом після шаблону.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const text = "Hello hello HELLO";
+
+const regex = /hello/gi;
+
+console.log(text.match(regex));
+// ["Hello", "hello", "HELLO"]</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">У цьому прикладі:</p>
+            <ul class="reg_exp__list m-list">
+              <li><code>g</code> — знаходить усі відповідності;</li>
+              <li>
+                <code>i</code> — ігнорує різницю між великими та малими
+                літерами.
+              </li>
+            </ul>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Властивості для перевірки флагів
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              Кожен регулярний вираз має властивості, які дозволяють перевірити,
+              які флаги були використані.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const regex = /hello/gi;
+
+console.log(regex.flags); // "gi"
+console.log(regex.global); // true
+console.log(regex.ignoreCase); // true
+console.log(regex.multiline); // false
+console.log(regex.dotAll); // false
+console.log(regex.unicode); // false
+console.log(regex.sticky); // false
+console.log(regex.hasIndices); // false</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              <code>flags</code> повертає рядок з усіма використаними флагами, а
+              інші властивості повертають <code>true</code> або
+              <code>false</code> залежно від того, чи ввімкнений відповідний
+              флаг.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <span>Важливо:</span> кожен флаг можна використовувати лише один
+              раз в одному регулярному виразі. Повторення флагів призведе до
+              помилки. Деякі комбінації флагів також несумісні між собою,
+              наприклад <code>u</code> та <code>v</code>.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Таблиця флагів (Flags Summary)
+            </h3>
+            <br />
+            <table class="reg_exp__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Флаг</th>
+                  <th>Назва</th>
+                  <th>Призначення</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>g</code></td>
+                  <td>Global</td>
+                  <td>Знаходить усі відповідності, а не лише першу.</td>
+                </tr>
+                <tr>
+                  <td><code>i</code></td>
+                  <td>Ignore Case</td>
+                  <td>Ігнорує різницю між великими та малими літерами.</td>
+                </tr>
+                <tr>
+                  <td><code>m</code></td>
+                  <td>Multiline</td>
+                  <td>
+                    Дозволяє <code>^</code> та <code>$</code> працювати з кожним
+                    рядком окремо.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>s</code></td>
+                  <td>DotAll</td>
+                  <td>
+                    Дозволяє крапці <code>.</code> відповідати символам переносу
+                    рядка.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>u</code></td>
+                  <td>Unicode</td>
+                  <td>
+                    Вмикає Unicode-режим для коректної роботи з
+                    Unicode-символами.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>y</code></td>
+                  <td>Sticky</td>
+                  <td>Шукає збіг лише з позиції <code>lastIndex</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>d</code></td>
+                  <td>Indices</td>
+                  <td>Додає індекси початку та кінця знайдених збігів.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="reg_exp__div border-bottom p15">
+            <h2 class="reg_exp__title m-b15 title-adaptation">
+              3. Символьні класи (Character Classes)
+            </h2>
+            <p class="reg_exp__description">
+              <span>Character Classes (Символьні класи)</span> — це спеціальні
+              конструкції регулярних виразів, які дозволяють знаходити символи
+              певної категорії, наприклад цифри, літери, пробіли або символи із
+              заданого набору.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Замість того щоб перераховувати кожен символ окремо, можна
+              використовувати спеціальні позначення, які описують цілу групу
+              символів.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Звичайні та спеціальні символи
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              У регулярних виразах символи можуть мати різне призначення:
+            </p>
+            <ul class="reg_exp__list m-list">
+              <li>
+                <span>Звичайні символи (Literal Characters)</span> —
+                відповідають самим собі. Наприклад, <code>a</code> шукає літеру
+                <code>a</code>, а <code>cat</code> — послідовність символів
+                <code>cat</code>.
+              </li>
+              <li>
+                <span>Спеціальні символи (Metacharacters)</span> — мають
+                особливе значення та використовуються для створення шаблонів
+                пошуку. Наприклад, <code>.</code>, <code>^</code>,
+                <code>$</code>, <code>*</code> та <code>+</code>.
+              </li>
+            </ul>
+            <br />
+            <p class="reg_exp__description">Наприклад:</p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const regex = /cat/;
+
+console.log(regex.test("I have a cat"));
+// true
+
+console.log(regex.test("I have a dog"));
+// false</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Тут <code>cat</code> — звичайна послідовність символів, яку
+              потрібно знайти в рядку.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Символьні класи скороченого запису (Shorthand Character Classes)
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              JavaScript має спеціальні скорочені позначення, які дозволяють
+              знаходити символи певної категорії.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <span>1. \d та \D — цифри та нецифрові символи.</span>
+            </p>
+            <br />
+            <ul class="reg_exp__list m-list">
+              <li>
+                <code>\d</code> — відповідає будь-якій цифрі від
+                <code>0</code> до <code>9</code>.
+              </li>
+              <li>
+                <code>\D</code> — відповідає будь-якому символу, який не є
+                цифрою.
+              </li>
+            </ul>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>const text = "Order number: 12345";
+
+console.log(text.match(/\d/g));
+// ["1", "2", "3", "4", "5"]
+
+console.log(text.match(/\D/g));
+// ["O", "r", "d", "e", "r", " ", "n", "u", "m", "b", "e", "r", ":", " "]</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              <span>2. \w та \W — буквено-цифрові символи.</span>
+            </p>
+            <br />
+            <ul class="reg_exp__list m-list">
+              <li>
+                <code>\w</code> — відповідає латинським літерам
+                <code>A-Z</code>, <code>a-z</code>, цифрам <code>0-9</code> та
+                символу підкреслення <code>_</code>.
+              </li>
+              <li>
+                <code>\W</code> — відповідає будь-якому символу, який не входить
+                до цієї категорії.
+              </li>
+            </ul>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const text = "user_123!";
+
+console.log(text.match(/\w/g));
+// ["u", "s", "e", "r", "_", "1", "2", "3"]
+
+console.log(text.match(/\W/g));
+// ["!"]</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              <span>3. \s та \S — пробільні та непробільні символи.</span>
+            </p>
+            <br />
+            <ul class="reg_exp__list m-list">
+              <li>
+                <code>\s</code> — відповідає пробілам, табуляції, переносу рядка
+                та іншим символам пробілів.
+              </li>
+              <li>
+                <code>\S</code> — відповідає будь-якому символу, який не є
+                пробільним.
+              </li>
+            </ul>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const text = "Hello World";
+
+console.log(text.match(/\s/g));
+// [" "]
+
+console.log(text.match(/\S/g));
+// ["H", "e", "l", "l", "o", "W", "o", "r", "l", "d"]</code></pre>
+            </div>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">Крапка (Dot .)</h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>Крапка (.)</span> — спеціальний символ, який відповідає
+              будь-якому одному символу, крім символів переносу рядка за
+              замовчуванням.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const regex = /c.t/;
+
+console.log(regex.test("cat"));
+// true
+
+console.log(regex.test("cut"));
+// true
+
+console.log(regex.test("c9t"));
+// true
+
+console.log(regex.test("ct")); 
+// false</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              У шаблоні <code>c.t</code> крапка означає, що між літерами
+              <code>c</code> та <code>t</code> повинен бути будь-який один
+              символ.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Набори символів (Character Sets)
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>Character Set (Набір символів)</span> — це конструкція у
+              квадратних дужках <code>[]</code>, яка дозволяє вказати перелік
+              символів, з яких може збігатися один символ у заданій позиції.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Наприклад, <code>[abc]</code> означає, що в цій позиції може бути
+              літера <code>a</code>, <code>b</code> або <code>c</code>.
+            </p>
+            <br />
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>[abc]</code></pre>
+            </div>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const regex = /[abc]at/g;
+
+console.log("cat bat rat".match(regex));
+// ["cat", "bat"]</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              У цьому прикладі регулярний вираз знаходить слова, які починаються
+              з однієї з літер <code>a</code>, <code>b</code> або
+              <code>c</code>, а потім містять <code>at</code>.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Діапазони символів (Character Ranges)
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              Усередині квадратних дужок можна використовувати дефіс
+              <code>-</code>, щоб задати діапазон символів.
+            </p>
+            <br />
+            <p class="reg_exp__description">Наприклад:</p>
+            <ul class="reg_exp__list m-list">
+              <li>
+                <code>[a-z]</code> — малі латинські літери від <code>a</code> до
+                <code>z</code>;
+              </li>
+              <li>
+                <code>[A-Z]</code> — великі латинські літери від
+                <code>A</code> до <code>Z</code>;
+              </li>
+              <li>
+                <code>[0-9]</code> — цифри від <code>0</code> до <code>9</code>;
+              </li>
+              <li><code>[a-zA-Z]</code> — малі та великі латинські літери.</li>
+            </ul>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const text = "Hello 123 World";
+
+console.log(text.match(/[a-z]/g));
+// ["e", "l", "l", "o", "o", "r", "l", "d"]
+
+console.log(text.match(/[0-9]/g));
+// ["1", "2", "3"]</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              <span>Важливо:</span> діапазони <code>[a-z]</code> та
+              <code>[A-Z]</code> охоплюють саме латинські літери. Українські
+              літери не входять до цих діапазонів.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Заперечення набору символів (Negated Character Set)
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>Заперечення набору символів</span> — це конструкція
+              <code>[^...]</code>, яка відповідає будь-якому одному символу, що
+              не входить до зазначеного набору.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Символ <code>^</code> на початку набору в квадратних дужках
+              означає заперечення.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const text = "hello123";
+
+console.log(text.match(/[^0-9]/g));
+// ["h", "e", "l", "l", "o"]</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              У цьому прикладі <code>[^0-9]</code> знаходить усі символи, крім
+              цифр.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <span>Зверни увагу:</span> значення символу
+              <code>^</code> залежить від його розташування. Усередині набору
+              <code>[^abc]</code> він означає заперечення, а поза набором
+              <code>^abc</code> позначає початок рядка.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Таблиця символьних класів
+            </h3>
+            <br />
+            <p class="reg_exp__description f-s-adaptation">
+              У таблиці зібрані основні позначення, які допомагають швидко
+              визначати потрібні категорії символів.
+            </p>
+            <br />
+            <table class="reg_exp__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Позначення</th>
+                  <th>Значення</th>
+                  <th>Приклад</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>.</code></td>
+                  <td>
+                    Будь-який символ, крім переносу рядка за замовчуванням.
+                  </td>
+                  <td><code>/c.t/</code></td>
+                </tr>
+                <tr>
+                  <td><code>\d</code></td>
+                  <td>Будь-яка цифра (0–9).</td>
+                  <td><code>/\d/</code></td>
+                </tr>
+                <tr>
+                  <td><code>\D</code></td>
+                  <td>Будь-який символ, крім цифри.</td>
+                  <td><code>/\D/</code></td>
+                </tr>
+                <tr>
+                  <td><code>\w</code></td>
+                  <td>Латинська літера, цифра або підкреслення.</td>
+                  <td><code>/\w/</code></td>
+                </tr>
+                <tr>
+                  <td><code>\W</code></td>
+                  <td>
+                    Символ, крім латинської літери, цифри та підкреслення.
+                  </td>
+                  <td><code>/\W/</code></td>
+                </tr>
+                <tr>
+                  <td><code>\s</code></td>
+                  <td>Пробільний символ.</td>
+                  <td><code>/\s/</code></td>
+                </tr>
+                <tr>
+                  <td><code>\S</code></td>
+                  <td>Будь-який символ, крім пробільного.</td>
+                  <td><code>/\S/</code></td>
+                </tr>
+                <tr>
+                  <td><code>[abc]</code></td>
+                  <td>Один із зазначених символів.</td>
+                  <td><code>/[abc]/</code></td>
+                </tr>
+                <tr>
+                  <td><code>[a-z]</code></td>
+                  <td>Один символ із заданого діапазону.</td>
+                  <td><code>/[a-z]/</code></td>
+                </tr>
+                <tr>
+                  <td><code>[^abc]</code></td>
+                  <td>Будь-який символ, крім зазначених.</td>
+                  <td><code>/[^abc]/</code></td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="reg_exp__description">
+              <span>Важливо:</span> скорочення <code>\d</code>,
+              <code>\w</code> та <code>\s</code> мають певні правила визначення
+              символів. Наприклад, <code>\w</code> за замовчуванням не охоплює
+              українські літери. Для роботи з Unicode-літерами можна
+              використовувати Unicode-властивості, наприклад
+              <code>\p{L}</code> із флагом <code>u</code>.
+            </p>
+          </div>
+
+          <div class="reg_exp__div border-bottom p15">
+            <h2 class="reg_exp__title m-b15 title-adaptation">
+              4. Квантифікатори (Quantifiers)
+            </h2>
+            <p class="reg_exp__description">
+              <span>Quantifiers (Квантифікатори)</span> — це спеціальні символи
+              або конструкції регулярних виразів, які визначають, скільки разів
+              попередній символ, символьний клас або група повинні повторюватися
+              для відповідності шаблону.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Наприклад, за допомогою квантифікаторів можна вказати, що літера
+              повинна зустрічатися один або декілька разів, цифра — від трьох до
+              п'яти разів, а символ може бути відсутнім.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Основні квантифікатори (Basic Quantifiers)
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>1. * (Zero or More) — нуль або більше повторень.</span>
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Вказує, що попередній символ або група можуть повторюватися
+              будь-яку кількість разів, включно з нулем.
+            </p>
+            <br />
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>pattern*</code></pre>
+            </div>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const regex = /ab*c/;
+
+console.log(regex.test("ac"));
+// true
+
+console.log(regex.test("abc"));
+// true
+
+console.log(regex.test("abbc"));
+// true
+
+console.log(regex.test("abbbc"));
+// true</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              У цьому прикладі <code>b*</code> означає, що між літерами
+              <code>a</code> та <code>c</code> може бути нуль або більше літер
+              <code>b</code>.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <span>2. + (One or More) — один або більше повторень.</span>
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Вказує, що попередній символ або група повинні зустрічатися
+              щонайменше один раз.
+            </p>
+            <br />
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>pattern+</code></pre>
+            </div>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const regex = /ab+c/;
+
+console.log(regex.test("ac"));
+// false
+
+console.log(regex.test("abc"));
+// true
+
+console.log(regex.test("abbc"));
+// true
+
+console.log(regex.test("abbbc"));
+// true</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Тут <code>b+</code> означає, що між <code>a</code> та
+              <code>c</code> повинна бути щонайменше одна літера <code>b</code>.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <span>3. ? (Zero or One) — нуль або одне повторення.</span>
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Вказує, що попередній символ або група можуть бути відсутніми або
+              зустрічатися лише один раз.
+            </p>
+            <br />
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>pattern?</code></pre>
+            </div>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const regex = /colou?r/;
+
+console.log(regex.test("color"));
+// true
+
+console.log(regex.test("colour"));
+// true
+
+console.log(regex.test("colouur"));
+// false</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              У цьому прикладі <code>u?</code> означає, що літера
+              <code>u</code> може бути відсутньою або зустрічатися один раз.
+              Тому шаблон відповідає обом варіантам написання слова.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Кількісні квантифікатори (Specific Quantifiers)
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              За допомогою фігурних дужок <code>{}</code> можна вказати точну
+              кількість повторень або задати діапазон.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <span>1. {n} (Exact Quantity) — точна кількість повторень.</span>
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Вказує, що попередній символ або група повинні повторюватися рівно
+              <code>n</code> разів.
+            </p>
+            <br />
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>pattern{n}</code></pre>
+            </div>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const regex = /\d{4}/;
+
+console.log(regex.test("2026"));
+// true
+
+console.log(regex.test("123"));
+// false
+
+console.log(regex.test("12345"));
+// true</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              У цьому прикладі <code>\d{4}</code> означає чотири цифри поспіль.
+              Зверни увагу: без додаткових позиційних символів шаблон може
+              знайти чотири цифри всередині довшого рядка.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <span>2. {n,} (At Least n) — не менше ніж n повторень.</span>
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Вказує, що попередній символ або група повинні повторюватися
+              щонайменше <code>n</code> разів.
+            </p>
+            <br />
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>pattern{n,}</code></pre>
+            </div>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const regex = /\d{3,}/;
+
+console.log(regex.test("12"));
+// false
+
+console.log(regex.test("123"));
+// true
+
+console.log(regex.test("12345"));
+// true</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Тут <code>\d{3,}</code> означає три або більше цифр поспіль.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <span>3. {n,m} (Range) — діапазон повторень.</span>
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Вказує, що попередній символ або група повинні повторюватися
+              щонайменше <code>n</code> і не більше ніж <code>m</code> разів.
+            </p>
+            <br />
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>pattern{n,m}</code></pre>
+            </div>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const regex = /\d{2,4}/;
+
+console.log(regex.test("1"));
+// false
+
+console.log(regex.test("12"));
+// true
+
+console.log(regex.test("123"));
+// true
+
+console.log(regex.test("1234"));
+// true
+
+console.log(regex.test("12345"));
+// true</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              У цьому прикладі <code>\d{2,4}</code> шукає від двох до чотирьох
+              цифр поспіль. Рядок із п'ятьма цифрами також повертає
+              <code>true</code>, оскільки регулярний вираз може знайти
+              відповідність усередині довшого рядка.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Щоб перевірити, чи весь рядок містить виключно від двох до
+              чотирьох цифр, потрібно додати позиційні символи <code>^</code> та
+              <code>$</code>:
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const regex = /^\d{2,4}$/;
+
+console.log(regex.test("123"));
+// true
+
+console.log(regex.test("12345"));
+// false</code></pre>
+            </div>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Жадібні та ліниві квантифікатори (Greedy and Lazy Quantifiers)
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              За замовчуванням квантифікатори працюють у жадібному режимі. Це
+              означає, що вони намагаються захопити якомога більше символів,
+              зберігаючи можливість знайти відповідність усьому шаблону.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <span>Greedy Quantifiers (Жадібні квантифікатори)</span> —
+              намагаються знайти найдовшу можливу відповідність.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <span>Lazy Quantifiers (Ліниві квантифікатори)</span> —
+              намагаються знайти найкоротшу можливу відповідність, додаючи
+              символи лише за необхідності.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Щоб перетворити жадібний квантифікатор на лінивий, після нього
+              додають символ <code>?</code>.
+            </p>
+            <br />
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>*?   +?   ??   {n,m}?</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Розглянемо приклад із HTML-тегами:
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const text = "&lt;b&gt;Hello&lt;/b&gt; and &lt;b&gt;World&lt;/b&gt;";
+
+// Жадібний пошук
+console.log(text.match(/&lt;.*&gt;/)[0]);
+// "&lt;b&gt;Hello&lt;/b&gt; and &lt;b&gt;World&lt;/b&gt;"
+
+// Лінивий пошук
+console.log(text.match(/&lt;.*?&gt;/)[0]);
+// "&lt;b&gt;"</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ul class="reg_exp__list m-list">
+              <li>
+                <code>.*</code> — жадібний квантифікатор, який захоплює якомога
+                більше символів до останнього можливого символу
+                <code>&gt;</code>.
+              </li>
+              <li>
+                <code>.*?</code> — лінивий квантифікатор, який зупиняється на
+                першому можливому символі <code>&gt;</code>.
+              </li>
+            </ul>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk f-s-adaptation">
+              Узагальнююча таблиця квантифікаторів
+            </h3>
+            <br />
+            <table class="reg_exp__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Позначення</th>
+                  <th>Назва</th>
+                  <th>Значення</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>*</code></td>
+                  <td>Zero or More</td>
+                  <td>Нуль або більше повторень.</td>
+                </tr>
+                <tr>
+                  <td><code>+</code></td>
+                  <td>One or More</td>
+                  <td>Один або більше повторень.</td>
+                </tr>
+                <tr>
+                  <td><code>?</code></td>
+                  <td>Zero or One</td>
+                  <td>Нуль або одне повторення.</td>
+                </tr>
+                <tr>
+                  <td><code>{n}</code></td>
+                  <td>Exact Quantity</td>
+                  <td>Рівно n повторень.</td>
+                </tr>
+                <tr>
+                  <td><code>{n,}</code></td>
+                  <td>At Least n</td>
+                  <td>Не менше ніж n повторень.</td>
+                </tr>
+                <tr>
+                  <td><code>{n,m}</code></td>
+                  <td>Range</td>
+                  <td>Від n до m повторень.</td>
+                </tr>
+                <tr>
+                  <td><code>*?</code></td>
+                  <td>Lazy Zero or More</td>
+                  <td>Найкоротша можлива відповідність.</td>
+                </tr>
+                <tr>
+                  <td><code>+?</code></td>
+                  <td>Lazy One or More</td>
+                  <td>
+                    Найкоротша відповідність із мінімум одним повторенням.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>??</code></td>
+                  <td>Lazy Zero or One</td>
+                  <td>Надає перевагу нульовій кількості повторень.</td>
+                </tr>
+                <tr>
+                  <td><code>{n,m}?</code></td>
+                  <td>Lazy Range</td>
+                  <td>
+                    Найменша можлива кількість повторень у заданому діапазоні.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="reg_exp__description">
+              <span>Важливо:</span> квантифікатор завжди застосовується до
+              безпосередньо попереднього символу, символьного класу або групи.
+              Щоб застосувати його до цілої послідовності символів, потрібно
+              об'єднати їх у групу за допомогою круглих дужок <code>()</code>.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const regex = /(ab)+/;
+
+console.log(regex.test("ab"));
+// true
+
+console.log(regex.test("abab"));
+// true
+
+console.log(regex.test("ababab"));
+// true</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Тут <code>(ab)+</code> означає, що вся послідовність
+              <code>ab</code> повинна повторюватися один або більше разів.
+            </p>
+          </div>
+
+          <div class="reg_exp__div border-bottom p15">
+            <h2 class="reg_exp__title m-b15 title-adaptation">
+              5. Позиційні символи (Anchors and Boundaries)
+            </h2>
+            <p class="reg_exp__description">
+              <span>Anchors and Boundaries (Позиційні символи)</span> —
+              спеціальні конструкції регулярних виразів, які перевіряють певну
+              позицію в рядку: його початок, кінець або межу слова.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Вони не захоплюють символи в результат збігу, а лише перевіряють,
+              чи відповідає позиція заданій умові. Тому їх називають перевірками
+              нульової ширини (Zero-width Assertions).
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Символи початку та кінця рядка (^ та $)
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              Символи <b>^</b> та <b>$</b> використовуються для перевірки
+              початку й кінця рядка. Вони особливо корисні, коли потрібно
+              перевірити весь рядок, а не просто знайти частину тексту.
+            </p>
+            <br />
+            <p><b>Символ ^ — початок рядка</b></p>
+            <br />
+            <p class="reg_exp__description">
+              Перевіряє, чи розташований збіг на початку рядка.
+            </p>
+            <br />
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>/^Hello/</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Такий вираз знайде <b>Hello</b>, тільки якщо слово стоїть на
+              початку рядка.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const text = "Hello, world!";
+
+console.log(/^Hello/.test(text));
+// true
+
+console.log(/^world/.test(text));
+// false</code></pre>
+            </div>
+            <br />
+            <p><b>Символ $ — кінець рядка</b></p>
+            <br />
+            <p class="reg_exp__description">
+              Перевіряє, чи розташований збіг наприкінці рядка.
+            </p>
+            <br />
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>/world$/</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Такий вираз знайде <b>world</b>, тільки якщо слово стоїть у кінці
+              рядка.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const text = "Hello, world";
+
+console.log(/world$/.test(text));
+// true
+
+console.log(/Hello$/.test(text));
+// false</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              За замовчуванням <b>^</b> і <b>$</b> перевіряють початок і кінець
+              усього рядка. Якщо додати прапорець <b>m</b> (Multiline), вони
+              також перевірятимуть початок і кінець кожного окремого рядка.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const text = "Hello\nWorld";
+
+console.log(/^World/.test(text));
+// false
+
+console.log(/^World/m.test(text));
+// true</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              У JavaScript символ <b>$</b> також може відповідати позиції перед
+              кінцевим символом переносу рядка, навіть без прапорця <b>m</b>.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">Межа слова (\\b)</h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>Word Boundary (Межа слова)</span> — позиція між символом
+              слова та символом, який не належить до слова, або між символом
+              слова й початком чи кінцем рядка.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Для визначення межі слова JavaScript використовує правило,
+              пов'язане із символьним класом <b>\\w</b>: латинські літери, цифри
+              та символ підкреслення <b>_</b>.
+            </p>
+            <br />
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>/\\bcat\\b/</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Цей вираз шукає слово <b>cat</b> як окреме слово, а не як частину
+              іншого слова.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const text = "cat, catalog, educate";
+
+console.log(text.match(/\\bcat\\b/g));
+// ["cat"]</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              У цьому прикладі збігом буде лише окреме слово <b>cat</b>. У
+              словах <b>catalog</b> та <b>educate</b> межі слова в потрібних
+              позиціях немає.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Відсутність межі слова (\\B)
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>Non-word Boundary (Позиція без межі слова)</span> — позиція,
+              яка не є межею слова. Тобто з обох боків від неї розташовані
+              символи слова або символи, що не належать до слова.
+            </p>
+            <br />
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>/\\Bcat/</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Цей вираз знайде <b>cat</b>, якщо перед ним немає межі слова,
+              наприклад коли перед ним стоїть інша літера.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const text = "cat, bobcat, catalog";
+
+console.log(text.match(/\\Bcat/g));
+// ["cat"]</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Збіг буде знайдений у слові <b>bobcat</b>, оскільки перед
+              <b>cat</b> стоїть літера <b>b</b>, і між ними немає межі слова.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Використання позиційних символів для перевірки всього рядка
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              Якщо регулярний вираз не містить позиційних символів, він може
+              знайти відповідність навіть усередині довшого тексту. Щоб
+              перевірити весь рядок, часто використовують комбінацію <b>^</b> та
+              <b>$</b>.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const regex = /^\\d{4}$/;
+
+console.log(regex.test("1234"));
+// true
+
+console.log(regex.test("12345"));
+// false
+
+console.log(regex.test("12a4")); 
+// false
+
+console.log(regex.test(" 1234"));
+// false</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              У цьому прикладі вираз перевіряє, чи весь рядок складається рівно
+              з чотирьох цифр. Символи <b>^</b> та <b>$</b> не дозволяють знайти
+              лише частину довшого рядка.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Таблиця позиційних символів
+            </h3>
+            <br />
+            <table class="reg_exp__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Символ</th>
+                  <th>Назва</th>
+                  <th>Призначення</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>^</code></td>
+                  <td>Start of String</td>
+                  <td>Початок рядка.</td>
+                </tr>
+                <tr>
+                  <td><code>$</code></td>
+                  <td>End of String</td>
+                  <td>Кінець рядка.</td>
+                </tr>
+                <tr>
+                  <td><code>\\b</code></td>
+                  <td>Word Boundary</td>
+                  <td>Межа слова.</td>
+                </tr>
+                <tr>
+                  <td><code>\\B</code></td>
+                  <td>Non-word Boundary</td>
+                  <td>Позиція без межі слова.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="reg_exp__div border-bottom p15">
+            <h2 class="reg_exp__title m-b15 title-adaptation">
+              6. Групи та альтернативи (Groups and Alternation)
+            </h2>
+            <p class="reg_exp__description">
+              <span>Groups and Alternation (Групи та альтернативи)</span> —
+              механізми регулярних виразів, які дозволяють об'єднувати частини
+              шаблону, виділяти окремі фрагменти збігу та визначати
+              альтернативні варіанти пошуку.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">Групи (Groups)</h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>Group (Група)</span> — частина регулярного виразу, об'єднана
+              круглими дужками <b>()</b>. Групи дозволяють працювати з кількома
+              символами як з єдиним цілим, застосовувати до них квантифікатори
+              та отримувати знайдені фрагменти окремо.
+            </p>
+            <br />
+            <p><b>Захоплювальні групи (Capturing Groups)</b></p>
+            <br />
+            <p class="reg_exp__description">
+              Звичайні круглі дужки створюють захоплювальну групу. Вона не лише
+              об'єднує частину шаблону, а й зберігає знайдений фрагмент, щоб до
+              нього можна було звернутися окремо.
+            </p>
+            <br />
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>/(\\d{2})-(\\d{2})-(\\d{4})/</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              У цьому прикладі створено три групи: день, місяць і рік.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const date = "15-12-2026";
+const result = date.match(/(\\d{2})-(\\d{2})-(\\d{4})/);
+
+console.log(result[0]);
+// "15-12-2026"
+
+console.log(result[1]);
+// "15"
+
+console.log(result[2]);
+// "12"
+
+console.log(result[3]);
+// "2026"</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Результат <b>match()</b> містить повний збіг у елементі з індексом
+              <b>0</b>, а окремі захоплювальні групи — в елементах з індексами
+              <b>1</b>, <b>2</b>, <b>3</b> тощо.
+            </p>
+            <br />
+            <p><b>Незахоплювальні групи (Non-capturing Groups)</b></p>
+            <br />
+            <p class="reg_exp__description">
+              <span>Non-capturing Group (Незахоплювальна група)</span> — група,
+              яка об'єднує частини регулярного виразу, але не зберігає знайдений
+              фрагмент як окрему групу.
+            </p>
+            <br />
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>/(?:\\d{2})-(\\d{4})/</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Для створення такої групи використовується конструкція
+              <b>(?:...)</b>. Вона корисна, коли потрібно згрупувати частину
+              шаблону, але не потрібно отримувати її окремо в результаті.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const text = "15-2026";
+const result = text.match(/(?:\\d{2})-(\\d{4})/);
+
+console.log(result[0]);
+// "15-2026"
+
+console.log(result[1]);
+// "2026"</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Перші дві цифри входять до повного збігу, але не створюють окремої
+              захоплювальної групи. Тому індекс <b>1</b> містить лише рік.
+            </p>
+            <br />
+            <p><b>Іменовані групи (Named Capturing Groups)</b></p>
+            <br />
+            <p class="reg_exp__description">
+              <span>Named Capturing Group (Іменована захоплювальна група)</span>
+              — група, якій присвоюється власне ім'я. Це дозволяє звертатися до
+              знайденого фрагмента за назвою, а не за числовим індексом.
+            </p>
+            <br />
+            <div class="reg_exp__code-box fig-nectar f-s-adaptation">
+              <pre><code>/(?&lt;day&gt;\\d{2})-(?&lt;month&gt;\\d{2})-(?&lt;year&gt;\\d{4})/</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Для створення іменованої групи використовується синтаксис
+              <b>(?&lt;name&gt;...)</b>, де <b>name</b> — назва групи.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>const date = "15-12-2026";
+const result = date.match(/(?&lt;day&gt;\\d{2})-(?&lt;month&gt;\\d{2})-(?&lt;year&gt;\\d{4})/);
+
+console.log(result.groups.day);
+// "15"
+
+console.log(result.groups.month);
+// "12"
+
+console.log(result.groups.year);
+// "2026"</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Усі іменовані групи доступні через властивість
+              <b>groups</b> результату методу <b>match()</b>.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Зворотні посилання (Backreferences)
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>Backreference (Зворотне посилання)</span> — конструкція, яка
+              дозволяє повторно звернутися до тексту, знайденого раніше
+              захоплювальною групою.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Для звернення до груп використовують <b>\\1</b>, <b>\\2</b> тощо —
+              відповідно до порядкового номера групи. Для іменованих груп можна
+              використовувати <b>\\k&lt;name&gt;</b>.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>// Пошук двох однакових слів поруч
+const regex = /\\b(\\w+)\\s+\\1\\b/;
+
+console.log(regex.test("hello hello"));
+// true
+console.log(regex.test("hello world"));
+// false</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Група <b>(\\w+)</b> знаходить перше слово, а <b>\\1</b> перевіряє,
+              чи повторюється саме це слово після пробільних символів. Зворотне
+              посилання не шукає будь-яке інше слово — воно вимагає повторення
+              того самого тексту.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Альтернативи (Alternation)
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>Alternation (Альтернатива)</span> — можливість задати кілька
+              варіантів, будь-який з яких може відповідати шаблону. Для цього
+              використовується вертикальна риска <b>|</b>, яка працює як логічне
+              «АБО» (OR).
+            </p>
+            <br />
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>/cat|dog/</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Такий вираз шукає або слово <b>cat</b>, або слово <b>dog</b>.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const text = "I have a dog";
+
+console.log(/cat|dog/.test(text));
+// true
+
+console.log(text.match(/cat|dog/));
+// ["dog"]</code></pre>
+            </div>
+            <br />
+            <p><b>Групування альтернатив</b></p>
+            <br />
+            <p class="reg_exp__description">
+              Круглі дужки дозволяють обмежити дію альтернативи певною частиною
+              шаблону. Без групування символ <b>|</b> розділяє альтернативи на
+              рівні всього регулярного виразу.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>// Без групування
+const regex1 = /cat|dog food/;
+
+// З групуванням
+const regex2 = /(cat|dog) food/;
+
+console.log(regex1.test("cat"));
+// true
+
+console.log(regex2.test("cat food"));
+// true
+
+console.log(regex2.test("dog food"));
+// true</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              У першому виразі альтернативами є <b>cat</b> та <b>dog food</b>. У
+              другому спочатку вибирається <b>cat</b> або <b>dog</b>, після чого
+              обов'язково має йти <b>food</b>.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Застосування квантифікаторів до груп
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              Групи можна використовувати разом із квантифікаторами, щоб
+              повторювати цілу послідовність символів або альтернативу.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const regex = /(ab)+/;
+
+console.log(regex.test("ab"));
+// true
+
+console.log(regex.test("abab"));
+// true
+
+console.log(regex.test("ababab"));
+// true
+
+console.log(regex.test("ac"));
+// false</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Квантифікатор <b>+</b> застосовується до всієї групи <b>(ab)</b>,
+              тому послідовність <b>ab</b> має повторюватися один або більше
+              разів.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Таблиця груп та альтернатив
+            </h3>
+            <br />
+            <table class="reg_exp__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Конструкція</th>
+                  <th>Назва</th>
+                  <th>Призначення</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>(...)</code></td>
+                  <td>Capturing Group</td>
+                  <td>Групує частину шаблону та зберігає збіг.</td>
+                </tr>
+                <tr>
+                  <td><code>(?:...)</code></td>
+                  <td>Non-capturing Group</td>
+                  <td>Групує частину шаблону без збереження окремого збігу.</td>
+                </tr>
+                <tr>
+                  <td><code>(?&lt;name&gt;...)</code></td>
+                  <td>Named Capturing Group</td>
+                  <td>Створює групу з іменем.</td>
+                </tr>
+                <tr>
+                  <td><code>\\1</code>, <code>\\2</code></td>
+                  <td>Backreference</td>
+                  <td>
+                    Посилається на попередню захоплювальну групу за номером.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>\\k&lt;name&gt;</code></td>
+                  <td>Named Backreference</td>
+                  <td>Посилається на іменовану групу.</td>
+                </tr>
+                <tr>
+                  <td><code>|</code></td>
+                  <td>Alternation</td>
+                  <td>Дозволяє вибрати один із кількох варіантів.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="reg_exp__div border-bottom p15">
+            <h2 class="reg_exp__title m-b15 title-adaptation">
+              7. Перевірки без захоплення (Lookahead and Lookbehind)
+            </h2>
+            <p class="reg_exp__description">
+              <span>Lookahead and Lookbehind (Перевірки без захоплення)</span> —
+              це спеціальні конструкції регулярних виразів, які дозволяють
+              перевіряти наявність або відсутність певних символів чи
+              послідовностей поруч із потрібним збігом, не включаючи їх до
+              результату.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              Простіше кажучи, вони дозволяють знайти текст за певної умови:
+              перевірити, що знаходиться перед ним або після нього, але не
+              захоплювати перевірені символи.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Позитивний перегляд уперед (Positive Lookahead)
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>Positive Lookahead</span> — перевіряє, що після поточної
+              позиції знаходиться вказаний шаблон. Перевірені символи не
+              включаються до збігу.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>pattern(?=lookahead)</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              <span>Приклад:</span> знайдемо числа, після яких стоїть символ
+              <code>€</code>.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const text = "100€, 200$, 300€";
+
+const regex = /\d+(?=€)/g;
+
+console.log(text.match(regex));
+
+// ["100", "300"]</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              <span>Пояснення:</span> <code>\d+</code> знаходить цифри, а
+              <code>(?=€)</code> перевіряє, чи стоїть після них символ
+              <code>€</code>. Сам символ валюти до результату не потрапляє.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Негативний перегляд уперед (Negative Lookahead)
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>Negative Lookahead</span> — перевіряє, що після поточної
+              позиції НЕ знаходиться вказаний шаблон. Перевірені символи не
+              включаються до збігу.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>pattern(?!lookahead)</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              <span>Приклад:</span> знайдемо числа, після яких не стоїть символ
+              <code>€</code>. Для цього заборонимо регулярному виразу зупинятися
+              перед цифрою, за якою йде цей символ.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const text = "100€, 200$, 300€";
+
+const regex = /\d+(?!\d|€)/g;
+
+console.log(text.match(regex));
+
+// ["200"]</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              <span>Пояснення:</span> <code>\d+</code> знаходить послідовність
+              цифр, а <code>(?!\d|€)</code> перевіряє, що після неї немає ані
+              наступної цифри, ані символу <code>€</code>. Тому до результату
+              потрапляє лише число <code>200</code>.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Позитивний перегляд назад (Positive Lookbehind)
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>Positive Lookbehind</span> — перевіряє, що перед поточною
+              позицією знаходиться вказаний шаблон. Перевірені символи не
+              включаються до збігу.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>(?&lt;=lookbehind)pattern</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              <span>Приклад:</span> знайдемо числа, перед якими стоїть символ
+              <code>$</code>.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const text = "Price: $100, €200, $300";
+
+const regex = /(?&lt;=\$)\d+/g;
+
+console.log(text.match(regex));
+
+// ["100", "300"]</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              <span>Пояснення:</span> <code>(?&lt;=\$)</code> перевіряє, чи
+              знаходиться перед числом символ <code>$</code>, а
+              <code>\d+</code> знаходить саме число. Символ долара не
+              включається до результату.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Негативний перегляд назад (Negative Lookbehind)
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>Negative Lookbehind</span> — перевіряє, що перед поточною
+              позицією НЕ знаходиться вказаний шаблон. Перевірені символи не
+              включаються до збігу.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>(?&lt;!lookbehind)pattern</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              <span>Приклад:</span> знайдемо числа, перед якими не стоїть символ
+              <code>$</code>.
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const text = "Price: $100, €200, $300";
+
+const regex = /(?&lt;!\$)\d+/g;
+
+console.log(text.match(regex));
+
+// ["200"]</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              <span>Пояснення:</span> <code>(?&lt;!\$)</code> перевіряє, що
+              перед числом немає символу <code>$</code>, а
+              <code>\d+</code> знаходить число. Тому до результату потрапляє
+              лише <code>200</code>.
+            </p>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Порівняння Lookahead і Lookbehind
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              Усі чотири конструкції працюють за схожим принципом, але
+              відрізняються напрямком перевірки та умовою:
+            </p>
+            <br />
+            <table class="reg_exp__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Конструкція</th>
+                  <th>Що перевіряє</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>(?=...)</code></td>
+                  <td>Перевіряє наявність шаблону після збігу.</td>
+                </tr>
+                <tr>
+                  <td><code>(?!...)</code></td>
+                  <td>Перевіряє відсутність шаблону після збігу.</td>
+                </tr>
+                <tr>
+                  <td><code>(?&lt;=...)</code></td>
+                  <td>Перевіряє наявність шаблону перед збігом.</td>
+                </tr>
+                <tr>
+                  <td><code>(?&lt;!...)</code></td>
+                  <td>Перевіряє відсутність шаблону перед збігом.</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="reg_exp__description">
+              <span>Важливо:</span> Lookahead і Lookbehind називають перевірками
+              без захоплення (zero-width assertions), оскільки вони перевіряють
+              умову, але не споживають символи рядка та не включають їх до
+              знайденого збігу.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              У JavaScript Lookbehind підтримується сучасними браузерами та
+              середовищами виконання. Для складних шаблонів також варто
+              враховувати, що регулярні вирази можуть повертати часткові збіги,
+              якщо шаблон не обмежений належним чином.
+            </p>
+          </div>
+
+          <div class="reg_exp__div border-bottom p15">
+            <h2 class="reg_exp__title m-b15 title-adaptation">
+              8. Методи роботи з регулярними виразами (Regular Expression
+              Methods)
+            </h2>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">Метод test()</h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>test()</span> — метод об'єкта RegExp, який перевіряє, чи є в
+              рядку збіг із заданим регулярним виразом. Повертає булеве
+              значення: <code>true</code>, якщо збіг знайдено, або
+              <code>false</code>, якщо збігів немає.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>regexp.test(string);</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description"><b>Приклад:</b></p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const pattern = /javascript/i;
+
+console.log(pattern.test("I am learning JavaScript"));
+// true
+
+console.log(pattern.test("I am learning HTML"));
+// false</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Прапорець <code>i</code> робить пошук нечутливим до регістру. Якщо
+              регулярний вираз має прапорець <code>g</code> або <code>y</code>,
+              метод може змінювати властивість <code>lastIndex</code>, тому
+              повторні виклики іноді повертають різні результати.
+            </p>
+            <br />
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">Метод exec()</h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>exec()</span> — метод об'єкта RegExp, який шукає збіг у
+              рядку та повертає масив із результатом пошуку. Якщо збігів немає,
+              повертає <code>null</code>. На відміну від <code>test()</code>,
+              дозволяє отримати знайдений текст, його позицію та захоплені
+              групи.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>regexp.exec(string);</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description"><b>Приклад:</b></p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const pattern = /JavaScript/;
+const result = pattern.exec("I am learning JavaScript");
+
+console.log(result[0]);
+// "JavaScript"
+
+console.log(result.index);
+// 14
+
+console.log(result.input);
+// "I am learning JavaScript"</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Якщо регулярний вираз має прапорець <code>g</code> або
+              <code>y</code>, метод використовує та змінює
+              <code>lastIndex</code>. Це дозволяє знаходити наступні збіги під
+              час повторних викликів.
+            </p>
+            <br />
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">Метод match()</h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>match()</span> — метод рядків, який шукає збіги з регулярним
+              виразом і повертає масив результатів або <code>null</code>, якщо
+              збігів немає. Поведінка методу залежить від наявності прапорця
+              <code>g</code>.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>string.match(regexp);</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description"><b>Приклад без прапорця g:</b></p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const text = "I know HTML and JavaScript";
+const result = text.match(/JavaScript/);
+
+console.log(result[0]);
+// "JavaScript"
+
+console.log(result.index);
+// 15</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Без прапорця <code>g</code> повертається перший збіг разом із
+              додатковою інформацією, зокрема позицією та захопленими групами.
+            </p>
+            <br />
+            <p class="reg_exp__description"><b>Приклад із прапорцем g:</b></p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const text = "cat, dog, cat, bird";
+const result = text.match(/cat/g);
+
+console.log(result);
+// ["cat", "cat"]</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              З прапорцем <code>g</code> метод повертає масив усіх знайдених
+              збігів, але без додаткової інформації про їхні позиції та групи.
+            </p>
+            <br />
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">Метод matchAll()</h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>matchAll()</span> — метод рядків, який знаходить усі збіги з
+              регулярним виразом і повертає ітератор із результатами. На відміну
+              від <code>match()</code> із прапорцем <code>g</code>, дозволяє
+              отримати інформацію про кожен збіг, зокрема його позицію та
+              захоплені групи.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>string.matchAll(regexp);</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description"><b>Приклад:</b></p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const text = "cat, dog, cat";
+const results = text.matchAll(/cat/g);
+
+for (const match of results) {
+  console.log(match[0]);
+  // "cat"
+  console.log(match.index);
+  // позиція збігу
+}</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Метод обов'язково потребує регулярного виразу з прапорцем
+              <code>g</code>. Результат є ітератором, тому для перебору збігів
+              можна використовувати цикл <code>for...of</code> або перетворити
+              його на масив за допомогою <code>Array.from()</code>.
+            </p>
+            <br />
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">Метод search()</h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>search()</span> — метод рядків, який шукає перший збіг із
+              регулярним виразом і повертає його індекс у рядку. Якщо збігів
+              немає, повертає <code>-1</code>.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>string.search(regexp);</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description"><b>Приклад:</b></p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const text = "I am learning JavaScript";
+
+console.log(text.search(/JavaScript/));
+// 14
+
+console.log(text.search(/Python/));
+// -1</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Метод повертає позицію першого збігу та не повертає сам знайдений
+              текст. Прапорець <code>g</code> не змушує його шукати всі збіги.
+            </p>
+            <br />
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">Метод replace()</h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>replace()</span> — метод рядків, який знаходить збіг із
+              регулярним виразом і замінює його заданим значенням. За
+              замовчуванням замінює лише перший знайдений збіг, а з прапорцем
+              <code>g</code> — усі збіги.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>string.replace(regexp, replacement);</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description"><b>Параметри:</b></p>
+            <ul class="reg_exp__list m-list">
+              <li><code>regexp</code> — регулярний вираз для пошуку.</li>
+              <li>
+                <code>replacement</code> — текст або функція, результат якої
+                буде використано для заміни.
+              </li>
+            </ul>
+            <br />
+            <p class="reg_exp__description"><b>Приклад:</b></p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const text = "cat, dog, cat";
+
+console.log(text.replace(/cat/, "fox"));
+// "fox, dog, cat"
+
+console.log(text.replace(/cat/g, "fox"));
+// "fox, dog, fox"</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Метод не змінює початковий рядок, а повертає новий рядок із
+              результатом заміни.
+            </p>
+            <br />
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">Метод replaceAll()</h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>replaceAll()</span> — метод рядків, який замінює всі збіги
+              із заданим шаблоном. На відміну від <code>replace()</code>, не
+              потребує прапорця <code>g</code>, якщо використовується рядок як
+              шаблон. Якщо передається регулярний вираз, він обов'язково повинен
+              мати прапорець <code>g</code>.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>string.replaceAll(regexp, replacement);</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description"><b>Приклад:</b></p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const text = "cat, dog, cat";
+
+console.log(text.replaceAll("cat", "fox"));
+// "fox, dog, fox"
+
+console.log(text.replaceAll(/cat/g, "fox"));
+// "fox, dog, fox"</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Як і <code>replace()</code>, цей метод повертає новий рядок, не
+              змінюючи початковий.
+            </p>
+            <br />
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">Метод split()</h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>split()</span> — метод рядків, який розділяє рядок на
+              частини за заданим роздільником і повертає масив отриманих
+              елементів. Як роздільник можна використовувати регулярний вираз.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>string.split(regexp, limit);</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description"><b>Параметри:</b></p>
+            <ul class="reg_exp__list m-list">
+              <li>
+                <code>regexp</code> — регулярний вираз, за яким потрібно
+                розділити рядок.
+              </li>
+              <li>
+                <code>limit</code> — необов'язкове обмеження кількості елементів
+                у результаті.
+              </li>
+            </ul>
+            <br />
+            <p class="reg_exp__description"><b>Приклад:</b></p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const text = "HTML, CSS; JavaScript Python";
+
+const result = text.split(/[,;\s]+/);
+
+console.log(result);
+// ["HTML", "CSS", "JavaScript", "Python"]</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Регулярний вираз <code>/[,;\s]+/</code> знаходить одну або
+              декілька ком, крапок з комою чи пробільних символів. За цими
+              роздільниками рядок розбивається на окремі елементи.
+            </p>
+          </div>
+
+          <div class="reg_exp__div border-bottom p15">
+            <h2 class="reg_exp__title m-b15 title-adaptation">
+              9. Екранування символів (Escaping Special Characters)
+            </h2>
+            <p class="reg_exp__description">
+              <span>Спеціальні символи (Special Characters)</span> — символи,
+              які мають особливе значення в регулярних виразах і
+              використовуються для створення шаблонів пошуку. Якщо потрібно
+              знайти такий символ як звичайний текст, його необхідно екранувати.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <b>Основні спеціальні символи:</b>
+            </p>
+            <br />
+            <table class="reg_exp__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Символ</th>
+                  <th>Призначення</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>.</code></td>
+                  <td>
+                    Будь-який символ, крім роздільників рядків за замовчуванням.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>^</code></td>
+                  <td>Початок рядка або введення.</td>
+                </tr>
+                <tr>
+                  <td><code>$</code></td>
+                  <td>Кінець рядка або введення.</td>
+                </tr>
+                <tr>
+                  <td><code>*</code></td>
+                  <td>Нуль або більше повторень попереднього елемента.</td>
+                </tr>
+                <tr>
+                  <td><code>+</code></td>
+                  <td>Одне або більше повторень попереднього елемента.</td>
+                </tr>
+                <tr>
+                  <td><code>?</code></td>
+                  <td>Нуль або одне повторення попереднього елемента.</td>
+                </tr>
+                <tr>
+                  <td><code>{}</code></td>
+                  <td>Визначення кількості повторень.</td>
+                </tr>
+                <tr>
+                  <td><code>[]</code></td>
+                  <td>Набір символів.</td>
+                </tr>
+                <tr>
+                  <td><code>()</code></td>
+                  <td>Групування частин регулярного виразу.</td>
+                </tr>
+                <tr>
+                  <td><code>|</code></td>
+                  <td>Альтернатива (логічне «або»).</td>
+                </tr>
+                <tr>
+                  <td><code>\</code></td>
+                  <td>
+                    Екранування символів і позначення спеціальних
+                    послідовностей.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Екранування за допомогою зворотної скісної риски (\)
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>Екранування (Escaping)</span> — спосіб перетворення
+              спеціального символу на звичайний за допомогою зворотної скісної
+              риски <code>\</code>. Це дозволяє шукати символи на кшталт крапки,
+              дужок або знака питання як звичайний текст.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>/\символ/</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description"><b>Приклад:</b></p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const text = "Ціна товару — 25.99$";
+
+console.log(text.match(/\./));
+// ["."]
+ 
+console.log(text.match(/\$/));
+// ["$"]</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              У прикладі <code>\.</code> шукає саме крапку, а не будь-який
+              символ. Аналогічно <code>\$</code> шукає знак долара як звичайний
+              символ.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <b>Приклади екранованих символів:</b>
+            </p>
+            <ul class="reg_exp__list m-list">
+              <li><code>\.</code> — крапка.</li>
+              <li><code>\*</code> — зірочка.</li>
+              <li><code>\+</code> — знак плюса.</li>
+              <li><code>\?</code> — знак питання.</li>
+              <li><code>\(</code> і <code>\)</code> — круглі дужки.</li>
+              <li><code>\[</code> і <code>\]</code> — квадратні дужки.</li>
+              <li><code>\\</code> — зворотна скісна риска.</li>
+            </ul>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">Метод RegExp.escape()</h3>
+            <br />
+            <p class="reg_exp__description">
+              <span>RegExp.escape()</span> — статичний метод, який автоматично
+              екранує спеціальні символи в рядку, щоб його можна було безпечно
+              використовувати як буквальну частину регулярного виразу.
+            </p>
+            <br />
+            <span>Синтаксис:</span>
+            <div class="reg_exp__code-box fig-nectar">
+              <pre><code>RegExp.escape(string);</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description"><b>Параметр:</b></p>
+            <ul class="reg_exp__list m-list">
+              <li>
+                <code>string</code> — текст, спеціальні символи якого потрібно
+                екранувати.
+              </li>
+            </ul>
+            <br />
+            <p class="reg_exp__description"><b>Приклад:</b></p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const userInput = "price: 25.99$";
+const escapedInput = RegExp.escape(userInput);
+
+const pattern = new RegExp(escapedInput);
+
+console.log(pattern.test("The price: 25.99$"));
+// true
+
+console.log(pattern.test("The price: 25x99$"));
+// false</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Метод екранує спеціальні символи в тексті користувача, тому
+              регулярний вираз шукає саме введений текст, а не сприймає його
+              частини як синтаксис регулярного виразу.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <b>Важливо:</b> <code>RegExp.escape()</code> призначений для
+              екранування буквального тексту, який додається до регулярного
+              виразу. Він підтримується в сучасних браузерах, але в старіших
+              середовищах може бути недоступним.
+            </p>
+          </div>
+
+          <div class="reg_exp__div p15">
+            <h2 class="reg_exp__title m-b15 title-adaptation">
+              10. Практичне використання регулярних виразів (Practical Use
+              Cases)
+            </h2>
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Пошук і перевірка тексту
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              Регулярні вирази дозволяють знаходити в тексті певні слова,
+              символи, числа або послідовності символів. Також їх можна
+              використовувати для перевірки, чи відповідає рядок заданому
+              формату.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <b>Приклад пошуку чисел у тексті:</b>
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const text = "У мене є 2 книги та 15 зошитів";
+
+const numbers = text.match(/\d+/g);
+
+console.log(numbers); // ["2", "15"]</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Шаблон <code>\d+</code> знаходить одну або більше цифр поспіль.
+            </p>
+            <br />
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">Перевірка email</h3>
+            <br />
+            <p class="reg_exp__description">
+              Регулярні вирази можна використовувати для базової перевірки
+              формату електронної пошти. Вони допомагають переконатися, що
+              адреса містить необхідні частини: ім'я користувача, символ
+              <code>@</code> та домен.
+            </p>
+            <br />
+            <p class="reg_exp__description"><b>Приклад:</b></p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+console.log(emailPattern.test("user@example.com"));
+// true
+
+console.log(emailPattern.test("userexample.com")); 
+// false
+
+console.log(emailPattern.test("user@"));
+// false</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Цей шаблон перевіряє базову структуру адреси, але не гарантує, що
+              електронна пошта існує або може отримувати листи.
+            </p>
+            <br />
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Перевірка номера телефону
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              Регулярні вирази дозволяють перевіряти, чи відповідає номер
+              телефону визначеному формату. Конкретний шаблон залежить від
+              країни та правил запису номера.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <b
+                >Приклад перевірки українського номера у форматі
+                +380XXXXXXXXX:</b
+              >
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const phonePattern = /^\+380\d{9}$/;
+
+console.log(phonePattern.test("+380501234567"));
+// true
+
+console.log(phonePattern.test("0501234567"));
+// false
+
+console.log(phonePattern.test("+38050123"));
+// false</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Шаблон <code>\+380</code> перевіряє код країни, а
+              <code>\d{9}</code> — наявність рівно дев'яти цифр після нього.
+              Перевірка формату не підтверджує, що номер дійсний або належить
+              конкретній людині.
+            </p>
+            <br />
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">Перевірка пароля</h3>
+            <br />
+            <p class="reg_exp__description">
+              Регулярні вирази можна використовувати для перевірки вимог до
+              пароля: мінімальної довжини, наявності великих і малих літер, цифр
+              та спеціальних символів.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <b
+                >Приклад: пароль має містити щонайменше 8 символів, одну велику
+                літеру, одну малу літеру та одну цифру.</b
+              >
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation f-s-adaptation"
+            >
+              <pre><code>const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+console.log(passwordPattern.test("Password123"));
+// true
+
+console.log(passwordPattern.test("password123"));
+// false
+
+console.log(passwordPattern.test("Pass123"));
+// false</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Позитивні перевірки вперед <code>(?=...)</code> гарантують
+              наявність необхідних символів, а <code>.{8,}</code> перевіряє
+              мінімальну довжину пароля. У реальних застосунках також потрібно
+              враховувати додаткові вимоги безпеки.
+            </p>
+            <br />
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Пошук і заміна частин рядка
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              Регулярні вирази разом із методами <code>replace()</code> та
+              <code>replaceAll()</code> дозволяють знаходити й замінювати певні
+              частини тексту, наприклад зайві пробіли, небажані символи або
+              повторювані послідовності.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <b>Приклад видалення зайвих пробілів:</b>
+            </p>
+            <br />
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const text = "JavaScript    is   awesome";
+
+const result = text.replace(/\s+/g, " ");
+
+console.log(result); // "JavaScript is awesome"</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Шаблон <code>\s+</code> знаходить одну або більше пробільних
+              послідовностей, а <code>replace()</code> замінює кожну з них одним
+              пробілом.
+            </p>
+            <br />
+            <p class="reg_exp__description">
+              <b>Приклад видалення всіх символів, крім літер і цифр:</b>
+            </p>
+            <div
+              class="reg_exp__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const text = "Hello, JavaScript! 2026";
+
+const result = text.replace(/[^a-zA-Z0-9]/g, "");
+
+console.log(result);
+// "HelloJavaScript2026"</code></pre>
+            </div>
+            <br />
+            <p class="reg_exp__description">
+              Шаблон <code>[^a-zA-Z0-9]</code> знаходить усі символи, які не є
+              латинськими літерами або цифрами. Прапорець
+              <code>g</code> дозволяє замінити всі такі символи.
+            </p>
+            <br />
+            <br />
+            <h3 class="reg_exp__subtitle velvet-dusk">
+              Типові помилки та обмеження регулярних виразів
+            </h3>
+            <br />
+            <p class="reg_exp__description">
+              Регулярні вирази є зручним інструментом для пошуку та перевірки
+              тексту, але під час їх використання важливо враховувати
+              особливості синтаксису та можливі обмеження.
+            </p>
+            <br />
+            <p class="reg_exp__description"><b>Поширені помилки:</b></p>
+            <br />
+            <ul class="reg_exp__list m-list">
+              <li>
+                Забуте екранування спеціальних символів, наприклад використання
+                <code>.</code> замість <code>\.</code> для пошуку крапки.
+              </li>
+              <li>
+                Неправильне використання прапорців, наприклад очікування всіх
+                збігів від <code>match()</code> без прапорця <code>g</code>.
+              </li>
+              <li>
+                Відсутність початкового та кінцевого якорів <code>^</code> і
+                <code>$</code>, коли потрібно перевірити весь рядок, а не лише
+                його частину.
+              </li>
+              <li>
+                Неправильне використання груп захоплення та квантифікаторів.
+              </li>
+              <li>
+                Надто складні регулярні вирази, які важко читати, перевіряти та
+                підтримувати.
+              </li>
+            </ul>
+            <br />
+            <p class="reg_exp__description"><b>Основні обмеження:</b></p>
+            <br />
+            <ul class="reg_exp__list m-list">
+              <li>
+                Регулярні вирази не підходять для складного аналізу
+                структурованих даних, наприклад повноцінного розбору HTML або
+                JSON.
+              </li>
+              <li>
+                Складні шаблони можуть бути повільними та спричиняти надмірну
+                кількість обчислень.
+              </li>
+              <li>
+                Перевірка формату не гарантує достовірність даних. Наприклад,
+                регулярний вираз може перевірити структуру email, але не
+                підтвердить існування поштової скриньки.
+              </li>
+              <li>
+                Для складних правил перевірки іноді краще використовувати
+                спеціалізовані функції або бібліотеки.
+              </li>
+            </ul>
+            <br />
+            <p class="reg_exp__description">
+              <b>Порада:</b> використовуйте регулярні вирази для задач,
+              пов'язаних із пошуком, перевіркою та обробкою тексту. Намагайтеся
+              створювати прості й зрозумілі шаблони, які легко підтримувати.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
