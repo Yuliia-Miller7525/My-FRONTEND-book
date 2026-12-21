@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Basics of the REACT</title>
+    <link rel="stylesheet" href="../../fonts/stylesheet.css" />
+    <link rel="stylesheet" href="../../styles/styles.css" />
+    <link rel="stylesheet" href="../../styles/media.css" />
+  </head>
+  <body>
+    <header class="header background-accent center-txt basic-padding">
+      <div class="container">
+        <div class="header__div flex column gap">
+          <h1 class="header__title">Basics of the REACT</h1>
+          <p class="header__description peach-veil fs15">
+            the essential concepts and tools for building modern user interfaces
+            with React
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="background basic-padding">
+      <section class="react_common">
+        <div class="container react_common__container">
+          <div class="react_common__div border-bottom p15">
+            <h2 class="react_common__title m-b15 title-adaptation">
+              1. Що таке React (What is React?)
+            </h2>
+            <p class="react_common__description">
+              <span>React</span> — це JavaScript-бібліотека для створення
+              користувацьких інтерфейсів (User Interfaces), насамперед
+              вебзастосунків.
+            </p>
+            <br />
+            <p class="react_common__description">
+              React дозволяє розробляти інтерфейси з окремих незалежних частин —
+              компонентів (Components). Кожен компонент відповідає за певну
+              частину сторінки та може містити власну розмітку, логіку й дані.
+            </p>
+            <br />
+            <p class="react_common__description">
+              Завдяки такому підходу можна створювати складні інтерфейси,
+              повторно використовувати готові компоненти та зручніше
+              підтримувати код.
+            </p>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">
+              Для чого використовують React?
+            </h3>
+            <br />
+            <p class="react_common__description">
+              React використовують для створення:
+            </p>
+            <ul class="react_common__list m-list">
+              <li>інтерактивних вебсайтів;</li>
+              <li>односторінкових застосунків (SPA);</li>
+              <li>інтернет-магазинів;</li>
+              <li>особистих кабінетів користувачів;</li>
+              <li>адміністративних панелей (Dashboards);</li>
+              <li>складних вебінтерфейсів із великою кількістю взаємодій.</li>
+            </ul>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">Як працює React?</h3>
+            <br />
+            <p class="react_common__description">
+              React будує інтерфейс із компонентів і оновлює потрібні частини
+              сторінки, коли змінюються дані.
+            </p>
+            <br />
+            <p class="react_common__description">
+              Наприклад, якщо користувач натискає кнопку та додає товар у кошик,
+              React може оновити кількість товарів і загальну вартість без
+              необхідності повністю перезавантажувати сторінку.
+            </p>
+            <br />
+            <p class="react_common__description">
+              <span>Важливо:</span> React — це саме бібліотека, а не повноцінний
+              фреймворк. Вона відповідає насамперед за побудову інтерфейсу, а
+              додаткові можливості можна підключати за допомогою інших
+              інструментів і бібліотек.
+            </p>
+          </div>
+
+          <div class="react_common__div border-bottom p15">
+            <h2 class="react_common__title m-b15 title-adaptation">
+              2. Основні особливості React (Key Features of React)
+            </h2>
+            <p class="react_common__description">
+              React має декілька особливостей, які роблять його зручним
+              інструментом для створення сучасних вебінтерфейсів.
+            </p>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">
+              Компонентний підхід (Component-Based Architecture)
+            </h3>
+            <br />
+            <p class="react_common__description">
+              <span>Компонентний підхід</span>
+              — це спосіб розробки інтерфейсу, за якого сторінка поділяється на
+              невеликі незалежні частини — компоненти.
+            </p>
+            <br />
+            <p class="react_common__description">
+              Кожен компонент відповідає за певну частину інтерфейсу. Наприклад,
+              вебсторінку можна поділити на:
+            </p>
+            <ul class="react_common__list m-list">
+              <li>Header — шапка сайту;</li>
+              <li>Navigation — навігація;</li>
+              <li>Sidebar — бічна панель;</li>
+              <li>Main — основний вміст;</li>
+              <li>Footer — підвал сайту.</li>
+            </ul>
+            <br />
+            <p class="react_common__description">
+              Компоненти можна використовувати повторно в різних частинах
+              застосунку, що допомагає уникати дублювання коду.
+            </p>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">
+              Декларативний підхід (Declarative Programming)
+            </h3>
+            <br />
+            <p class="react_common__description">
+              <span>Декларативний підхід</span>
+              — це спосіб програмування, за якого розробник описує, який
+              результат потрібно отримати, а не покроково визначає, як саме його
+              досягти.
+            </p>
+            <br />
+            <p class="react_common__description">
+              У React ми описуємо, як має виглядати інтерфейс залежно від
+              поточних даних. Коли дані змінюються, React самостійно оновлює
+              відповідну частину інтерфейсу.
+            </p>
+            <br />
+            <p class="react_common__description">
+              <span>Наприклад:</span> замість того щоб вручну змінювати текст на
+              сторінці через DOM, ми змінюємо дані, від яких залежить цей текст.
+            </p>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">
+              Віртуальний DOM (Virtual DOM)
+            </h3>
+            <br />
+            <p class="react_common__description">
+              <span>Virtual DOM</span> — це внутрішнє представлення структури
+              інтерфейсу, яке React використовує для визначення необхідних
+              оновлень реального DOM.
+            </p>
+            <br />
+            <p class="react_common__description">
+              Коли змінюються дані, React створює нове представлення інтерфейсу,
+              порівнює його з попереднім і визначає, які зміни потрібно
+              застосувати до реального DOM.
+            </p>
+            <br />
+            <p class="react_common__description">
+              Такий процес допомагає уникати зайвих змін у DOM та ефективно
+              оновлювати інтерфейс.
+            </p>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">
+              Реактивне оновлення інтерфейсу (Reactive Updates)
+            </h3>
+            <br />
+            <p class="react_common__description">
+              <span>Реактивне оновлення</span> — це автоматичне оновлення
+              інтерфейсу у відповідь на зміну даних, від яких він залежить.
+            </p>
+            <br />
+            <p class="react_common__description">
+              Наприклад, якщо користувач натискає кнопку лічильника, значення
+              збільшується, а React оновлює відображене число. Розробнику не
+              потрібно вручну шукати HTML-елемент і змінювати його вміст.
+            </p>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">
+              Односпрямований потік даних (One-Way Data Flow)
+            </h3>
+            <br />
+            <p class="react_common__description">
+              <span>Односпрямований потік даних</span>
+              — це принцип, за якого дані передаються від батьківського
+              компонента до дочірнього через Props.
+            </p>
+            <br />
+            <p class="react_common__description">
+              Завдяки цьому легше розуміти, звідки надходять дані, які
+              компоненти їх використовують і як вони впливають на інтерфейс.
+            </p>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">
+              Екосистема React (React Ecosystem)
+            </h3>
+            <br />
+            <p class="react_common__description">
+              <span>Екосистема React</span> — це набір додаткових бібліотек,
+              інструментів і технологій, які розширюють можливості React.
+            </p>
+            <br />
+            <p class="react_common__description">Наприклад:</p>
+            <ul class="react_common__list m-list">
+              <li>React Router — для організації навігації між сторінками;</li>
+              <li>Redux — для керування спільним станом застосунку;</li>
+              <li>
+                TanStack Query — для отримання та кешування серверних даних;
+              </li>
+              <li>Next.js — фреймворк для створення React-застосунків.</li>
+            </ul>
+            <br />
+            <p class="react_common__description">
+              Це дозволяє використовувати React як основу та доповнювати його
+              необхідними інструментами залежно від потреб проєкту.
+            </p>
+          </div>
+
+          <div class="react_common__div border-bottom p15">
+            <h2 class="react_common__title m-b15 title-adaptation">
+              3. SPA — односторінкові застосунки (Single Page Application)
+            </h2>
+            <p class="react_common__description">
+              <span>SPA (Single Page Application)</span> — це тип вебзастосунку,
+              який завантажує основну HTML-сторінку один раз, а потім оновлює її
+              вміст без повного перезавантаження сторінки під час переходів між
+              розділами.
+            </p>
+            <br />
+            <p class="react_common__description">
+              На відміну від традиційних багатосторінкових сайтів, де під час
+              переходу на іншу сторінку браузер зазвичай отримує новий
+              HTML-документ із сервера, SPA змінює потрібні частини інтерфейсу
+              без повторного завантаження всього документа.
+            </p>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">Як працює SPA?</h3>
+            <br />
+            <p class="react_common__description">
+              Коли користувач відкриває SPA, браузер завантажує початкову
+              HTML-сторінку та JavaScript-код застосунку. Надалі JavaScript
+              керує відображенням потрібного вмісту.
+            </p>
+            <p class="react_common__description">
+              Наприклад, коли користувач переходить із головної сторінки до
+              особистого кабінету:
+            </p>
+            <ol class="react_common__list m-list">
+              <li>Застосунок визначає, який розділ потрібно відобразити.</li>
+              <li>Поточний вміст інтерфейсу змінюється на новий.</li>
+              <li>За потреби завантажуються додаткові дані із сервера.</li>
+              <li>Браузер не перезавантажує весь HTML-документ.</li>
+            </ol>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">
+              SPA та MPA: у чому різниця?
+            </h3>
+            <br />
+            <p class="react_common__description">
+              <span>MPA (Multi-Page Application)</span> — це багатосторінковий
+              вебзастосунок, у якому під час переходу між сторінками браузер
+              зазвичай завантажує новий HTML-документ із сервера.
+            </p>
+            <br />
+            <p class="react_common__description">
+              Основна відмінність полягає в тому, як відбувається навігація та
+              оновлення вмісту.
+            </p>
+            <br />
+            <table class="react_common__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>SPA</th>
+                  <th>MPA</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Основний HTML-документ завантажується один раз.</td>
+                  <td>
+                    Під час переходів зазвичай завантажуються нові
+                    HTML-документи.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    Вміст оновлюється без повного перезавантаження документа.
+                  </td>
+                  <td>
+                    Під час навігації зазвичай відбувається перезавантаження
+                    сторінки.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Навігацією керує JavaScript-застосунок.</td>
+                  <td>
+                    Навігація зазвичай відбувається через запити до сервера за
+                    новими сторінками.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">Переваги SPA</h3>
+            <br />
+            <ul class="react_common__list m-list">
+              <li>
+                Швидкі переходи між розділами після початкового завантаження.
+              </li>
+              <li>
+                Плавне оновлення інтерфейсу без повного перезавантаження
+                сторінки.
+              </li>
+              <li>Зручна взаємодія з користувачем.</li>
+              <li>Можливість створювати інтерактивні вебзастосунки.</li>
+            </ul>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">Недоліки SPA</h3>
+            <br />
+            <ul class="react_common__list m-list">
+              <li>
+                Початкове завантаження може бути повільнішим через необхідність
+                завантажити JavaScript-код.
+              </li>
+              <li>
+                Пошукова оптимізація (SEO) може потребувати додаткового
+                налаштування.
+              </li>
+              <li>
+                Великий обсяг JavaScript-коду може впливати на продуктивність.
+              </li>
+              <li>
+                Застосунок потребує JavaScript для роботи основної логіки
+                інтерфейсу.
+              </li>
+            </ul>
+            <br />
+            <p class="react_common__description">
+              <span>Зв'язок із React:</span> React часто використовують для
+              створення SPA, оскільки він дозволяє будувати інтерфейс із
+              компонентів та оновлювати його відповідно до змін даних. Для
+              організації переходів між розділами часто використовують React
+              Router.
+            </p>
+            <br />
+            <p class="react_common__description">
+              <span>Важливо:</span> React не обмежується лише SPA. Його також
+              використовують у багатосторінкових сайтах та застосунках,
+              створених за допомогою фреймворків.
+            </p>
+          </div>
+
+          <div class="react_common__div border-bottom p15">
+            <h2 class="react_common__title m-b15 title-adaptation">
+              4. Інструменти для роботи з React (Development Tools)
+            </h2>
+            <p class="react_common__description">
+              Для розробки React-застосунків використовують спеціальні
+              інструменти, які допомагають писати код, запускати проєкт,
+              знаходити помилки та перевіряти роботу інтерфейсу.
+            </p>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">1. Node.js</h3>
+            <br />
+            <p class="react_common__description">
+              <span>Node.js</span> — це середовище виконання JavaScript, яке
+              дозволяє запускати JavaScript-код поза браузером, зокрема на
+              комп'ютері розробника.
+            </p>
+            <br />
+            <p class="react_common__description">
+              У React-проєктах Node.js потрібен для роботи інструментів
+              розробки, запуску локального сервера та виконання команд через
+              термінал.
+            </p>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">
+              2. npm (Node Package Manager)
+            </h3>
+            <br />
+            <p class="react_common__description">
+              <span>npm</span> — це менеджер пакетів, який дозволяє
+              встановлювати, оновлювати та видаляти сторонні бібліотеки й
+              інструменти, необхідні для проєкту.
+            </p>
+            <br />
+            <p class="react_common__description">
+              За допомогою npm можна встановити залежності React-проєкту та
+              запускати команди, визначені у файлі package.json.
+            </p>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">
+              3. Редактор коду (Code Editor)
+            </h3>
+            <br />
+            <p class="react_common__description">
+              <span>Visual Studio Code (VS Code)</span> — це редактор коду, який
+              допомагає створювати, редагувати та організовувати файли
+              React-проєкту.
+            </p>
+            <br />
+            <p class="react_common__description">
+              Для зручнішої роботи можна використовувати розширення, які додають
+              підсвічування синтаксису, автодоповнення та перевірку коду.
+            </p>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">
+              4. Браузер та інструменти розробника (Browser DevTools)
+            </h3>
+            <br />
+            <p class="react_common__description">
+              <span>Browser DevTools</span> — це вбудовані інструменти браузера,
+              які дозволяють перевіряти HTML, CSS, JavaScript, мережеві запити
+              та помилки застосунку.
+            </p>
+            <br />
+            <p class="react_common__description">
+              Найчастіше під час розробки використовують такі вкладки:
+            </p>
+            <ul class="react_common__list m-list">
+              <li>
+                <b>Elements</b> — перегляд та перевірка HTML-структури і
+                CSS-стилів;
+              </li>
+              <li>
+                <b>Console</b> — перегляд повідомлень і помилок JavaScript;
+              </li>
+              <li>
+                <b>Network</b> — перевірка мережевих запитів і завантаження
+                ресурсів;
+              </li>
+              <li>
+                <b>Sources</b> — перегляд вихідного коду та налагодження
+                JavaScript.
+              </li>
+            </ul>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">
+              5. React Developer Tools
+            </h3>
+            <br />
+            <p class="react_common__description">
+              <span>React Developer Tools</span> — це розширення для браузера,
+              яке допомагає перевіряти та налагоджувати React-застосунки.
+            </p>
+            <br />
+            <p class="react_common__description">
+              Воно додає спеціальні вкладки Components та Profiler до Browser
+              DevTools.
+            </p>
+            <br />
+            <ul class="react_common__list m-list">
+              <li>
+                <b>Components</b> — дозволяє переглядати дерево компонентів,
+                їхні Props та State.
+              </li>
+              <li>
+                <b>Profiler</b> — допомагає аналізувати продуктивність
+                компонентів та їхні повторні рендеринги.
+              </li>
+            </ul>
+            <br />
+            <p class="react_common__description">
+              <span>Важливо:</span> React Developer Tools — це додатковий
+              інструмент, а не обов'язкова частина React. Він значно полегшує
+              пошук помилок і розуміння того, як працює застосунок.
+            </p>
+          </div>
+
+          <div class="react_common__div border-bottom p15">
+            <h2 class="react_common__title m-b15 title-adaptation">
+              5. Встановлення та підключення React (Installing and Setting Up
+              React)
+            </h2>
+            <p class="react_common__description">
+              Щоб використовувати React у проєкті, потрібно встановити
+              відповідні пакети та підключити React до HTML-сторінки. Після
+              цього можна створювати компоненти та відображати їх у браузері.
+            </p>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">
+              Основні пакети React
+            </h3>
+            <br />
+            <p class="react_common__description">
+              Для звичайного React-застосунку найчастіше використовують два
+              основні пакети:
+            </p>
+            <ul class="react_common__list m-list">
+              <li>
+                <span>react</span> — основна бібліотека, яка надає можливість
+                створювати компоненти, працювати з Props, State та логікою
+                інтерфейсу.
+              </li>
+              <li>
+                <span>react-dom</span> — пакет, який відповідає за відображення
+                React-компонентів у DOM браузера.
+              </li>
+            </ul>
+            <br />
+            <p class="react_common__description">
+              <span>Важливо:</span> React і React DOM — це різні пакети, які
+              виконують різні завдання. React відповідає за логіку та структуру
+              інтерфейсу, а React DOM — за його відображення в браузері.
+            </p>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">
+              Встановлення пакетів
+            </h3>
+            <br />
+            <p class="react_common__description">
+              Якщо проєкт уже створений, React та React DOM можна встановити за
+              допомогою npm:
+            </p>
+            <br />
+            <div
+              class="react_common__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>npm install react react-dom</code></pre>
+            </div>
+            <br />
+            <p class="react_common__description">
+              Після встановлення пакети додаються до залежностей проєкту у файлі
+              package.json, а їхні файли розміщуються в папці node_modules.
+            </p>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">
+              Підключення React до HTML
+            </h3>
+            <br />
+            <p class="react_common__description">
+              Щоб React міг відображати інтерфейс на сторінці, у HTML потрібно
+              передбачити спеціальний елемент-контейнер. Зазвичай для цього
+              використовують div з атрибутом id.
+            </p>
+            <br />
+            <div
+              class="react_common__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="uk"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;title&gt;React App&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id="root"&gt;&lt;/div&gt;
+    &lt;script type="module" src="/src/main.jsx"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+            <br />
+            <p class="react_common__description">
+              <span>root</span> — це контейнер у HTML, усередині якого React
+              відображатиме інтерфейс застосунку.
+            </p>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">
+              Створення кореня React (React Root)
+            </h3>
+            <br />
+            <p class="react_common__description">
+              <span>React Root</span> — це об'єкт, який створює React DOM для
+              керування відображенням React-застосунку всередині певного
+              HTML-елемента.
+            </p>
+            <br />
+            <p class="react_common__description">
+              Для створення кореня використовується метод
+              <code>createRoot()</code> з пакета <code>react-dom/client</code>.
+              Після цього метод <code>render()</code> відображає React-компонент
+              у вибраному контейнері.
+            </p>
+            <br />
+            <div
+              class="react_common__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { createRoot } from "react-dom/client";
+
+function App() {
+  return &lt;h1&gt;Hello, React!&lt;/h1&gt;;
+}
+
+const rootElement = document.getElementById("root");
+
+const root = createRoot(rootElement);
+
+root.render(&lt;App /&gt;);</code></pre>
+            </div>
+            <br />
+            <p class="react_common__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="react_common__list m-list">
+              <li>
+                Імпортуємо <code>createRoot()</code> з
+                <code>react-dom/client</code>.
+              </li>
+              <li>
+                Створюємо компонент <code>App</code>, який повертає заголовок.
+              </li>
+              <li>
+                За допомогою <code>document.getElementById("root")</code>
+                знаходимо HTML-контейнер.
+              </li>
+              <li>
+                Викликаємо <code>createRoot()</code>, щоб створити React Root
+                для цього контейнера.
+              </li>
+              <li>
+                Викликаємо <code>root.render()</code>, щоб відобразити компонент
+                <code>App</code> на сторінці.
+              </li>
+            </ol>
+            <br />
+            <p class="react_common__description">
+              <span>Важливо:</span> у сучасних React-проєктах використовують
+              <code>createRoot()</code> із <code>react-dom/client</code>. Старий
+              метод <code>ReactDOM.render()</code> більше не рекомендується для
+              нових застосунків.
+            </p>
+          </div>
+
+          <div class="react_common__div border-bottom p15">
+            <h2 class="react_common__title m-b15 title-adaptation">
+              6. Структура React-проєкту (React Project Structure)
+            </h2>
+            <p class="react_common__description">
+              <span>Структура React-проєкту (React Project Structure)</span>
+              — це організація файлів і папок, у яких зберігаються компоненти,
+              стилі, зображення, логіка та налаштування вебзастосунку.
+            </p>
+            <br />
+            <p class="react_common__description">
+              Розглянемо типову структуру React-проєкту, створеного за допомогою
+              Vite:
+            </p>
+            <br />
+            <div
+              class="react_common__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>my-react-app/
+│
+├── public/
+│   └── vite.svg
+│
+├── src/
+│   ├── assets/
+│   │   └── react.svg
+│   │
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+│
+├── index.html
+├── package.json
+├── package-lock.json
+└── vite.config.js</code></pre>
+            </div>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">Основні папки</h3>
+            <br />
+            <p class="react_common__description">
+              <span>public/</span> — папка для статичних файлів, які потрібно
+              використовувати без додаткової обробки під час збірки проєкту.
+            </p>
+            <p class="react_common__description">
+              Наприклад, тут можна зберігати зображення, іконки, favicon та інші
+              файли, які мають бути доступні за незмінним шляхом.
+            </p>
+            <br />
+            <p class="react_common__description">
+              <span>src/ (Source)</span> — основна папка вихідного коду
+              застосунку. Тут розміщують компоненти React, стилі,
+              JavaScript-файли та інші ресурси, необхідні для роботи інтерфейсу.
+            </p>
+            <br />
+            <p class="react_common__description">
+              <span>assets/</span> — папка всередині src, у якій зберігають
+              ресурси проєкту, наприклад зображення, іконки та шрифти.
+            </p>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">Основні файли</h3>
+            <br />
+            <p class="react_common__description">
+              <span>App.jsx</span> — файл основного компонента застосунку.
+              Зазвичай саме тут розміщують головну структуру інтерфейсу або
+              підключають інші компоненти.
+            </p>
+            <br />
+            <p class="react_common__description">
+              <span>App.css</span> — файл стилів, які використовуються для
+              оформлення компонента App та пов'язаних із ним елементів.
+            </p>
+            <br />
+            <p class="react_common__description">
+              <span>index.css</span> — файл глобальних стилів застосунку. Тут
+              часто задають базові стилі для сторінки, шрифти, кольори та
+              загальні CSS-правила.
+            </p>
+            <br />
+            <p class="react_common__description">
+              <span>main.jsx</span> — головний JavaScript-файл, який запускає
+              React-застосунок. У ньому імпортують React, підключають основний
+              компонент App та відображають його в HTML-контейнері за допомогою
+              createRoot().
+            </p>
+            <br />
+            <p class="react_common__description">
+              <span>index.html</span> — основний HTML-документ, який браузер
+              завантажує під час відкриття застосунку. Він містить контейнер, у
+              якому React відображає інтерфейс.
+            </p>
+            <br />
+            <p class="react_common__description">
+              <span>package.json</span> — файл із інформацією про проєкт, його
+              залежностями та командами для запуску й виконання інших завдань.
+            </p>
+            <br />
+            <p class="react_common__description">
+              <span>package-lock.json</span> — файл, який фіксує точні версії
+              встановлених залежностей та їхнє дерево, щоб забезпечити більш
+              передбачуване встановлення пакетів.
+            </p>
+            <br />
+            <p class="react_common__description">
+              <span>vite.config.js</span> — файл конфігурації Vite, у якому
+              можна налаштовувати параметри роботи інструмента збірки та
+              розробки.
+            </p>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">
+              Як файли пов'язані між собою?
+            </h3>
+            <br />
+            <p class="react_common__description">
+              Щоб зрозуміти загальний принцип роботи React-проєкту, важливо
+              знати послідовність підключення основних файлів:
+            </p>
+            <ol class="react_common__list m-list">
+              <li>Браузер завантажує <code>index.html</code>.</li>
+              <li>HTML-документ підключає файл <code>main.jsx</code>.</li>
+              <li>
+                <code>main.jsx</code> імпортує основний компонент
+                <code>App.jsx</code> та необхідні стилі.
+              </li>
+              <li>
+                React створює корінь застосунку та відображає компонент
+                <code>App</code> у контейнері HTML.
+              </li>
+              <li>
+                <code>App.jsx</code> відображає інтерфейс та інші компоненти,
+                які використовуються в застосунку.
+              </li>
+            </ol>
+            <br />
+            <p class="react_common__description">
+              <span>Важливо:</span> наведена структура є типовою, але не
+              обов'язковою. Розробник може створювати додаткові папки та файли,
+              наприклад components, pages, hooks, services, utils та інші,
+              залежно від розміру й архітектури проєкту.
+            </p>
+          </div>
+
+          <div class="react_common__div p15">
+            <h2 class="react_common__title m-b15 title-adaptation">
+              7. Запуск React-застосунку (Running a React Application)
+            </h2>
+            <p class="react_common__description">
+              <span>Запуск React-застосунку (Running a React Application)</span>
+              — це процес виконання проєкту в режимі розробки або production,
+              щоб переглядати та використовувати його в браузері.
+            </p>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">
+              Режим розробки (Development Mode)
+            </h3>
+            <br />
+            <p class="react_common__description">
+              <span>Development Mode</span> — це режим, у якому розробник
+              створює та тестує застосунок. Він дозволяє переглядати зміни в
+              браузері під час написання коду без необхідності вручну виконувати
+              збірку після кожної зміни.
+            </p>
+            <br />
+            <p class="react_common__description">
+              Щоб запустити React-проєкт, створений за допомогою Vite, потрібно:
+            </p>
+            <ol class="react_common__list m-list">
+              <li>Відкрити папку проєкту у редакторі коду.</li>
+              <li>Відкрити термінал у цій папці.</li>
+              <li>Встановити залежності, якщо вони ще не встановлені.</li>
+              <li>Виконати команду запуску.</li>
+            </ol>
+            <br />
+            <p class="react_common__description">
+              <span>Встановлення залежностей:</span>
+            </p>
+            <br />
+            <div
+              class="react_common__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>npm install</code></pre>
+            </div>
+            <br />
+            <p class="react_common__description">
+              <span>Запуск проєкту:</span>
+            </p>
+            <br />
+            <div
+              class="react_common__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>npm run dev</code></pre>
+            </div>
+            <br />
+            <p class="react_common__description">
+              Після запуску Vite створює локальний сервер для розробки та
+              виводить адресу, за якою можна відкрити застосунок у браузері.
+              Зазвичай це адреса localhost.
+            </p>
+            <br />
+            <p class="react_common__description">
+              <span>Hot Module Replacement (HMR)</span> — механізм, який
+              дозволяє оновлювати зміни в застосунку під час розробки без
+              повного перезавантаження сторінки, коли це можливо.
+            </p>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">
+              Production Build (Збірка для production)
+            </h3>
+            <br />
+            <p class="react_common__description">
+              <span>Production Build</span> — це процес підготовки оптимізованої
+              версії застосунку для розміщення на сервері та використання
+              кінцевими користувачами.
+            </p>
+            <br />
+            <p class="react_common__description">
+              Для створення production-збірки у Vite використовують команду:
+            </p>
+            <br />
+            <div
+              class="react_common__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>npm run build</code></pre>
+            </div>
+            <br />
+            <p class="react_common__description">
+              Після виконання команди Vite створює папку dist, у якій
+              зберігаються підготовлені файли застосунку.
+            </p>
+            <br />
+            <p class="react_common__description">
+              Щоб локально перевірити production-збірку, можна виконати:
+            </p>
+            <br />
+            <div
+              class="react_common__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>npm run preview</code></pre>
+            </div>
+            <br />
+            <p class="react_common__description">
+              Ця команда запускає локальний сервер попереднього перегляду вже
+              зібраного застосунку. Вона не призначена для повноцінного
+              production-хостингу.
+            </p>
+            <br />
+            <h3 class="react_common__subtitle velvet-dusk">
+              Development Mode та Production Build: у чому різниця?
+            </h3>
+            <br />
+            <table class="react_common__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Development Mode</th>
+                  <th>Production Build</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Використовується під час розробки.</td>
+                  <td>
+                    Використовується для підготовки застосунку до публікації.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Підтримує швидке оновлення змін через HMR.</td>
+                  <td>Містить оптимізовані файли застосунку.</td>
+                </tr>
+                <tr>
+                  <td>Запускається командою <code>npm run dev</code>.</td>
+                  <td>Створюється командою <code>npm run build</code>.</td>
+                </tr>
+                <tr>
+                  <td>Призначений для роботи розробника.</td>
+                  <td>Призначений для розгортання застосунку.</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="react_common__description">
+              <span>Важливо:</span> команди <code>npm run dev</code>,
+              <code>npm run build</code> та <code>npm run preview</code>
+              є командами Vite, а не самого React. Вони працюють завдяки
+              скриптам, визначеним у файлі package.json.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

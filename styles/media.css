@@ -10,7 +10,8 @@
   .console__div,
   .functions-common__div,
   .js-section__div,
-  .html__div {
+  .html__div,
+  .react_main__div {
     grid-template-columns: repeat(2, 1fr);
   }
   .conditions__subdiv {
@@ -44,9 +45,9 @@
   .js-section__div,
   .bom__subdiv,
   .subsection__div,
-  .html__div {
+  .html__div,
+  .react_main__div {
     grid-template-columns: repeat(1, 1fr);
-    place-items: center;
   }
   .obj_arr_common__div,
   .async_common__div {

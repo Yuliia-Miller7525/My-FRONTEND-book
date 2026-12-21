@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Components</title>
+    <link rel="stylesheet" href="../../fonts/stylesheet.css" />
+    <link rel="stylesheet" href="../../styles/styles.css" />
+    <link rel="stylesheet" href="../../styles/media.css" />
+  </head>
+  <body>
+    <header class="header background-accent center-txt basic-padding">
+      <div class="container">
+        <div class="header__div flex column gap">
+          <h1 class="header__title">Components</h1>
+          <p class="header__description peach-veil fs15">
+            reusable, independent building blocks of a user interface that can
+            be combined to create React applications
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="background basic-padding">
+      <section class="comps">
+        <div class="container comps__container">
+          <div class="comps__div border-bottom p15">
+            <h2 class="comps__title m-b15 title-adaptation">
+              Що таке компоненти? (What are Components?)
+            </h2>
+            <p class="comps__description">
+              <span>Component (Компонент)</span> — це незалежна, багаторазова
+              частина інтерфейсу користувача, яку можна створювати окремо та
+              використовувати в різних частинах React-застосунку.
+            </p>
+            <br />
+            <p class="comps__description">
+              Простіше кажучи, компонент — це окремий блок інтерфейсу, який
+              відповідає за певну частину сторінки.
+            </p>
+            <br />
+            <p class="comps__description">
+              Наприклад, вебсторінку можна розділити на такі компоненти:
+            </p>
+            <ul class="comps__list m-list">
+              <li>Header — шапка сайту;</li>
+              <li>Navigation — навігаційне меню;</li>
+              <li>Sidebar — бічна панель;</li>
+              <li>Main — основний вміст сторінки;</li>
+              <li>Footer — нижня частина сайту;</li>
+              <li>Button — кнопка.</li>
+            </ul>
+            <br />
+            <p class="comps__description">
+              Кожен із цих компонентів можна створити окремо, а потім об'єднати
+              їх для побудови цілісної сторінки.
+            </p>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">
+              Навіщо потрібні компоненти?
+            </h3>
+            <br />
+            <p class="comps__description">
+              Компоненти допомагають розділяти великий інтерфейс на невеликі
+              логічні частини. Завдяки цьому код стає зрозумілішим,
+              структурованішим і простішим у підтримці.
+            </p>
+            <br />
+            <p class="comps__description">Основні переваги компонентів:</p>
+            <br />
+            <ul class="comps__list m-list">
+              <li>
+                <b>Повторне використання (Reusability)</b> — один компонент
+                можна використовувати в різних місцях застосунку.
+              </li>
+              <li>
+                <b>Організація коду (Code Organization)</b> — інтерфейс
+                поділяється на невеликі логічні частини.
+              </li>
+              <li>
+                <b>Зручність підтримки (Maintainability)</b> — зміни в одному
+                компоненті не потребують переписування всієї сторінки.
+              </li>
+              <li>
+                <b>Масштабованість (Scalability)</b> — застосунок легше
+                розширювати, додаючи нові компоненти.
+              </li>
+            </ul>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">Як працюють компоненти?</h3>
+            <br />
+            <p class="comps__description">
+              Компоненти в React зазвичай описуються за допомогою
+              JavaScript-функцій, які повертають JSX — розмітку інтерфейсу.
+            </p>
+            <br />
+            <p class="comps__description">
+              Наприклад, можна створити окремий компонент для відображення
+              привітання:
+            </p>
+            <br />
+            <div
+              class="comps__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function Greeting() {
+  return &lt;h1&gt;Hello, React!&lt;/h1&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="comps__description">У цьому прикладі:</p>
+            <ul class="comps__list m-list">
+              <li><code>Greeting</code> — назва компонента;</li>
+              <li><code>function</code> — оголошення JavaScript-функції;</li>
+              <li><code>return</code> — повертає JSX-розмітку;</li>
+              <li>
+                <code>&lt;h1&gt;</code> — HTML-елемент, який буде відображений
+                на сторінці.
+              </li>
+            </ul>
+            <br />
+            <p class="comps__description">
+              <span>Важливо:</span> назви React-компонентів повинні починатися з
+              великої літери. Це дозволяє React відрізняти власні компоненти від
+              звичайних HTML-елементів.
+            </p>
+          </div>
+
+          <div class="comps__div border-bottom p15">
+            <h2 class="comps__title m-b15 title-adaptation">
+              Створення компонентів (Creating Components)
+            </h2>
+            <p class="comps__description">
+              <span>Creating Components (Створення компонентів)</span> — це
+              процес створення окремих частин інтерфейсу за допомогою
+              JavaScript-функцій, які повертають JSX-розмітку.
+            </p>
+            <br />
+            <p class="comps__description">
+              У React компонент зазвичай створюється як звичайна
+              JavaScript-функція. Усередині функції описується те, що має
+              відображатися на сторінці, а результат повертається за допомогою
+              <code>return</code>.
+            </p>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">
+              Основні правила створення компонентів
+            </h3>
+            <br />
+            <p class="comps__description">
+              Під час створення компонентів потрібно дотримуватися кількох
+              правил:
+            </p>
+            <br />
+            <ul class="comps__list m-list">
+              <li>
+                <b>Назва з великої літери:</b> назва компонента повинна
+                починатися з великої літери, наприклад <code>Header</code>,
+                <code>Button</code>, <code>UserProfile</code>.
+              </li>
+              <li>
+                <b>Повернення JSX:</b> компонент повинен повертати JSX-розмітку,
+                яка описує його інтерфейс.
+              </li>
+              <li>
+                <b>Один кореневий елемент:</b> якщо компонент повертає декілька
+                сусідніх елементів, їх потрібно об'єднати спільним батьківським
+                елементом або React Fragment.
+              </li>
+              <li>
+                <b>Чистота компонента:</b> компонент бажано робити чистою
+                функцією — за однакових вхідних даних він має повертати
+                однаковий результат і не змінювати зовнішні дані під час
+                рендерингу.
+              </li>
+            </ul>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">
+              Створення простого компонента
+            </h3>
+            <br />
+            <p class="comps__description">
+              Розглянемо приклад компонента, який відображає заголовок і текст:
+            </p>
+            <br />
+            <div
+              class="comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function Greeting() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Hello, React!&lt;/h1&gt;
+      &lt;p&gt;Welcome to my application.&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="comps__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ul class="comps__list m-list">
+              <li>
+                <code>function Greeting()</code> — створює функцію-компонент.
+              </li>
+              <li><code>return</code> — повертає JSX-розмітку.</li>
+              <li>
+                <code>&lt;div&gt;</code> — спільний батьківський елемент для
+                інших елементів.
+              </li>
+              <li>
+                <code>&lt;h1&gt;</code> та <code>&lt;p&gt;</code> — елементи,
+                які будуть відображені на сторінці.
+              </li>
+            </ul>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">
+              Компонент із декількома елементами
+            </h3>
+            <br />
+            <p class="comps__description">
+              Якщо потрібно повернути декілька JSX-елементів, вони повинні мати
+              спільний кореневий елемент. Для цього можна використовувати
+              звичайний HTML-елемент, наприклад <code>div</code>, або React
+              Fragment.
+            </p>
+            <br />
+            <p class="comps__description">
+              <span>React Fragment</span> — спеціальний спосіб об'єднати
+              декілька JSX-елементів без створення додаткового DOM-елемента.
+            </p>
+            <br />
+            <p class="comps__description">
+              Для цього використовують скорочений запис
+              <code>&lt;&gt; ... &lt;/&gt;</code> або повний запис
+              <code>&lt;Fragment&gt; ... &lt;/Fragment&gt;</code>.
+            </p>
+            <br />
+            <div
+              class="comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function Greeting() {
+  return (
+    &lt;&gt;
+      &lt;h1&gt;Hello, React!&lt;/h1&gt;
+      &lt;p&gt;Welcome to my application.&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="comps__description">
+              У цьому випадку Fragment групує елементи, але не додає зайвий
+              елемент до DOM-структури сторінки.
+            </p>
+            <br />
+            <p class="comps__description">
+              <span>Важливо:</span> компонент не повинен повертати декілька
+              сусідніх JSX-елементів без спільного батьківського елемента або
+              Fragment.
+            </p>
+          </div>
+
+          <div class="comps__div border-bottom p15">
+            <h2 class="comps__title m-b15 title-adaptation">
+              Функціональні компоненти (Function Components)
+            </h2>
+            <p class="comps__description">
+              <span>Function Component (Функціональний компонент)</span> — це
+              компонент React, створений за допомогою JavaScript-функції, яка
+              повертає JSX і описує частину інтерфейсу користувача.
+            </p>
+            <br />
+            <p class="comps__description">
+              Функціональні компоненти є основним способом створення компонентів
+              у сучасному React. Вони дозволяють описувати інтерфейс, приймати
+              дані через props та працювати зі станом за допомогою React Hooks.
+            </p>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">
+              Синтаксис функціонального компонента
+            </h3>
+            <br />
+            <div class="comps__code-box fig-nectar">
+              <pre><code>function ComponentName() {
+  return (
+    &lt;div&gt;
+      {/* JSX-розмітка */}
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="comps__description">Де:</p>
+            <ul class="comps__list m-list">
+              <li>
+                <code>function</code> — ключове слово для створення функції;
+              </li>
+              <li>
+                <code>ComponentName</code> — назва компонента, яка починається з
+                великої літери;
+              </li>
+              <li><code>return</code> — повертає JSX-розмітку;</li>
+              <li>
+                <code>div</code> — кореневий елемент, усередині якого
+                розміщується розмітка компонента.
+              </li>
+            </ul>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">
+              Стрілкова функція як компонент
+            </h3>
+            <br />
+            <p class="comps__description">
+              Функціональний компонент також можна створити за допомогою
+              стрілкової функції (Arrow Function). Обидва способи є правильними
+              та широко використовуються в React.
+            </p>
+            <br />
+            <div
+              class="comps__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const Greeting = () =&gt; {
+  return &lt;h1&gt;Hello, React!&lt;/h1&gt;;
+};</code></pre>
+            </div>
+            <br />
+            <p class="comps__description">
+              Якщо компонент повертає один JSX-вираз, можна використати
+              скорочений запис зі стрілковою функцією:
+            </p>
+            <br />
+            <div
+              class="comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const Greeting = () =&gt; &lt;h1&gt;Hello, React!&lt;/h1&gt;;</code></pre>
+            </div>
+            <br />
+            <p class="comps__description">
+              У цьому випадку фігурні дужки та <code>return</code> не потрібні,
+              оскільки використовується неявне повернення результату.
+            </p>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">
+              Правила роботи функціональних компонентів
+            </h3>
+            <br />
+            <ul class="comps__list m-list">
+              <li>Назва компонента повинна починатися з великої літери.</li>
+              <li>
+                Компонент повинен повертати JSX або інший допустимий
+                React-вузол.
+              </li>
+              <li>
+                Компонент можна створити як звичайну або стрілкову функцію.
+              </li>
+              <li>
+                Усередині компонента можна використовувати змінні, функції,
+                умови та інші можливості JavaScript.
+              </li>
+              <li>
+                Для роботи зі станом та іншими можливостями React можна
+                використовувати Hooks.
+              </li>
+            </ul>
+            <br />
+            <p class="comps__description">
+              <span>Важливо:</span> функціональний компонент потрібно викликати
+              через JSX, а не як звичайну JavaScript-функцію. Наприклад,
+              <code>&lt;Greeting /&gt;</code>, а не <code>Greeting()</code>. Це
+              дозволяє React самостійно керувати процесом рендерингу компонента.
+            </p>
+          </div>
+
+          <div class="comps__div border-bottom p15">
+            <h2 class="comps__title m-b15 title-adaptation">
+              Відображення компонентів (Rendering Components)
+            </h2>
+            <p class="comps__description">
+              <span>Rendering Components (Рендеринг компонентів)</span> — це
+              процес, під час якого React перетворює опис компонента на елементи
+              інтерфейсу, які відображаються на сторінці.
+            </p>
+            <br />
+            <p class="comps__description">
+              Після створення компонента його потрібно використати в іншому
+              компоненті, щоб він з'явився на сторінці. Для цього в JSX
+              застосовують спеціальний синтаксис, схожий на HTML-теги.
+            </p>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">
+              Використання компонента в JSX
+            </h3>
+            <br />
+            <p class="comps__description">
+              Щоб відобразити компонент, потрібно вказати його назву у вигляді
+              JSX-тега. Назва повинна починатися з великої літери.
+            </p>
+            <br />
+            <div
+              class="comps__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function Greeting() {
+  return &lt;h1&gt;Hello, React!&lt;/h1&gt;;
+}
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;Greeting /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="comps__description">У цьому прикладі:</p>
+            <ul class="comps__list m-list">
+              <li>
+                <code>Greeting</code> — окремий компонент, який повертає
+                заголовок;
+              </li>
+              <li>
+                <code>App</code> — головний компонент застосунку в цьому
+                прикладі;
+              </li>
+              <li>
+                <code>&lt;Greeting /&gt;</code> — використання компонента
+                всередині JSX;
+              </li>
+              <li>
+                React викликає компонент і відображає його результат у складі
+                компонента <code>App</code>.
+              </li>
+            </ul>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">
+              Відображення одного компонента декілька разів
+            </h3>
+            <br />
+            <p class="comps__description">
+              Один і той самий компонент можна використовувати декілька разів у
+              межах іншого компонента. Кожне використання створює окремий
+              екземпляр компонента в інтерфейсі.
+            </p>
+            <br />
+            <div
+              class="comps__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function Button() {
+  return &lt;button&gt;Click me&lt;/button&gt;;
+}
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;Button /&gt;
+      &lt;Button /&gt;
+      &lt;Button /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="comps__description">
+              У результаті на сторінці відобразяться три однакові кнопки. При
+              цьому код компонента <code>Button</code> потрібно написати лише
+              один раз.
+            </p>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">Вкладені компоненти</h3>
+            <br />
+            <p class="comps__description">
+              <span>Nested Components (Вкладені компоненти)</span> — це
+              компоненти, які використовуються всередині інших компонентів.
+            </p>
+            <br />
+            <p class="comps__description">
+              Наприклад, компонент <code>App</code> може містити компоненти
+              <code>Header</code>, <code>Main</code> та <code>Footer</code>,
+              формуючи загальну структуру сторінки.
+            </p>
+            <br />
+            <div
+              class="comps__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function Header() {
+  return &lt;header&gt;Header&lt;/header&gt;;
+}
+
+function Main() {
+  return &lt;main&gt;Main content&lt;/main&gt;;
+}
+
+function Footer() {
+  return &lt;footer&gt;Footer&lt;/footer&gt;;
+}
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;Header /&gt;
+      &lt;Main /&gt;
+      &lt;Footer /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="comps__description">
+              У цьому прикладі кожен компонент відповідає за окрему частину
+              сторінки, а компонент <code>App</code> об'єднує їх в один
+              інтерфейс.
+            </p>
+            <br />
+            <p class="comps__description">
+              <span>Важливо:</span> компоненти можна вкладати один в одного, але
+              не рекомендується оголошувати один компонент усередині іншого
+              компонента. Краще створювати окремі компоненти на рівні модуля,
+              щоб React міг правильно зберігати їхній стан між рендерами.
+            </p>
+          </div>
+
+          <div class="comps__div border-bottom p15">
+            <h2 class="comps__title m-b15 title-adaptation">
+              Композиція компонентів (Component Composition)
+            </h2>
+            <p class="comps__description">
+              <span>Component Composition (Композиція компонентів)</span> — це
+              підхід до побудови інтерфейсу, за якого невеликі компоненти
+              об'єднуються та вкладаються один в одного, утворюючи складніші
+              частини застосунку.
+            </p>
+            <br />
+            <p class="comps__description">
+              Простіше кажучи, замість створення одного великого компонента,
+              який відповідає за всю сторінку, ми розділяємо її на менші
+              компоненти та об'єднуємо їх у потрібній послідовності.
+            </p>
+            <br />
+            <p class="comps__description">
+              Наприклад, сторінку інтернет-магазину можна побудувати з таких
+              компонентів:
+            </p>
+            <ul class="comps__list m-list">
+              <li><code>App</code> — головний компонент застосунку;</li>
+              <li><code>Header</code> — шапка сайту;</li>
+              <li><code>Navigation</code> — навігаційне меню;</li>
+              <li><code>ProductList</code> — список товарів;</li>
+              <li><code>ProductCard</code> — картка окремого товару;</li>
+              <li><code>Footer</code> — нижня частина сайту.</li>
+            </ul>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">
+              Як працює композиція компонентів?
+            </h3>
+            <br />
+            <p class="comps__description">
+              Один компонент може містити інші компоненти. Таким чином
+              формується ієрархія, у якій кожен компонент відповідає за свою
+              частину інтерфейсу.
+            </p>
+            <br />
+            <div
+              class="comps__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function Header() {
+  return &lt;header&gt;My Shop&lt;/header&gt;;
+}
+
+function Product() {
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Laptop&lt;/h2&gt;
+      &lt;p&gt;Price: $1000&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+function ProductList() {
+  return (
+    &lt;section&gt;
+      &lt;Product /&gt;
+      &lt;Product /&gt;
+    &lt;/section&gt;
+  );
+}
+
+function Footer() {
+  return &lt;footer&gt;Contact us&lt;/footer&gt;;
+}
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;Header /&gt;
+      &lt;ProductList /&gt;
+      &lt;Footer /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="comps__description">У цьому прикладі:</p>
+            <ul class="comps__list m-list">
+              <li><code>App</code> об'єднує основні частини сторінки;</li>
+              <li>
+                <code>ProductList</code> містить два компоненти
+                <code>Product</code>;
+              </li>
+              <li>кожен компонент відповідає за окрему частину інтерфейсу.</li>
+            </ul>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">
+              Передавання вмісту через children
+            </h3>
+            <br />
+            <p class="comps__description">
+              <span>children</span> — це спеціальний prop, який містить елементи
+              або компоненти, розміщені між відкривальним і закривальним тегами
+              іншого компонента.
+            </p>
+            <br />
+            <p class="comps__description">
+              Завдяки <code>children</code> можна створювати універсальні
+              компоненти-контейнери, які приймають різний вміст усередину себе.
+            </p>
+            <br />
+            <div
+              class="comps__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function Card({ children }) {
+  return (
+    &lt;div className="card"&gt;
+      {children}
+    &lt;/div&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;Card&gt;
+      &lt;h2&gt;Product&lt;/h2&gt;
+      &lt;p&gt;Product description&lt;/p&gt;
+    &lt;/Card&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="comps__description">У цьому прикладі:</p>
+            <ul class="comps__list m-list">
+              <li><code>Card</code> — компонент-контейнер;</li>
+              <li>
+                <code>children</code> — отримує вміст, переданий усередині
+                компонента;
+              </li>
+              <li>
+                <code>className</code> — задає CSS-клас для HTML-елемента;
+              </li>
+              <li>
+                <code>App</code> передає заголовок і текст усередину компонента
+                <code>Card</code>.
+              </li>
+            </ul>
+            <br />
+            <p class="comps__description">
+              Важливо, що <code>children</code> може містити не лише звичайні
+              HTML-елементи, а й інші React-компоненти.
+            </p>
+            <br />
+            <p class="comps__description">
+              <span>Важливо:</span> композиція дозволяє створювати гнучкі та
+              зрозумілі інтерфейси, повторно використовувати компоненти й
+              уникати створення одного надто великого компонента.
+            </p>
+          </div>
+
+          <div class="comps__div border-bottom p15">
+            <h2 class="comps__title m-b15 title-adaptation">
+              Повторне використання компонентів (Reusability of Components)
+            </h2>
+            <p class="comps__description">
+              <span
+                >Component Reusability (Повторне використання компонентів)</span
+              >
+              — це можливість використовувати один і той самий компонент у
+              різних частинах застосунку без необхідності повторно писати його
+              код.
+            </p>
+            <br />
+            <p class="comps__description">
+              Замість створення окремого компонента для кожного однакового
+              елемента можна створити один універсальний компонент і
+              використовувати його стільки разів, скільки потрібно.
+            </p>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">
+              Приклад повторного використання компонента
+            </h3>
+            <br />
+            <p class="comps__description">
+              Наприклад, на сторінці можуть бути декілька кнопок з однаковим
+              оформленням. Замість написання окремого коду для кожної кнопки
+              створимо один компонент
+              <code>Button</code>:
+            </p>
+            <br />
+            <div
+              class="comps__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function Button() {
+  return &lt;button&gt;Click me&lt;/button&gt;;
+}
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;Button /&gt;
+      &lt;Button /&gt;
+      &lt;Button /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="comps__description">
+              У результаті на сторінці з'являться три однакові кнопки, створені
+              за допомогою одного компонента.
+            </p>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">
+              Повторне використання з різними даними
+            </h3>
+            <br />
+            <p class="comps__description">
+              Компоненти стають ще універсальнішими, якщо передавати їм різні
+              дані через <code>props</code>. Це дозволяє використовувати одну
+              структуру компонента для відображення різного вмісту.
+            </p>
+            <br />
+            <p class="comps__description">
+              <span>Props (Властивості)</span> — це дані, які передаються від
+              батьківського компонента до дочірнього компонента.
+            </p>
+            <br />
+            <div
+              class="comps__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function Button({ text }) {
+  return &lt;button&gt;{text}&lt;/button&gt;;
+}
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;Button text="Save" /&gt;
+      &lt;Button text="Cancel" /&gt;
+      &lt;Button text="Delete" /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="comps__description">У цьому прикладі:</p>
+            <ul class="comps__list m-list">
+              <li><code>Button</code> — один універсальний компонент;</li>
+              <li><code>text</code> — prop, який отримує текст кнопки;</li>
+              <li><code>{text}</code> — вставляє отримане значення в JSX;</li>
+              <li>
+                кожне використання компонента передає власне значення
+                <code>text</code>.
+              </li>
+            </ul>
+            <br />
+            <p class="comps__description">
+              Таким чином, ми отримуємо три різні кнопки, використовуючи лише
+              один компонент.
+            </p>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">
+              Переваги повторного використання
+            </h3>
+            <br />
+            <ul class="comps__list m-list">
+              <li>
+                <b>Менше дублювання коду:</b> не потрібно створювати однакову
+                розмітку декілька разів.
+              </li>
+              <li>
+                <b>Зручність змін:</b> достатньо змінити один компонент, щоб
+                оновити його вигляд або поведінку в усіх місцях використання.
+              </li>
+              <li>
+                <b>Єдиний стиль:</b> однакові елементи інтерфейсу мають
+                узгоджену структуру та оформлення.
+              </li>
+              <li>
+                <b>Гнучкість:</b> за допомогою props один компонент може
+                відображати різні дані.
+              </li>
+            </ul>
+            <br />
+            <p class="comps__description">
+              <span>Важливо:</span> повторне використання не означає, що кожен
+              елемент потрібно обов'язково перетворювати на окремий компонент.
+              Компонент доцільно створювати тоді, коли частина інтерфейсу має
+              власну логіку, повторюється або її зручно використовувати окремо.
+            </p>
+          </div>
+
+          <div class="comps__div border-bottom p15">
+            <h2 class="comps__title m-b15 title-adaptation">
+              Правила іменування компонентів (Component Naming)
+            </h2>
+            <p class="comps__description">
+              <span>Component Naming (Іменування компонентів)</span> — це
+              правила створення назв компонентів, які допомагають React
+              правильно розпізнавати їх у JSX та роблять код зрозумілим і
+              послідовним.
+            </p>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">
+              PascalCase — основне правило іменування
+            </h3>
+            <br />
+            <p class="comps__description">
+              <span>PascalCase</span> — це стиль написання назв, у якому кожне
+              слово починається з великої літери, а слова записуються разом без
+              пробілів.
+            </p>
+            <br />
+            <p class="comps__description">
+              У React назви власних компонентів повинні починатися з великої
+              літери. Це дозволяє відрізняти їх від звичайних HTML-елементів.
+            </p>
+            <br />
+            <p class="comps__description">
+              <span>Правильно:</span>
+            </p>
+            <br />
+            <div
+              class="comps__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function Header() {}
+function UserProfile() {}
+function ProductCard() {}
+function NavigationMenu() {}</code></pre>
+            </div>
+            <br />
+            <p class="comps__description">
+              <span>Неправильно для назв React-компонентів:</span>
+            </p>
+            <br />
+            <div
+              class="comps__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function header() {}
+function userProfile() {}
+function productcard() {}
+function navigation_menu() {}</code></pre>
+            </div>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">
+              Різниця між компонентами та HTML-елементами
+            </h3>
+            <br />
+            <p class="comps__description">
+              React використовує першу літеру назви JSX-тега, щоб визначити, чи
+              є він власним компонентом, чи звичайним HTML-елементом.
+            </p>
+            <br />
+            <div
+              class="comps__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>// Власний React-компонент
+&lt;Header /&gt;
+&lt;UserProfile /&gt;
+
+// Звичайні HTML-елементи
+&lt;header&gt;&lt;/header&gt;
+&lt;div&gt;&lt;/div&gt;
+&lt;button&gt;&lt;/button&gt;</code></pre>
+            </div>
+            <br />
+            <p class="comps__description">
+              Власні компоненти починаються з великої літери, а стандартні
+              HTML-елементи записуються маленькими літерами.
+            </p>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">
+              Рекомендації щодо вибору назв
+            </h3>
+            <br />
+            <ul class="comps__list m-list">
+              <li>
+                <b>Використовуй зрозумілі назви:</b> назва повинна пояснювати
+                призначення компонента, наприклад <code>UserProfile</code>, а не
+                <code>Block1</code>.
+              </li>
+              <li>
+                <b>Дотримуйся PascalCase:</b> кожне слово в назві починай із
+                великої літери.
+              </li>
+              <li>
+                <b>Використовуй іменники:</b> для назв компонентів зазвичай
+                підходять назви елементів інтерфейсу або сутностей, наприклад
+                <code>ProductCard</code>, <code>Sidebar</code>,
+                <code>SearchForm</code>.
+              </li>
+              <li>
+                <b>Дотримуйся єдиного стилю:</b> використовуй однаковий підхід
+                до іменування компонентів у всьому проєкті.
+              </li>
+            </ul>
+            <br />
+            <p class="comps__description">
+              <span>Важливо:</span> велика літера на початку назви компонента є
+              обов'язковою вимогою для власних компонентів у JSX. Водночас
+              PascalCase — це рекомендований стиль іменування, а не окремий
+              механізм React.
+            </p>
+          </div>
+
+          <div class="comps__div border-bottom p15">
+            <h2 class="comps__title m-b15 title-adaptation">
+              Експорт та імпорт компонентів ( Export and Import Components)
+            </h2>
+            <p class="comps__description">
+              <span>Export and Import (Експорт та імпорт)</span> — це механізм
+              JavaScript, який дозволяє використовувати компоненти, оголошені в
+              одному файлі, в інших файлах проєкту.
+            </p>
+            <br />
+            <p class="comps__description">
+              У React компоненти зазвичай зберігають в окремих файлах. Щоб
+              використати компонент в іншому файлі, його потрібно експортувати
+              за допомогою
+              <code>export</code>, а потім імпортувати за допомогою
+              <code>import</code>.
+            </p>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">
+              Named Export (Іменований експорт)
+            </h3>
+            <br />
+            <p class="comps__description">
+              <span>Named Export</span> — це спосіб експорту, за якого компонент
+              експортується під конкретним іменем. Для цього використовується
+              ключове слово <code>export</code>.
+            </p>
+            <br />
+            <p class="comps__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="comps__code-box fig-nectar">
+              <pre><code>// Component.jsx
+export function Header() {
+  return &lt;header&gt;My Website&lt;/header&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="comps__description">
+              Щоб використати цей компонент в іншому файлі, потрібно імпортувати
+              його в фігурних дужках:
+            </p>
+            <br />
+            <div
+              class="comps__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>// App.jsx
+import { Header } from "./Component";
+
+function App() {
+  return &lt;Header /&gt;;
+}
+
+export default App;</code></pre>
+            </div>
+            <br />
+            <p class="comps__description">
+              Під час іменованого імпорту назва компонента повинна збігатися з
+              назвою, під якою його було експортовано. Також можна експортувати
+              декілька компонентів з одного файлу.
+            </p>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">
+              Default Export (Експорт за замовчуванням)
+            </h3>
+            <br />
+            <p class="comps__description">
+              <span>Default Export</span> — це спосіб експорту одного основного
+              значення з модуля за допомогою ключового слова
+              <code>export default</code>.
+            </p>
+            <br />
+            <p class="comps__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="comps__code-box fig-nectar">
+              <pre><code>// Button.jsx
+function Button() {
+  return &lt;button&gt;Click me&lt;/button&gt;;
+}
+
+export default Button;</code></pre>
+            </div>
+            <br />
+            <p class="comps__description">
+              Для використання компонента потрібно імпортувати його без фігурних
+              дужок:
+            </p>
+            <br />
+            <div
+              class="comps__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>// App.jsx
+import Button from "./Button";
+
+function App() {
+  return &lt;Button /&gt;;
+}
+
+export default App;</code></pre>
+            </div>
+            <br />
+            <p class="comps__description">
+              Під час default import назву можна змінити, оскільки імпорт не
+              прив'язаний до конкретного імені експорту:
+            </p>
+            <br />
+            <div
+              class="comps__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>import MyButton from "./Button";</code></pre>
+            </div>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">
+              Різниця між Named Export та Default Export
+            </h3>
+            <br />
+            <ul class="comps__list m-list">
+              <li>
+                <b>Named Export:</b> використовує конкретне ім'я та імпортується
+                у фігурних дужках.
+              </li>
+              <li>
+                <b>Default Export:</b> експортує одне основне значення та
+                імпортується без фігурних дужок.
+              </li>
+              <li>
+                <b>Кількість:</b> один файл може містити декілька Named Export,
+                але лише один Default Export.
+              </li>
+              <li>
+                <b>Назва:</b> під час Named Import потрібно використовувати
+                відповідне ім'я експорту, а під час Default Import можна вибрати
+                власне ім'я.
+              </li>
+            </ul>
+            <br />
+            <h3 class="comps__subtitle velvet-dusk">
+              Організація компонентів в окремих файлах
+            </h3>
+            <br />
+            <p class="comps__description">
+              У React-проєктах компоненти часто розміщують в окремій папці
+              <code>components</code>. Зазвичай кожен компонент має власний
+              файл, назва якого відповідає назві компонента.
+            </p>
+            <br />
+            <p class="comps__description">
+              Наприклад, структура проєкту може виглядати так:
+            </p>
+            <br />
+            <div
+              class="comps__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>src/
+  components/
+    Header.jsx
+    Footer.jsx
+    Button.jsx
+  App.jsx
+  main.jsx</code></pre>
+            </div>
+            <br />
+            <p class="comps__description">
+              У цьому випадку кожен компонент можна окремо експортувати та
+              імпортувати в тих файлах, де він потрібен.
+            </p>
+            <br />
+            <p class="comps__description">
+              <span>Важливо:</span> Named Export та Default Export — це
+              стандартні можливості JavaScript-модулів, які React використовує
+              для організації компонентів. В одному файлі можна поєднувати
+              обидва способи експорту, але Default Export може бути лише один.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

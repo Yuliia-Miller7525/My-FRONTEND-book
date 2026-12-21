@@ -1,0 +1,1930 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Class Components and Lifecycle</title>
+    <link rel="stylesheet" href="../../fonts/stylesheet.css" />
+    <link rel="stylesheet" href="../../styles/styles.css" />
+    <link rel="stylesheet" href="../../styles/media.css" />
+  </head>
+  <body>
+    <header class="header background-accent center-txt basic-padding">
+      <div class="container">
+        <div class="header__div flex column gap">
+          <h1 class="header__title">Class Components and Lifecycle</h1>
+          <p class="header__description peach-veil fs15">
+            React components created using JavaScript classes
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="background basic-padding">
+      <section class="class-comps">
+        <div class="container class-comps__container">
+          <div class="class-comps__div border-bottom p15">
+            <h2 class="class-comps__title m-b15 title-adaptation">
+              Що таке класові компоненти (What are Class Components)?
+            </h2>
+            <p class="class-comps__description">
+              <span>Class Components (Класові компоненти)</span> — це компоненти
+              React, які створюються за допомогою JavaScript-класів і
+              використовуються для побудови інтерфейсу користувача.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              На відміну від функціональних компонентів, які оголошуються як
+              звичайні JavaScript-функції, класові компоненти створюються за
+              допомогою ключового слова <code>class</code> та успадковують
+              функціональність базового класу <code>React.Component</code>.
+            </p>
+            <br />
+            <p class="class-comps__description">Класові компоненти можуть:</p>
+            <ul class="class-comps__list m-list">
+              <li>отримувати дані через Props;</li>
+              <li>зберігати та змінювати власний State;</li>
+              <li>
+                відображати JSX за допомогою методу <code>render()</code>;
+              </li>
+              <li>
+                використовувати методи життєвого циклу (Lifecycle Methods).
+              </li>
+            </ul>
+            <br />
+            <p class="class-comps__description">
+              Класові компоненти були основним способом створення компонентів зі
+              станом до появи React Hooks у React 16.8.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Сьогодні для нового коду переважно використовують функціональні
+              компоненти та Hooks, але класові компоненти досі підтримуються
+              React і зустрічаються в існуючих проєктах.
+            </p>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Основна відмінність від функціональних компонентів
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              Головна відмінність полягає у способі створення компонента та
+              роботі з його станом:
+            </p>
+            <br />
+            <ul class="class-comps__list m-list">
+              <li>
+                <b>Class Components</b> — використовують JavaScript-класи,
+                <code>this.state</code> та <code>this.setState()</code>.
+              </li>
+              <li>
+                <b>Functional Components</b> — використовують
+                JavaScript-функції, а для роботи зі станом застосовують Hooks,
+                наприклад <code>useState()</code>.
+              </li>
+            </ul>
+            <br />
+            <p class="class-comps__description">
+              Розглянемо загальний вигляд класового компонента:
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import React from "react";
+
+class Welcome extends React.Component {
+  render() {
+    return &lt;h1&gt;Hello, React!&lt;/h1&gt;;
+  }
+}
+
+export default Welcome;</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              <span>Що важливо запам'ятати:</span> класовий компонент — це
+              JavaScript-клас, який успадковує <code>React.Component</code> та
+              обов'язково містить метод <code>render()</code>, що повертає JSX
+              для відображення інтерфейсу.
+            </p>
+          </div>
+
+          <div class="class-comps__div border-bottom p15">
+            <h2 class="class-comps__title m-b15 title-adaptation">
+              Створення класових компонентів (Creating Class Components)
+            </h2>
+            <p class="class-comps__description">
+              Класовий компонент створюється за допомогою ключового слова
+              <code>class</code> та успадковує базовий клас
+              <code>React.Component</code>. Це дозволяє йому використовувати
+              вбудовані можливості React, зокрема Props, State та методи
+              життєвого циклу.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Для створення класового компонента необхідно:
+            </p>
+            <br />
+            <ol class="class-comps__list m-list">
+              <li>
+                Оголосити клас за допомогою ключового слова <code>class</code>.
+              </li>
+              <li>Успадкувати <code>React.Component</code>.</li>
+              <li>Додати метод <code>render()</code>, який повертає JSX.</li>
+              <li>
+                Експортувати компонент, щоб використовувати його в інших файлах.
+              </li>
+            </ol>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Синтаксис створення класового компонента
+            </h3>
+            <br />
+            <div class="class-comps__code-box fig-nectar">
+              <pre><code>class ComponentName extends React.Component {
+  render() {
+    return (
+      // JSX
+    );
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              <span>Пояснення:</span>
+            </p>
+            <ul class="class-comps__list m-list">
+              <li>
+                <code>class</code> — ключове слово для оголошення класу
+                JavaScript.
+              </li>
+              <li>
+                <code>ComponentName</code> — назва компонента, яка зазвичай
+                починається з великої літери.
+              </li>
+              <li>
+                <code>extends React.Component</code> — успадкування можливостей
+                базового класу React.
+              </li>
+              <li>
+                <code>render()</code> — обов'язковий метод класового компонента,
+                який повертає JSX для відображення.
+              </li>
+              <li><code>return</code> — повертає JSX-розмітку.</li>
+            </ul>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Приклад створення класового компонента
+            </h3>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import React from "react";
+
+class Welcome extends React.Component {
+  render() {
+    return (
+      &lt;div&gt;
+        &lt;h1&gt;Hello, React!&lt;/h1&gt;
+        &lt;p&gt;This is a class component.&lt;/p&gt;
+      &lt;/div&gt;
+    );
+  }
+}
+
+export default Welcome;</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="class-comps__list m-list">
+              <li>Створюється клас <code>Welcome</code>.</li>
+              <li>
+                Клас успадковує <code>React.Component</code>, отримуючи
+                можливості React-компонента.
+              </li>
+              <li>
+                Метод <code>render()</code> повертає JSX із заголовком та
+                абзацом.
+              </li>
+              <li>
+                <code>export default</code> дозволяє імпортувати компонент в
+                інші файли.
+              </li>
+            </ol>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Використання класового компонента
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              Після створення класовий компонент можна використовувати в інших
+              компонентах так само, як і функціональний: через JSX-тег.
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import Welcome from "./Welcome";
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;Welcome /&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              У цьому прикладі компонент <code>Welcome</code> імпортується у
+              <code>App</code> та використовується як JSX-елемент
+              <code>&lt;Welcome /&gt;</code>.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              <span>Важливо:</span> на відміну від функціонального компонента,
+              класовий компонент не може безпосередньо повертати JSX із тіла
+              класу. Для цього використовується метод <code>render()</code>.
+            </p>
+          </div>
+
+          <div class="class-comps__div border-bottom p15">
+            <h2 class="class-comps__title m-b15 title-adaptation">
+              Передавання Props у класові компоненти (Props in Class Components)
+            </h2>
+            <p class="class-comps__description">
+              <span>Props (Властивості)</span> — це дані, які передаються від
+              батьківського компонента до дочірнього та використовуються для
+              налаштування його вмісту й поведінки.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              У класових компонентах Props доступні через спеціальну властивість
+              <code>this.props</code>. На відміну від функціональних
+              компонентів, де Props отримуються як параметр функції, у класах
+              для доступу до них використовується ключове слово
+              <code>this</code>.
+            </p>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Доступ до Props через this.props
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              Щоб отримати передані Props, необхідно звернутися до них через
+              <code>this.props</code> усередині класового компонента.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Наприклад, батьківський компонент передає дочірньому компоненту
+              <code>Welcome</code> властивість <code>name</code>:
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>// Батьківський компонент
+
+import Welcome from "./Welcome";
+
+function App() {
+  return (
+    &lt;Welcome name="Anna" /&gt;
+  );
+}
+
+export default App;
+
+// Дочірній класовий компонент
+
+class Welcome extends React.Component {
+  render() {
+    return &lt;h1&gt;Hello, {this.props.name}!&lt;/h1&gt;;
+  }
+}
+
+export default Welcome;</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="class-comps__list m-list">
+              <li>
+                Компонент <code>App</code> передає
+                <code>name="Anna"</code> компоненту <code>Welcome</code>.
+              </li>
+              <li>
+                React передає це значення дочірньому компоненту через Props.
+              </li>
+              <li>
+                Усередині класу <code>Welcome</code> значення доступне через
+                <code>this.props.name</code>.
+              </li>
+              <li>
+                Метод <code>render()</code> використовує отримане значення для
+                формування заголовка.
+              </li>
+            </ol>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Передавання кількох Props
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              Компонент може отримувати одночасно декілька Props. Усі вони
+              будуть доступні через <code>this.props</code>.
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>class User extends React.Component {
+  render() {
+    return (
+      &lt;div&gt;
+        &lt;h2&gt;{this.props.name}&lt;/h2&gt;
+        &lt;p&gt;Age: {this.props.age}&lt;/p&gt;
+        &lt;p&gt;City: {this.props.city}&lt;/p&gt;
+      &lt;/div&gt;
+    );
+  }
+}
+
+// Використання компонента
+
+&lt;User name="Anna" age={25} city="Kyiv" /&gt;</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              У цьому прикладі компонент <code>User</code> отримує три Props:
+              <code>name</code>, <code>age</code> та <code>city</code>. Кожне
+              значення можна використовувати окремо через
+              <code>this.props.назваВластивості</code>.
+            </p>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Важливі особливості Props
+            </h3>
+            <br />
+            <ul class="class-comps__list m-list">
+              <li>Props доступні через <code>this.props</code>.</li>
+              <li>
+                Їх можна передавати під час використання компонента в JSX.
+              </li>
+              <li>Props є доступними лише для читання (read-only).</li>
+              <li>
+                Класовий компонент не повинен самостійно змінювати отримані
+                Props.
+              </li>
+              <li>
+                Якщо батьківський компонент передає нові Props, React оновлює
+                дочірній компонент.
+              </li>
+            </ul>
+            <br />
+            <p class="class-comps__description">
+              <span>Важливо:</span> Props призначені для отримання даних від
+              батьківського компонента. Якщо компоненту потрібно зберігати та
+              змінювати власні дані, для цього використовується State.
+            </p>
+          </div>
+
+          <div class="class-comps__div border-bottom p15">
+            <h2 class="class-comps__title m-b15 title-adaptation">
+              Робота зі State у класових компонентах (State in Class Components)
+            </h2>
+            <p class="class-comps__description">
+              <span>State (Стан)</span> — це внутрішні дані компонента, які
+              можуть змінюватися під час його роботи та впливати на те, що
+              відображається в інтерфейсі.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              У класових компонентах State зберігається у спеціальній
+              властивості
+              <code>this.state</code>, а для його оновлення використовується
+              метод <code>this.setState()</code>.
+            </p>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Ініціалізація State
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              Початковий State зазвичай визначається в конструкторі класу
+              <code>constructor()</code> за допомогою <code>this.state</code>.
+              Конструктор викликається під час створення екземпляра компонента.
+            </p>
+            <br />
+            <div class="class-comps__code-box fig-nectar f-s-adaptation">
+              <pre><code>class Counter extends React.Component {
+  constructor(props) {
+    super(props);
+
+    this.state = {
+      count: 0
+    };
+  }
+
+  render() {
+    return &lt;h2&gt;Count: {this.state.count}&lt;/h2&gt;;
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              <span>Пояснення:</span>
+            </p>
+            <ul class="class-comps__list m-list">
+              <li>
+                <code>constructor(props)</code> — конструктор, у якому можна
+                ініціалізувати початковий State.
+              </li>
+              <li>
+                <code>super(props)</code> — викликає конструктор батьківського
+                класу <code>React.Component</code> та забезпечує доступ до Props
+                через <code>this.props</code> у конструкторі.
+              </li>
+              <li>
+                <code>this.state</code> — об'єкт, у якому зберігається стан
+                компонента.
+              </li>
+              <li>
+                <code>count: 0</code> — початкове значення властивості State.
+              </li>
+            </ul>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Оновлення State через this.setState()
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              <span>this.setState()</span> — це метод класового компонента, який
+              використовується для оновлення State. Після оновлення React планує
+              повторний рендеринг компонента, щоб відобразити нові дані.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Для зміни State не можна напряму присвоювати нові значення
+              властивостям
+              <code>this.state</code>. Замість цього потрібно використовувати
+              <code>this.setState()</code>.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Розглянемо приклад лічильника:
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>class Counter extends React.Component {
+  constructor(props) {
+    super(props);
+
+    this.state = {
+      count: 0
+    };
+  }
+
+  increment = () => {
+    this.setState({
+      count: this.state.count + 1
+    });
+  };
+
+  render() {
+    return (
+      &lt;div&gt;
+        &lt;h2&gt;Count: {this.state.count}&lt;/h2&gt;
+        &lt;button onClick={this.increment}&gt;
+          Increase
+        &lt;/button&gt;
+      &lt;/div&gt;
+    );
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="class-comps__list m-list">
+              <li>
+                Під час створення компонента встановлюється початкове значення
+                <code>count: 0</code>.
+              </li>
+              <li>
+                Метод <code>increment()</code> викликається після натискання
+                кнопки.
+              </li>
+              <li>
+                <code>this.setState()</code> оновлює значення
+                <code>count</code> на одиницю.
+              </li>
+              <li>React планує повторний рендеринг компонента.</li>
+              <li>На сторінці відображається нове значення лічильника.</li>
+            </ol>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Передавання функції в setState()
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              <code>this.setState()</code> може приймати не лише об'єкт із
+              новими значеннями, а й функцію. Такий спосіб особливо корисний,
+              коли новий State залежить від попереднього значення State.
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>this.setState((prevState) => ({
+  count: prevState.count + 1
+}));</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              <span>prevState</span> — це попередній стан компонента, який React
+              передає у функцію оновлення.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Цей спосіб допомагає уникнути проблем, пов'язаних з асинхронним
+              плануванням оновлень State, коли нове значення залежить від
+              попереднього.
+            </p>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Особливості оновлення State
+            </h3>
+            <br />
+            <ul class="class-comps__list m-list">
+              <li>
+                <code>this.state</code> використовується для читання поточного
+                State.
+              </li>
+              <li>
+                <code>this.setState()</code> використовується для оновлення
+                State.
+              </li>
+              <li>
+                Після оновлення State React планує повторний рендеринг
+                компонента.
+              </li>
+              <li>
+                <code>setState()</code> не змінює State миттєво: оновлення
+                планується React і може бути об'єднане з іншими оновленнями.
+              </li>
+              <li>
+                Під час передавання об'єкта в <code>setState()</code> React
+                об'єднує його верхньорівневі властивості з попереднім State, а
+                не замінює весь об'єкт.
+              </li>
+              <li>
+                Не можна змінювати State безпосередньо через присвоєння або
+                мутацію його властивостей.
+              </li>
+            </ul>
+            <br />
+            <p class="class-comps__description">
+              <span>Важливо:</span> у класових компонентах для роботи зі станом
+              використовують <code>this.state</code> та
+              <code>this.setState()</code>, а у функціональних компонентах —
+              Hook <code>useState()</code>.
+            </p>
+          </div>
+
+          <div class="class-comps__div border-bottom p15">
+            <h2 class="class-comps__title m-b15 title-adaptation">
+              Життєвий цикл класових компонентів (Lifecycle of Class Components)
+            </h2>
+            <p class="class-comps__description">
+              <span>Lifecycle (Життєвий цикл)</span> — це послідовність етапів,
+              які проходить React-компонент від моменту створення та додавання
+              на сторінку до його оновлення й видалення.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Класові компоненти мають спеціальні методи життєвого циклу
+              (Lifecycle Methods), які дозволяють виконувати певні дії на різних
+              етапах існування компонента.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Наприклад, за допомогою цих методів можна:
+            </p>
+            <ul class="class-comps__list m-list">
+              <li>виконувати початкове налаштування компонента;</li>
+              <li>
+                завантажувати дані із сервера після появи компонента на
+                сторінці;
+              </li>
+              <li>реагувати на зміну Props або State;</li>
+              <li>виконувати додаткові дії після оновлення інтерфейсу;</li>
+              <li>
+                очищати таймери та скасовувати підписки перед видаленням
+                компонента.
+              </li>
+            </ul>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Три основні фази життєвого циклу
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              Життєвий цикл класового компонента поділяється на три основні
+              фази:
+            </p>
+            <br />
+            <ul class="class-comps__list m-list">
+              <li>
+                <b>Mounting (Монтування)</b> — компонент створюється та
+                додається до DOM.
+              </li>
+              <li>
+                <b>Updating (Оновлення)</b> — компонент повторно рендериться
+                через зміну Props або State.
+              </li>
+              <li>
+                <b>Unmounting (Демонтування)</b> — компонент видаляється з DOM.
+              </li>
+            </ul>
+            <br />
+            <p class="class-comps__description">
+              Схематично життєвий цикл можна представити так:
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>       MOUNTING
+           |
+           v
+      Компонент
+      додається в DOM
+           |
+           v
+        UPDATING
+           |
+           v
+      Зміна Props
+        або State
+           |
+           v
+      Повторний рендеринг
+           |
+           v
+       UNMOUNTING
+           |
+           v
+      Компонент
+      видаляється з DOM</code></pre>
+            </div>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Коли відбуваються ці фази?
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              Уявімо компонент, який відображає інформацію про користувача:
+            </p>
+            <br />
+            <ul class="class-comps__list m-list">
+              <li>
+                <b>Mounting:</b> компонент створюється та з'являється на
+                сторінці.
+              </li>
+              <li>
+                <b>Updating:</b> користувач змінює дані, і компонент оновлює
+                відображену інформацію.
+              </li>
+              <li>
+                <b>Unmounting:</b> користувач переходить на іншу сторінку, і
+                компонент видаляється з інтерфейсу.
+              </li>
+            </ul>
+            <br />
+            <p class="class-comps__description">
+              <span>Важливо:</span> життєвий цикл не означає, що компонент
+              обов'язково проходить усі три фази багато разів. Монтування
+              відбувається під час додавання компонента, оновлення — за потреби,
+              а демонтування — під час його видалення.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Кожна фаза має власні методи життєвого циклу. Розглянемо їх
+              окремо.
+            </p>
+          </div>
+
+          <div class="class-comps__div border-bottom p15">
+            <h2 class="class-comps__title m-b15 title-adaptation">
+              Фаза монтування (Mounting Phase)
+            </h2>
+            <p class="class-comps__description">
+              <span>Mounting (Монтування)</span> — це перша фаза життєвого циклу
+              класового компонента, під час якої React створює компонент, готує
+              його до відображення та додає його DOM-елементи до сторінки.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Під час цієї фази React послідовно викликає спеціальні методи
+              життєвого циклу, кожен із яких відповідає за певний етап створення
+              компонента.
+            </p>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Методи фази монтування
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              Основні методи, які використовуються під час монтування:
+            </p>
+            <ol class="class-comps__list m-list">
+              <li>
+                <code>constructor()</code> — ініціалізує початковий стан
+                компонента.
+              </li>
+              <li>
+                <code>render()</code> — повертає JSX, який потрібно відобразити.
+              </li>
+              <li>
+                <code>componentDidMount()</code> — викликається після того, як
+                компонент додано до DOM.
+              </li>
+            </ol>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">1. constructor()</h3>
+            <br />
+            <p class="class-comps__description">
+              <span>constructor()</span> — це спеціальний метод
+              JavaScript-класу, який викликається під час створення екземпляра
+              компонента.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              У React він зазвичай використовується для ініціалізації
+              початкового State та прив'язування методів до контексту
+              компонента, якщо це необхідно.
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>class Counter extends React.Component {
+  constructor(props) {
+    super(props);
+
+    this.state = {
+      count: 0
+    };
+  }
+
+  render() {
+    return &lt;h2&gt;Count: {this.state.count}&lt;/h2&gt;;
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              <span>Важливо:</span> якщо в класі оголошено власний конструктор,
+              необхідно викликати <code>super(props)</code> перед використанням
+              <code>this</code>. Якщо конструктор не потрібен, його можна не
+              оголошувати.
+            </p>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">2. render()</h3>
+            <br />
+            <p class="class-comps__description">
+              <span>render()</span> — це обов'язковий метод класового
+              компонента, який повертає React-елементи або інший допустимий
+              результат для відображення інтерфейсу.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Під час першого монтування React викликає <code>render()</code>,
+              щоб отримати JSX-розмітку компонента.
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>class Welcome extends React.Component {
+  render() {
+    return (
+      &lt;div&gt;
+        &lt;h1&gt;Hello, React!&lt;/h1&gt;
+        &lt;p&gt;Welcome to my page.&lt;/p&gt;
+      &lt;/div&gt;
+    );
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              <span>Важливо:</span> метод <code>render()</code> має бути чистим:
+              він не повинен змінювати State, Props або виконувати побічні
+              ефекти. Його завдання — описати інтерфейс на основі поточних даних
+              компонента.
+            </p>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              3. componentDidMount()
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              <span>componentDidMount()</span> — це метод життєвого циклу, який
+              викликається один раз після того, як компонент уперше додано до
+              DOM.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Він використовується для виконання дій, які потрібно здійснити
+              після появи компонента на сторінці.
+            </p>
+            <br />
+            <p class="class-comps__description">Наприклад:</p>
+            <ul class="class-comps__list m-list">
+              <li>завантаження даних із сервера;</li>
+              <li>налаштування таймерів;</li>
+              <li>створення підписок на події;</li>
+              <li>взаємодія з DOM або сторонніми бібліотеками.</li>
+            </ul>
+            <br />
+            <p class="class-comps__description">
+              Розглянемо приклад завантаження даних:
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>class User extends React.Component {
+  constructor(props) {
+    super(props);
+
+    this.state = {
+      name: ""
+    };
+  }
+
+  componentDidMount() {
+    this.setState({
+      name: "Anna"
+    });
+  }
+
+  render() {
+    return &lt;h2&gt;User: {this.state.name}&lt;/h2&gt;;
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="class-comps__list m-list">
+              <li>Створюється компонент <code>User</code>.</li>
+              <li>
+                У <code>constructor()</code> встановлюється початкове значення
+                <code>name</code> — порожній рядок.
+              </li>
+              <li>
+                <code>render()</code> повертає JSX із поточним значенням
+                <code>name</code>.
+              </li>
+              <li>React додає компонент до DOM.</li>
+              <li>
+                Після монтування викликається <code>componentDidMount()</code>.
+              </li>
+              <li>
+                <code>this.setState()</code> оновлює значення
+                <code>name</code> на <code>Anna</code>.
+              </li>
+              <li>
+                React планує повторний рендеринг, і на сторінці відображається
+                <code>User: Anna</code>.
+              </li>
+            </ol>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Порядок виклику методів під час монтування
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              Під час звичайного монтування класового компонента методи
+              викликаються в такому порядку:
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>constructor()
+      |
+      v
+   render()
+      |
+      v
+Додавання до DOM
+      |
+      v
+componentDidMount()</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              <span>Важливо:</span> у режимі розробки з увімкненим React Strict
+              Mode React може виконувати додатковий цикл монтування та
+              демонтування для перевірки правильності роботи побічних ефектів.
+              Тому в консолі деякі повідомлення можуть з'являтися двічі. У
+              production такої додаткової перевірки немає.
+            </p>
+          </div>
+
+          <div class="class-comps__div border-bottom p15">
+            <h2 class="class-comps__title m-b15 title-adaptation">
+              Фаза оновлення (Updating Phase)
+            </h2>
+            <p class="class-comps__description">
+              <span>Updating (Оновлення)</span> — це фаза життєвого циклу
+              класового компонента, яка відбувається тоді, коли змінюються його
+              Props або State. Під час цієї фази React повторно викликає метод
+              <code>render()</code>, щоб оновити інтерфейс відповідно до нових
+              даних.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Наприклад, компонент може оновитися, коли:
+            </p>
+            <ul class="class-comps__list m-list">
+              <li>батьківський компонент передає нові Props;</li>
+              <li>
+                компонент змінює власний State через
+                <code>this.setState()</code>;
+              </li>
+              <li>
+                викликається <code>this.forceUpdate()</code>, який примусово
+                запускає повторний рендеринг.
+              </li>
+            </ul>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Методи фази оновлення
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              Під час оновлення класового компонента можуть викликатися такі
+              методи:
+            </p>
+            <br />
+            <ul class="class-comps__list m-list">
+              <li>
+                <code>static getDerivedStateFromProps()</code> — оновлює State
+                на основі Props перед рендерингом.
+              </li>
+              <li>
+                <code>shouldComponentUpdate()</code> — визначає, чи потрібно
+                виконувати повторний рендеринг.
+              </li>
+              <li><code>render()</code> — повертає оновлений JSX.</li>
+              <li>
+                <code>getSnapshotBeforeUpdate()</code> — отримує інформацію з
+                DOM безпосередньо перед його оновленням.
+              </li>
+              <li>
+                <code>componentDidUpdate()</code> — викликається після оновлення
+                компонента в DOM.
+              </li>
+            </ul>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              1. static getDerivedStateFromProps()
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              <span>getDerivedStateFromProps()</span> — це статичний метод
+              життєвого циклу, який дозволяє оновити внутрішній State компонента
+              на основі отриманих Props.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Він викликається перед кожним рендерингом під час монтування та
+              оновлення компонента. Метод повертає об'єкт із новими значеннями
+              State або
+              <code>null</code>, якщо оновлення не потрібне.
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>class User extends React.Component {
+  state = {
+    name: ""
+  };
+
+  static getDerivedStateFromProps(props, state) {
+    if (props.name !== state.name) {
+      return { name: props.name };
+    }
+
+    return null;
+  }
+
+  render() {
+    return &lt;h2&gt;{this.state.name}&lt;/h2&gt;;
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              <span>Пояснення:</span> якщо отримане значення
+              <code>props.name</code> відрізняється від <code>state.name</code>,
+              метод повертає нове значення State. Якщо значення однакові,
+              повертається <code>null</code>.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              <span>Важливо:</span> цей метод використовується рідко. Зазвичай
+              не потрібно копіювати Props у State, оскільки це може створити
+              зайве дублювання даних та ускладнити їх синхронізацію.
+            </p>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              2. shouldComponentUpdate()
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              <span>shouldComponentUpdate()</span> — це метод життєвого циклу,
+              який визначає, чи повинен компонент виконувати повторний рендеринг
+              після зміни Props або State.
+            </p>
+            <br />
+            <p class="class-comps__description">Метод повертає:</p>
+            <ul class="class-comps__list m-list">
+              <li>
+                <code>true</code> — компонент продовжує оновлення та виконує
+                повторний рендеринг;
+              </li>
+              <li>
+                <code>false</code> — React пропускає повторний рендеринг
+                компонента.
+              </li>
+            </ul>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>class Counter extends React.Component {
+  state = {
+    count: 0
+  };
+
+  shouldComponentUpdate(nextProps, nextState) {
+    return nextState.count !== this.state.count;
+  }
+
+  render() {
+    return &lt;h2&gt;Count: {this.state.count}&lt;/h2&gt;;
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              У цьому прикладі компонент оновлюється лише тоді, коли нове
+              значення
+              <code>count</code> відрізняється від поточного.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              <span>Важливо:</span>
+              <code>shouldComponentUpdate()</code> використовується для
+              оптимізації продуктивності. Не варто застосовувати його без
+              потреби, оскільки React зазвичай самостійно ефективно керує
+              оновленнями.
+            </p>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">3. render()</h3>
+            <br />
+            <p class="class-comps__description">
+              <span>render()</span> — це метод, який повторно викликається під
+              час оновлення компонента та повертає JSX відповідно до нових Props
+              і State.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              React використовує результат рендерингу, щоб визначити, які зміни
+              потрібно внести до DOM.
+            </p>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              4. getSnapshotBeforeUpdate()
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              <span>getSnapshotBeforeUpdate()</span> — це метод життєвого циклу,
+              який викликається безпосередньо перед оновленням DOM і дозволяє
+              отримати інформацію про поточний стан DOM перед внесенням змін.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Значення, яке повертає цей метод, передається третім аргументом у
+              <code>componentDidUpdate()</code>.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Наприклад, він може бути корисним для збереження позиції
+              прокручування списку перед його оновленням.
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>class List extends React.Component {
+  getSnapshotBeforeUpdate(prevProps, prevState) {
+    return document
+      .querySelector(".list")
+      .scrollHeight;
+  }
+
+  componentDidUpdate(prevProps, prevState, snapshot) {
+    console.log("Previous height:", snapshot);
+  }
+
+  render() {
+    return (
+      &lt;div className="list"&gt;
+        {this.props.items.map((item) => (
+          &lt;p key={item.id}&gt;{item.name}&lt;/p&gt;
+        ))}
+      &lt;/div&gt;
+    );
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              У цьому прикладі перед оновленням DOM зберігається висота списку.
+              Після оновлення це значення доступне через параметр
+              <code>snapshot</code> у <code>componentDidUpdate()</code>.
+            </p>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              5. componentDidUpdate()
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              <span>componentDidUpdate()</span> — це метод життєвого циклу, який
+              викликається після того, як компонент оновився в DOM.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Він використовується для виконання дій після оновлення компонента,
+              наприклад:
+            </p>
+            <ul class="class-comps__list m-list">
+              <li>надсилання запитів до сервера у відповідь на зміну Props;</li>
+              <li>взаємодія з оновленим DOM;</li>
+              <li>оновлення сторонніх бібліотек;</li>
+              <li>порівняння попередніх і поточних Props або State.</li>
+            </ul>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>class User extends React.Component {
+  componentDidUpdate(prevProps) {
+    if (prevProps.userId !== this.props.userId) {
+      console.log("User ID changed!");
+    }
+  }
+
+  render() {
+    return &lt;h2&gt;User ID: {this.props.userId}&lt;/h2&gt;;
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              <span>Що відбувається:</span> після оновлення компонента React
+              порівнює попереднє значення <code>userId</code> з поточним. Якщо
+              значення змінилося, виконується відповідна дія.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              <span>Важливо:</span> якщо викликати
+              <code>this.setState()</code> всередині
+              <code>componentDidUpdate()</code>, потрібно обов'язково
+              використовувати умову, щоб уникнути нескінченного циклу оновлень.
+            </p>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Порядок виклику методів під час оновлення
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              У звичайному випадку, коли оновлення не пропускається через
+              <code>shouldComponentUpdate()</code>, послідовність виглядає так:
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>static getDerivedStateFromProps()
+              |
+              v
+    shouldComponentUpdate()
+              |
+              v
+           render()
+              |
+              v
+    getSnapshotBeforeUpdate()
+              |
+              v
+        Оновлення DOM
+              |
+              v
+      componentDidUpdate()</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              Якщо <code>shouldComponentUpdate()</code> повертає
+              <code>false</code>, React пропускає подальші етапи оновлення для
+              цього компонента.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              <span>Важливо:</span> <code>getDerivedStateFromProps()</code> та
+              <code>shouldComponentUpdate()</code> можуть викликатися і під час
+              монтування. Проте <code>getSnapshotBeforeUpdate()</code> та
+              <code>componentDidUpdate()</code> належать саме до фази оновлення.
+            </p>
+          </div>
+
+          <div class="class-comps__div border-bottom p15">
+            <h2 class="class-comps__title m-b15 title-adaptation">
+              Фаза демонтування (Unmounting Phase)
+            </h2>
+            <p class="class-comps__description">
+              <span>Unmounting (Демонтування)</span> — це остання фаза життєвого
+              циклу класового компонента, під час якої React видаляє компонент
+              із DOM.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Демонтування відбувається, коли компонент більше не потрібен на
+              сторінці. Наприклад:
+            </p>
+            <ul class="class-comps__list m-list">
+              <li>користувач переходить на іншу сторінку;</li>
+              <li>
+                батьківський компонент перестає відображати дочірній компонент;
+              </li>
+              <li>умова, за якою відображався компонент, стає хибною.</li>
+            </ul>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              componentWillUnmount()
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              <span>componentWillUnmount()</span> — це метод життєвого циклу,
+              який викликається безпосередньо перед тим, як компонент буде
+              видалений із DOM.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Він використовується для очищення ресурсів і скасування дій, які
+              компонент запустив під час своєї роботи.
+            </p>
+            <br />
+            <p class="class-comps__description">Наприклад:</p>
+            <ul class="class-comps__list m-list">
+              <li>
+                зупинка таймерів через <code>clearInterval()</code> або
+                <code>clearTimeout()</code>;
+              </li>
+              <li>
+                видалення обробників подій через
+                <code>removeEventListener()</code>;
+              </li>
+              <li>скасування підписок на зовнішні дані;</li>
+              <li>
+                зупинка інших процесів, які більше не потрібні компоненту.
+              </li>
+            </ul>
+            <br />
+            <p class="class-comps__description">
+              Розглянемо приклад із таймером:
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>class Timer extends React.Component {
+  state = {
+    seconds: 0
+  };
+
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      this.setState((prevState) => ({
+        seconds: prevState.seconds + 1
+      }));
+    }, 1000);
+  }
+
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+
+  render() {
+    return &lt;h2&gt;Seconds: {this.state.seconds}&lt;/h2&gt;;
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="class-comps__list m-list">
+              <li>
+                Після монтування компонента викликається
+                <code>componentDidMount()</code>.
+              </li>
+              <li>
+                За допомогою <code>setInterval()</code> запускається таймер,
+                який щосекунди збільшує значення <code>seconds</code>.
+              </li>
+              <li>React оновлює інтерфейс після зміни State.</li>
+              <li>
+                Коли компонент видаляється зі сторінки, викликається
+                <code>componentWillUnmount()</code>.
+              </li>
+              <li>
+                <code>clearInterval()</code> зупиняє таймер, щоб він більше не
+                виконувався.
+              </li>
+            </ol>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Чому важливо очищати ресурси?
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              Якщо не очищати таймери, обробники подій або підписки, вони можуть
+              продовжувати працювати навіть після видалення компонента.
+            </p>
+            <br />
+            <p class="class-comps__description">Це може призводити до:</p>
+            <ul class="class-comps__list m-list">
+              <li>непотрібного використання ресурсів браузера;</li>
+              <li>виконання зайвих операцій;</li>
+              <li>витоків пам'яті (Memory Leaks);</li>
+              <li>небажаної поведінки застосунку.</li>
+            </ul>
+            <br />
+            <p class="class-comps__description">
+              <span>Важливо:</span>
+              <code>componentWillUnmount()</code> викликається перед видаленням
+              компонента з DOM. У ньому потрібно виконувати очищення ресурсів,
+              але не оновлювати State компонента, оскільки він більше не буде
+              відображатися.
+            </p>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Завершення життєвого циклу
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              Після виклику <code>componentWillUnmount()</code> React видаляє
+              компонент із DOM, і його життєвий цикл завершується.
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>componentWillUnmount()
+          |
+          v
+   Очищення ресурсів
+          |
+          v
+    Видалення з DOM
+          |
+          v
+  Життєвий цикл завершено</code></pre>
+            </div>
+          </div>
+
+          <div class="class-comps__div border-bottom p15">
+            <h2 class="class-comps__title m-b15 title-adaptation">
+              Основні методи життєвого циклу (Lifecycle Methods)
+            </h2>
+            <p class="class-comps__description">
+              <span>Lifecycle Methods (Методи життєвого циклу)</span> — це
+              спеціальні методи класових компонентів React, які автоматично
+              викликаються на різних етапах існування компонента: під час
+              монтування, оновлення та демонтування.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Кожен метод відповідає за певну дію: ініціалізацію компонента,
+              отримання даних, оновлення інтерфейсу або очищення ресурсів.
+            </p>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Основні методи та їх призначення
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              Усі основні методи життєвого циклу можна розподілити за трьома
+              фазами:
+            </p>
+            <br />
+            <p><b>Mounting (Монтування)</b></p>
+            <br />
+            <ul class="class-comps__list m-list">
+              <li>
+                <code>constructor()</code> — ініціалізує початковий State та
+                інші дані компонента.
+              </li>
+              <li>
+                <code>static getDerivedStateFromProps()</code> — дозволяє
+                оновити State на основі Props.
+              </li>
+              <li>
+                <code>render()</code> — повертає JSX для відображення
+                компонента.
+              </li>
+              <li>
+                <code>componentDidMount()</code> — виконується після додавання
+                компонента до DOM.
+              </li>
+            </ul>
+            <br />
+            <p><b>Updating (Оновлення)</b></p>
+            <br />
+            <ul class="class-comps__list m-list">
+              <li>
+                <code>static getDerivedStateFromProps()</code> — оновлює State
+                на основі отриманих Props.
+              </li>
+              <li>
+                <code>shouldComponentUpdate()</code> — визначає, чи потрібно
+                виконувати повторний рендеринг.
+              </li>
+              <li><code>render()</code> — повертає оновлений JSX.</li>
+              <li>
+                <code>getSnapshotBeforeUpdate()</code> — отримує інформацію з
+                DOM безпосередньо перед його оновленням.
+              </li>
+              <li>
+                <code>componentDidUpdate()</code> — виконується після оновлення
+                компонента в DOM.
+              </li>
+            </ul>
+            <br />
+            <p><b>Unmounting (Демонтування)</b></p>
+            <br />
+            <ul class="class-comps__list m-list">
+              <li>
+                <code>componentWillUnmount()</code> — виконується перед
+                видаленням компонента з DOM та використовується для очищення
+                ресурсів.
+              </li>
+            </ul>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Методи, які використовуються рідше
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              Крім основних методів, React має додаткові методи життєвого циклу,
+              які використовуються для окремих завдань.
+            </p>
+            <br />
+            <p><b>getDerivedStateFromError()</b></p>
+            <br />
+            <p class="class-comps__description">
+              <code>static getDerivedStateFromError()</code> — це метод, який
+              дозволяє оновити State компонента, коли під час рендерингу
+              дочірнього дерева виникає помилка. Зазвичай використовується в
+              Error Boundaries для відображення запасного інтерфейсу замість
+              помилкового компонента.
+            </p>
+            <br />
+            <p><b>componentDidCatch()</b></p>
+            <br />
+            <p class="class-comps__description">
+              <code>componentDidCatch()</code> — це метод, який перехоплює
+              помилки, що виникають під час рендерингу дочірніх компонентів, у
+              методах їхнього життєвого циклу або конструкторах, та дозволяє,
+              наприклад, записувати інформацію про помилку в систему логування.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Обидва методи використовуються в Error Boundaries — спеціальних
+              класових компонентах, які допомагають обробляти помилки в дочірніх
+              компонентах.
+            </p>
+            <br />
+            <p><b>UNSAFE_ lifecycle methods</b></p>
+            <br />
+            <p class="class-comps__description">
+              Методи <code>UNSAFE_componentWillMount()</code>,
+              <code>UNSAFE_componentWillReceiveProps()</code> та
+              <code>UNSAFE_componentWillUpdate()</code> — це застарілі методи
+              життєвого циклу, які не рекомендується використовувати в нових
+              компонентах.
+            </p>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Повний порядок виклику основних методів
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              Нижче наведено послідовність основних методів під час звичайного
+              монтування та оновлення компонента:
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>MOUNTING
+    |
+    v
+constructor()
+    |
+    v
+static getDerivedStateFromProps()
+    |
+    v
+render()
+    |
+    v
+Додавання до DOM
+    |
+    v
+componentDidMount()
+
+
+UPDATING
+    |
+    v
+static getDerivedStateFromProps()
+    |
+    v
+shouldComponentUpdate()
+    |
+    v
+render()
+    |
+    v
+getSnapshotBeforeUpdate()
+    |
+    v
+Оновлення DOM
+    |
+    v
+componentDidUpdate()
+
+
+UNMOUNTING
+    |
+    v
+componentWillUnmount()
+    |
+    v
+Видалення з DOM</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              <span>Зверни увагу:</span> під час оновлення, якщо
+              <code>shouldComponentUpdate()</code> повертає <code>false</code>,
+              React пропускає подальші етапи оновлення цього компонента.
+            </p>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Практичне використання методів
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              Щоб краще запам'ятати призначення методів, можна орієнтуватися на
+              такі ситуації:
+            </p>
+            <br />
+            <ul class="class-comps__list m-list">
+              <li>
+                Потрібно встановити початковий State —
+                <code>constructor()</code>.
+              </li>
+              <li>
+                Потрібно виконати запит до сервера після появи компонента —
+                <code>componentDidMount()</code>.
+              </li>
+              <li>
+                Потрібно визначити, чи варто пропускати повторний рендеринг —
+                <code>shouldComponentUpdate()</code>.
+              </li>
+              <li>
+                Потрібно отримати інформацію з DOM перед оновленням —
+                <code>getSnapshotBeforeUpdate()</code>.
+              </li>
+              <li>
+                Потрібно виконати дію після оновлення DOM —
+                <code>componentDidUpdate()</code>.
+              </li>
+              <li>
+                Потрібно зупинити таймер або видалити підписку —
+                <code>componentWillUnmount()</code>.
+              </li>
+              <li>
+                Потрібно обробити помилку в дочірньому компоненті —
+                <code>getDerivedStateFromError()</code> та
+                <code>componentDidCatch()</code>.
+              </li>
+            </ul>
+            <br />
+            <p class="class-comps__description">
+              <span>Важливо:</span> не всі методи потрібно використовувати в
+              кожному компоненті. Більшість із них потрібні лише тоді, коли
+              виникає конкретна задача. Для простих компонентів достатньо
+              <code>render()</code> та інших необхідних методів.
+            </p>
+          </div>
+
+          <div class="class-comps__div p15">
+            <h2 class="class-comps__title m-b15 title-adaptation">
+              Порівняння класових і функціональних компонентів (Class Components
+              vs Functional Components)
+            </h2>
+            <p class="class-comps__description">
+              <span>Class Components</span> та
+              <span>Functional Components</span> — це два способи створення
+              компонентів у React. Обидва дозволяють створювати інтерфейс,
+              приймати Props та працювати зі State, але відрізняються
+              синтаксисом і способом керування станом та побічними ефектами.
+            </p>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Основні відмінності
+            </h3>
+            <br />
+            <p><b>1. Створення компонента</b></p>
+            <br />
+            <p class="class-comps__description">
+              Класовий компонент створюється за допомогою JavaScript-класу, який
+              успадковує <code>React.Component</code>. Для відображення JSX у
+              ньому використовується метод <code>render()</code>.
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>class Welcome extends React.Component {
+  render() {
+    return &lt;h1&gt;Hello, React!&lt;/h1&gt;;
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              Функціональний компонент — це звичайна JavaScript-функція, яка
+              повертає JSX.
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function Welcome() {
+  return &lt;h1&gt;Hello, React!&lt;/h1&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p><b>2. Робота з Props</b></p>
+            <br />
+            <p class="class-comps__description">
+              У класових компонентах Props доступні через
+              <code>this.props</code>, а у функціональних передаються як
+              аргумент функції.
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>// Class Component
+class Welcome extends React.Component {
+  render() {
+    return &lt;h1&gt;Hello, {this.props.name}!&lt;/h1&gt;;
+  }
+}
+
+// Functional Component
+function Welcome({ name }) {
+  return &lt;h1&gt;Hello, {name}!&lt;/h1&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p><b>3. Робота зі State</b></p>
+            <br />
+            <p class="class-comps__description">
+              У класових компонентах State зберігається в об'єкті
+              <code>this.state</code>, а для його оновлення використовується
+              <code>this.setState()</code>.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              У функціональних компонентах для керування локальним станом
+              зазвичай використовується Hook <code>useState()</code>.
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>// Class Component
+class Counter extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { count: 0 };
+  }
+
+  render() {
+    return (
+      &lt;button onClick={() =&gt; this.setState({
+        count: this.state.count + 1
+      })}&gt;
+        {this.state.count}
+      &lt;/button&gt;
+    );
+  }
+}
+
+// Functional Component
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+      {count}
+    &lt;/button&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p><b>4. Життєвий цикл</b></p>
+            <br />
+            <p class="class-comps__description">
+              Класові компоненти використовують спеціальні методи життєвого
+              циклу, наприклад <code>componentDidMount()</code>,
+              <code>componentDidUpdate()</code> та
+              <code>componentWillUnmount()</code>.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              У функціональних компонентах для виконання побічних ефектів часто
+              використовується Hook <code>useEffect()</code>. Він може
+              виконувати дії після рендерингу та повертати функцію очищення.
+            </p>
+            <br />
+            <div
+              class="class-comps__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>// Class Component
+componentDidMount() {
+  console.log("Component mounted");
+}
+
+componentWillUnmount() {
+  console.log("Component unmounted");
+}
+
+// Functional Component
+useEffect(() =&gt; {
+  console.log("Component mounted");
+
+  return () =&gt; {
+    console.log("Component cleanup");
+  };
+}, []);</code></pre>
+            </div>
+            <br />
+            <p class="class-comps__description">
+              <span>Важливо:</span> <code>useEffect()</code> не є повною копією
+              методів життєвого циклу. Він має власну логіку виконання, тому не
+              всі lifecycle methods можна безпосередньо замінити одним Effect.
+            </p>
+            <br />
+            <p><b>5. Використання this</b></p>
+            <br />
+            <p class="class-comps__description">
+              У класових компонентах використовується ключове слово
+              <code>this</code> для доступу до Props, State та методів
+              компонента. Іноді потрібно додатково прив'язувати контекст через
+              <code>bind()</code> або використовувати стрілкові функції.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              У функціональних компонентах <code>this</code> для доступу до
+              Props та State не потрібен.
+            </p>
+            <br />
+            <p><b>6. Використання Hooks</b></p>
+            <br />
+            <p class="class-comps__description">
+              Hooks — це спеціальні функції React, які дозволяють функціональним
+              компонентам використовувати State, Effects, Context та інші
+              можливості React.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              Hooks можна викликати лише всередині функціональних компонентів
+              або власних Hooks, дотримуючись Правил Hooks. У класових
+              компонентах Hooks використовувати не можна.
+            </p>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Порівняльна таблиця
+            </h3>
+            <br />
+            <table class="class-comps__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Критерій</th>
+                  <th>Class Components</th>
+                  <th>Functional Components</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Створення</td>
+                  <td>JavaScript-клас</td>
+                  <td>JavaScript-функція</td>
+                </tr>
+                <tr>
+                  <td>Props</td>
+                  <td><code>this.props</code></td>
+                  <td>Аргумент функції</td>
+                </tr>
+                <tr>
+                  <td>State</td>
+                  <td><code>this.state</code></td>
+                  <td><code>useState()</code></td>
+                </tr>
+                <tr>
+                  <td>Оновлення State</td>
+                  <td><code>this.setState()</code></td>
+                  <td>Функція оновлення, наприклад <code>setCount()</code></td>
+                </tr>
+                <tr>
+                  <td>Життєвий цикл</td>
+                  <td>Lifecycle Methods</td>
+                  <td>Hooks, зокрема <code>useEffect()</code></td>
+                </tr>
+                <tr>
+                  <td>Ключове слово this</td>
+                  <td>Використовується</td>
+                  <td>Не потрібне для Props і State</td>
+                </tr>
+                <tr>
+                  <td>Hooks</td>
+                  <td>Не підтримуються</td>
+                  <td>Підтримуються</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <h3 class="class-comps__subtitle velvet-dusk">
+              Які компоненти використовувати сьогодні?
+            </h3>
+            <br />
+            <p class="class-comps__description">
+              У сучасній розробці React рекомендується використовувати
+              <span>Functional Components</span> разом із Hooks. Вони мають
+              простіший синтаксис, не потребують роботи з <code>this</code> та
+              дозволяють зручно повторно використовувати логіку за допомогою
+              власних Hooks.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              <span>Class Components</span> досі підтримуються React, тому їх
+              можна зустріти в старіших проєктах. Також класові компоненти
+              традиційно використовуються для створення Error Boundaries.
+            </p>
+            <br />
+            <p class="class-comps__description">
+              <span>Висновок:</span> обидва типи компонентів дозволяють
+              створювати React-інтерфейси, але для нових проєктів зазвичай
+              обирають функціональні компоненти з Hooks.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

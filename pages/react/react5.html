@@ -1,0 +1,1683 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Props</title>
+    <link rel="stylesheet" href="../../fonts/stylesheet.css" />
+    <link rel="stylesheet" href="../../styles/styles.css" />
+    <link rel="stylesheet" href="../../styles/media.css" />
+  </head>
+  <body>
+    <header class="header background-accent center-txt basic-padding">
+      <div class="container">
+        <div class="header__div flex column gap">
+          <h1 class="header__title">Props and data transmission</h1>
+          <p class="header__description peach-veil fs15">
+            read-only inputs that allow React components to receive data from
+            parent components and use it to display dynamic content
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="background basic-padding">
+      <section class="props">
+        <div class="container props__container">
+          <div class="props__div border-bottom p15">
+            <h2 class="props__title m-b15 title-adaptation">
+              Що таке пропси (What are Props)?
+            </h2>
+            <p class="props__description">
+              <span>Props (Properties, пропси)</span> — це спеціальний механізм
+              React, який дозволяє передавати дані від батьківського компонента
+              до дочірнього. Завдяки Props компоненти можуть отримувати
+              інформацію ззовні та використовувати її для відображення
+              динамічного вмісту.
+            </p>
+            <br />
+            <p class="props__description">
+              Простіше кажучи, Props — це спосіб передати одному компоненту
+              інформацію, яку він зможе використати всередині себе.
+            </p>
+            <br />
+            <p class="props__description">
+              Наприклад, уявімо, що ми створюємо інтернет-магазин. У ньому є
+              компонент картки товару, який використовується для відображення
+              різних товарів. Замість того щоб створювати окремий компонент для
+              кожного товару, ми можемо передавати йому різні дані через Props:
+            </p>
+            <ul class="props__list m-list">
+              <li>назву товару;</li>
+              <li>ціну;</li>
+              <li>зображення;</li>
+              <li>опис.</li>
+            </ul>
+            <br />
+            <p class="props__description">
+              Таким чином, один компонент може відображати багато різних
+              товарів, залежно від отриманих Props.
+            </p>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">Як працюють Props?</h3>
+            <br />
+            <p class="props__description">У React є два основні поняття:</p>
+            <br />
+            <ul class="props__list m-list">
+              <li>
+                <span>Батьківський компонент (Parent Component)</span> —
+                компонент, який передає дані іншому компоненту.
+              </li>
+              <li>
+                <span>Дочірній компонент (Child Component)</span> — компонент,
+                який отримує та використовує передані дані.
+              </li>
+            </ul>
+            <br />
+            <p class="props__description">Розглянемо простий приклад:</p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function Greeting(props) {
+  return &lt;h1&gt;Hello, {props.name}!&lt;/h1&gt;;
+}
+
+function App() {
+  return &lt;Greeting name="Alex" /&gt;;
+}
+
+export default App;</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <br />
+            <ol class="props__list m-list">
+              <li>Компонент <code>App</code> є батьківським компонентом.</li>
+              <li>
+                Усередині нього викликається компонент <code>Greeting</code>.
+              </li>
+              <li>
+                Через атрибут <code>name="Alex"</code> компоненту передається
+                значення <code>"Alex"</code>.
+              </li>
+              <li>
+                Компонент <code>Greeting</code> отримує ці дані через параметр
+                <code>props</code>.
+              </li>
+              <li>
+                За допомогою <code>props.name</code> отримуємо передане значення
+                та відображаємо його на сторінці.
+              </li>
+            </ol>
+            <br />
+            <p class="props__description">
+              <span>Результат:</span> на сторінці відобразиться заголовок
+              <code>Hello, Alex!</code>.
+            </p>
+            <br />
+            <p class="props__description">
+              <span>Важливо:</span> Props дозволяють повторно використовувати
+              один компонент із різними даними. При цьому сам компонент не
+              повинен знати, звідки саме надійшла інформація — він просто
+              отримує її та використовує.
+            </p>
+          </div>
+
+          <div class="props__div border-bottom p15">
+            <h2 class="props__title m-b15 title-adaptation">
+              Передавання пропсів (Passing Props)
+            </h2>
+            <p class="props__description">
+              <span>Passing Props (Передавання пропсів)</span> — це процес
+              передавання даних від батьківського компонента до дочірнього за
+              допомогою атрибутів, які вказуються під час використання
+              компонента в JSX.
+            </p>
+            <br />
+            <p class="props__description">
+              Кожен переданий атрибут стає властивістю об'єкта
+              <code>props</code>, через який дочірній компонент отримує доступ
+              до цих даних.
+            </p>
+            <br />
+            <p class="props__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="props__code-box fig-nectar">
+              <pre><code>&lt;ComponentName propName="value" /&gt;</code></pre>
+            </div>
+            <br />
+            <p class="props__description">Де:</p>
+            <ul class="props__list m-list">
+              <li><code>ComponentName</code> — назва дочірнього компонента;</li>
+              <li><code>propName</code> — назва властивості, яку передаємо;</li>
+              <li><code>value</code> — значення, яке передаємо компоненту.</li>
+            </ul>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">
+              Передавання різних типів даних
+            </h3>
+            <br />
+            <p class="props__description">
+              Через Props можна передавати різні типи даних: рядки, числа,
+              булеві значення, змінні, масиви, об'єкти та навіть функції.
+            </p>
+            <br />
+            <p class="props__description">
+              <span>1. Рядки (Strings)</span>
+            </p>
+            <br />
+            <p class="props__description">
+              Рядки можна передавати безпосередньо в подвійних або одинарних
+              лапках.
+            </p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function Greeting(props) {
+  return &lt;h1&gt;Hello, {props.name}!&lt;/h1&gt;;
+}
+
+function App() {
+  return &lt;Greeting name="Alex" /&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              <span>2. Числа (Numbers)</span>
+            </p>
+            <br />
+            <p class="props__description">
+              Числові значення передаються у фігурних дужках, щоб React сприймав
+              їх як JavaScript-значення, а не як текст.
+            </p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function Product(props) {
+  return &lt;p&gt;Price: {props.price} $&lt;/p&gt;;
+}
+
+function App() {
+  return &lt;Product price={100} /&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              <span>3. Булеві значення (Booleans)</span>
+            </p>
+            <br />
+            <p class="props__description">
+              Булеві значення <code>true</code> та <code>false</code> також
+              передаються у фігурних дужках. Вони часто використовуються для
+              керування умовним відображенням елементів.
+            </p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function User(props) {
+  return (
+    &lt;p&gt;
+      {props.isOnline ? "Online" : "Offline"}
+    &lt;/p&gt;
+  );
+}
+
+function App() {
+  return &lt;User isOnline={true} /&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              <span>4. Змінні та вирази (Variables and Expressions)</span>
+            </p>
+            <br />
+            <p class="props__description">
+              Якщо потрібно передати значення змінної або результат
+              JavaScript-виразу, використовуємо фігурні дужки.
+            </p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  const userName = "Alex";
+  const age = 25;
+
+  return &lt;User name={userName} age={age} /&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              <span>5. Масиви та об'єкти (Arrays and Objects)</span>
+            </p>
+            <br />
+            <p class="props__description">
+              Масиви та об'єкти також передаються у фігурних дужках, оскільки
+              вони є JavaScript-значеннями.
+            </p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function User(props) {
+  return (
+    &lt;p&gt;{props.user.name}&lt;/p&gt;
+  );
+}
+
+function App() {
+  const user = {
+    name: "Alex",
+    age: 25
+  };
+
+  const skills = ["HTML", "CSS", "JavaScript"];
+
+  return (
+    &lt;&gt;
+      &lt;User user={user} /&gt;
+      &lt;Skills items={skills} /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              <span>6. Функції (Functions)</span>
+            </p>
+            <br />
+            <p class="props__description">
+              Через Props можна передавати функції. Це дозволяє дочірньому
+              компоненту викликати функцію, яка була створена в батьківському
+              компоненті.
+            </p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function Button(props) {
+  return (
+    &lt;button onClick={props.onClick}&gt;
+      Click me
+    &lt;/button&gt;
+  );
+}
+
+function App() {
+  function handleClick() {
+    alert("Button clicked!");
+  }
+
+  return &lt;Button onClick={handleClick} /&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              <span>Важливо:</span> рядки можна передавати безпосередньо в
+              лапках, а числа, булеві значення, змінні, масиви, об'єкти та
+              функції — у фігурних дужках. Це правило допомагає React правильно
+              розпізнавати тип переданих даних.
+            </p>
+          </div>
+
+          <div class="props__div border-bottom p15">
+            <h2 class="props__title m-b15 title-adaptation">
+              Отримання доступу до пропсів (Accessing Props)
+            </h2>
+            <p class="props__description">
+              <span>Accessing Props (Доступ до пропсів)</span> — це процес
+              отримання та використання даних, які батьківський компонент
+              передав дочірньому через об'єкт <code>props</code>.
+            </p>
+            <br />
+            <p class="props__description">
+              Щоб використовувати передані дані, дочірній компонент отримує
+              параметр
+              <code>props</code> у своїй функції та звертається до потрібних
+              властивостей через крапку.
+            </p>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">
+              Доступ через об'єкт props
+            </h3>
+            <br />
+            <p class="props__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="props__code-box fig-nectar">
+              <pre><code>function Component(props) {
+  return &lt;element&gt;{props.propertyName}&lt;/element&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              Де <code>propertyName</code> — назва властивості, яку батьківський
+              компонент передав дочірньому.
+            </p>
+            <br />
+            <p class="props__description">Розглянемо приклад:</p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function User(props) {
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;{props.name}&lt;/h2&gt;
+      &lt;p&gt;Age: {props.age}&lt;/p&gt;
+      &lt;p&gt;City: {props.city}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;User
+      name="Alex"
+      age={25}
+      city="London"
+    /&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              У цьому прикладі компонент <code>User</code> отримує три
+              властивості: <code>name</code>, <code>age</code> та
+              <code>city</code>. Щоб отримати їхні значення, використовуємо:
+            </p>
+            <ul class="props__list m-list">
+              <li><code>props.name</code> — отримує ім'я користувача;</li>
+              <li><code>props.age</code> — отримує вік користувача;</li>
+              <li><code>props.city</code> — отримує місто користувача.</li>
+            </ul>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">Деструктуризація Props</h3>
+            <br />
+            <p class="props__description">
+              <span>Destructuring Props (Деструктуризація пропсів)</span> — це
+              спосіб отримати окремі властивості об'єкта
+              <code>props</code> безпосередньо в параметрах функції компонента.
+            </p>
+            <br />
+            <p class="props__description">
+              Замість того щоб щоразу звертатися до властивостей через
+              <code>props.name</code>, <code>props.age</code> тощо, можна одразу
+              витягнути потрібні значення за допомогою деструктуризації.
+            </p>
+            <br />
+            <p class="props__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="props__code-box fig-nectar">
+              <pre><code>function Component({ propertyName }) {
+  return &lt;element&gt;{propertyName}&lt;/element&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="props__description">Приклад:</p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function User({ name, age, city }) {
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;{name}&lt;/h2&gt;
+      &lt;p&gt;Age: {age}&lt;/p&gt;
+      &lt;p&gt;City: {city}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;User
+      name="Alex"
+      age={25}
+      city="London"
+    /&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              Результат буде таким самим, як і в попередньому прикладі. Різниця
+              лише в способі отримання даних.
+            </p>
+            <br />
+            <p class="props__description">
+              <span>Важливо:</span> Деструктуризація не змінює самі Props і не
+              створює нові дані. Вона лише дозволяє зручніше отримувати доступ
+              до вже переданих властивостей. Цей спосіб часто використовують у
+              React-компонентах, оскільки він робить код коротшим і
+              читабельнішим.
+            </p>
+          </div>
+
+          <div class="props__div border-bottom p15">
+            <h2 class="props__title m-b15 title-adaptation">
+              Передавання дочірнього вмісту (Children Props)
+            </h2>
+            <p class="props__description">
+              <span>Children Props (Дочірній вміст)</span> — це спеціальна
+              властивість React, яка дозволяє передавати вміст усередину
+              компонента між його відкривальним та закривальним JSX-тегами.
+            </p>
+            <br />
+            <p class="props__description">
+              На відміну від звичайних Props, які передаються через атрибути
+              компонента,
+              <code>children</code> дозволяє передавати безпосередньо
+              JSX-елементи, текст або навіть інші компоненти.
+            </p>
+            <br />
+            <p class="props__description">
+              Простіше кажучи, <code>children</code> — це все, що ми розміщуємо
+              всередині компонента під час його використання.
+            </p>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">Як працює children?</h3>
+            <br />
+            <p class="props__description">
+              Коли ми передаємо вміст між тегами компонента, React автоматично
+              поміщає його в спеціальну властивість <code>props.children</code>.
+              Дочірній компонент може отримати цей вміст і відобразити його у
+              потрібному місці.
+            </p>
+            <br />
+            <p class="props__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="props__code-box fig-nectar">
+              <pre><code>function Component({ children }) {
+  return (
+    &lt;div&gt;
+      {children}
+    &lt;/div&gt;
+  );
+}
+
+// Використання компонента
+&lt;Component&gt;
+  Content
+&lt;/Component&gt;</code></pre>
+            </div>
+            <br />
+            <p class="props__description">Розглянемо приклад:</p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function Card({ children }) {
+  return (
+    &lt;div className="card"&gt;
+      {children}
+    &lt;/div&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;Card&gt;
+      &lt;h2&gt;Welcome!&lt;/h2&gt;
+      &lt;p&gt;This is a card component.&lt;/p&gt;
+    &lt;/Card&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="props__list m-list">
+              <li>
+                Створюється компонент <code>Card</code>, який отримує
+                <code>children</code> через Props.
+              </li>
+              <li>
+                Усередині компонента <code>App</code> відкривається тег
+                <code>Card</code>.
+              </li>
+              <li>
+                Між тегами <code>Card</code> розміщуються заголовок та абзац.
+              </li>
+              <li>
+                React передає ці елементи в компонент <code>Card</code> через
+                властивість <code>children</code>.
+              </li>
+              <li>
+                Компонент <code>Card</code> відображає отриманий вміст усередині
+                свого контейнера <code>div</code>.
+              </li>
+            </ol>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">
+              Що можна передавати через children?
+            </h3>
+            <br />
+            <p class="props__description">
+              Через <code>children</code> можна передавати різні типи вмісту:
+            </p>
+            <ul class="props__list m-list">
+              <li>звичайний текст;</li>
+              <li>HTML-елементи та JSX-розмітку;</li>
+              <li>інші React-компоненти;</li>
+              <li>комбінацію тексту та різних елементів.</li>
+            </ul>
+            <br />
+            <p class="props__description">
+              Наприклад, можна передати інший компонент:
+            </p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function Button({ children }) {
+  return &lt;button&gt;{children}&lt;/button&gt;;
+}
+
+function App() {
+  return (
+    &lt;Button&gt;
+      &lt;span&gt;Click me&lt;/span&gt;
+    &lt;/Button&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              У цьому випадку компонент <code>Button</code> отримує елемент
+              <code>span</code> через <code>children</code> і відображає його
+              всередині кнопки.
+            </p>
+            <br />
+            <p class="props__description">
+              <span>Важливо:</span> <code>children</code> — це звичайна
+              властивість об'єкта Props, яку React заповнює вмістом, розміщеним
+              між тегами компонента. Якщо компонент використовують як
+              самозакривний тег, наприклад <code>&lt;Card /&gt;</code>, то
+              <code>children</code>
+              зазвичай буде відсутнім.
+            </p>
+          </div>
+
+          <div class="props__div border-bottom p15">
+            <h2 class="props__title m-b15 title-adaptation">
+              Значення за замовчуванням (Default Props)
+            </h2>
+            <p class="props__description">
+              <span>Default Props (Значення за замовчуванням)</span> — це
+              значення, які компонент використовує автоматично, якщо
+              батьківський компонент не передав відповідну властивість або
+              передав їй значення <code>undefined</code>.
+            </p>
+            <br />
+            <p class="props__description">
+              Значення за замовчуванням дозволяють зробити компоненти більш
+              універсальними та уникнути помилок, які можуть виникнути через
+              відсутність певних даних.
+            </p>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">
+              Значення за замовчуванням через деструктуризацію
+            </h3>
+            <br />
+            <p class="props__description">
+              У сучасному React найчастіше значення за замовчуванням задають
+              безпосередньо під час деструктуризації Props у параметрах
+              компонента.
+            </p>
+            <br />
+            <p class="props__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="props__code-box fig-nectar f-s-adaptation">
+              <pre><code>function Component({ propName = defaultValue }) {
+  return &lt;element&gt;{propName}&lt;/element&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="props__description">Де:</p>
+            <ul class="props__list m-list">
+              <li><code>propName</code> — назва властивості;</li>
+              <li>
+                <code>defaultValue</code> — значення, яке використовується за
+                замовчуванням.
+              </li>
+            </ul>
+            <br />
+            <p class="props__description">Розглянемо приклад:</p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function Greeting({ name = "Guest" }) {
+  return &lt;h1&gt;Hello, {name}!&lt;/h1&gt;;
+}
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;Greeting name="Alex" /&gt;
+      &lt;Greeting /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              <span>Результат:</span>
+            </p>
+            <ul class="props__list m-list">
+              <li>Перший компонент відобразить <code>Hello, Alex!</code>.</li>
+              <li>Другий компонент відобразить <code>Hello, Guest!</code>.</li>
+            </ul>
+            <br />
+            <p class="props__description">
+              Якщо властивість <code>name</code> передана, компонент
+              використовує отримане значення. Якщо її не передали,
+              використовується <code>"Guest"</code>.
+            </p>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">
+              Особливості значень за замовчуванням
+            </h3>
+            <br />
+            <p class="props__description">
+              Значення за замовчуванням застосовуються лише тоді, коли
+              властивість має значення <code>undefined</code> або взагалі не
+              передана.
+            </p>
+            <br />
+            <p class="props__description">
+              Якщо передати <code>null</code>, <code>false</code>,
+              <code>0</code> або порожній рядок <code>""</code>, React збереже
+              передане значення, а значення за замовчуванням не застосує.
+            </p>
+            <br />
+            <p class="props__description">Наприклад:</p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function User({ name = "Guest" }) {
+  return &lt;p&gt;{name}&lt;/p&gt;;
+}
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;User /&gt;
+      &lt;User name={undefined} /&gt;
+      &lt;User name={null} /&gt;
+      &lt;User name="" /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              <span>Результат:</span>
+            </p>
+            <ul class="props__list m-list">
+              <li>Перший компонент відобразить <code>Guest</code>.</li>
+              <li>Другий компонент також відобразить <code>Guest</code>.</li>
+              <li>Третій компонент отримає <code>null</code>.</li>
+              <li>Четвертий компонент отримає порожній рядок.</li>
+            </ul>
+            <br />
+            <p class="props__description">
+              <span>Важливо:</span> Значення за замовчуванням — це не спосіб
+              автоматично заповнювати всі відсутні або порожні значення. Воно
+              використовується тільки для <code>undefined</code>. Також його не
+              слід плутати з умовними операторами або логікою обробки порожніх
+              рядків і <code>null</code>.
+            </p>
+          </div>
+
+          <div class="props__div border-bottom p15">
+            <h2 class="props__title m-b15 title-adaptation">
+              Незмінність пропсів (Props are Read-Only)
+            </h2>
+            <p class="props__description">
+              <span>Read-Only Props (Незмінні пропси)</span> — це принцип React,
+              відповідно до якого компонент не повинен змінювати Props, які він
+              отримав від батьківського компонента.
+            </p>
+            <br />
+            <p class="props__description">
+              Простіше кажучи, дочірній компонент може читати та використовувати
+              отримані дані, але не повинен змінювати їхні значення.
+            </p>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">
+              Чому Props не можна змінювати?
+            </h3>
+            <br />
+            <p class="props__description">
+              React дотримується принципу одностороннього потоку даних (One-Way
+              Data Flow): дані передаються від батьківського компонента до
+              дочірнього.
+            </p>
+            <p class="props__description">
+              Якщо дочірній компонент самостійно змінюватиме отримані Props, це
+              може зробити поведінку застосунку непередбачуваною та ускладнити
+              відстеження змін у даних.
+            </p>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">
+              Приклад неправильного використання Props
+            </h3>
+            <br />
+            <p class="props__description">
+              У наступному прикладі дочірній компонент намагається змінити
+              значення властивості <code>name</code>, отриманої від
+              батьківського компонента:
+            </p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function User({ name }) {
+  name = "Alex";
+
+  return &lt;h2&gt;{name}&lt;/h2&gt;;
+}
+
+function App() {
+  return &lt;User name="John" /&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              У цьому прикладі параметр <code>name</code> переприсвоюється, але
+              це не змінює значення Props у батьківському компоненті. Такий
+              підхід не відповідає принципу незмінності Props.
+            </p>
+            <br />
+            <p class="props__description">
+              <span>Важливо:</span> Props не потрібно змінювати навіть тоді,
+              коли компонент отримує об'єкти або масиви. Не можна змінювати
+              їхній вміст безпосередньо, оскільки це також порушує принцип
+              незмінності даних.
+            </p>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">
+              Як правильно працювати зі зміною даних?
+            </h3>
+            <br />
+            <p class="props__description">
+              Якщо компоненту потрібно змінювати певні дані, для цього в React
+              використовують <code>State</code> (стан). State дозволяє
+              компоненту зберігати власні дані та оновлювати їх у відповідь на
+              дії користувача або інші події.
+            </p>
+            <br />
+            <p class="props__description">
+              Наприклад, якщо потрібно реалізувати кнопку, яка змінює ім'я,
+              можна використати <code>useState</code>:
+            </p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useState } from "react";
+
+function User({ initialName }) {
+  const [name, setName] = useState(initialName);
+
+  function changeName() {
+    setName("Alex");
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;{name}&lt;/h2&gt;
+      &lt;button onClick={changeName}&gt;
+        Change name
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+function App() {
+  return &lt;User initialName="John" /&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="props__list m-list">
+              <li>
+                Батьківський компонент передає початкове ім'я через
+                <code>initialName</code>.
+              </li>
+              <li>Дочірній компонент отримує його через Props.</li>
+              <li>
+                За допомогою <code>useState</code> створюється власний стан
+                компонента <code>name</code>.
+              </li>
+              <li>
+                Після натискання кнопки викликається
+                <code>setName("Alex")</code>.
+              </li>
+              <li>
+                React оновлює стан і повторно відображає компонент із новим
+                ім'ям.
+              </li>
+            </ol>
+            <br />
+            <p class="props__description">
+              <span>Важливо:</span> Значення Props можна використовувати для
+              ініціалізації State, якщо це відповідає логіці компонента. Однак
+              початкове значення стану не синхронізується автоматично з
+              подальшими змінами Props.
+            </p>
+          </div>
+
+          <div class="props__div border-bottom p15">
+            <h2 class="props__title m-b15 title-adaptation">
+              Односторонній потік даних (One-Way Data Flow)
+            </h2>
+            <p class="props__description">
+              <span>One-Way Data Flow (Односторонній потік даних)</span> — це
+              принцип React, відповідно до якого дані передаються в одному
+              напрямку: від батьківського компонента до дочірнього через Props.
+            </p>
+            <br />
+            <p class="props__description">
+              Це означає, що дочірній компонент отримує дані від батьківського,
+              використовує їх для відображення свого вмісту, але не може
+              безпосередньо змінювати дані батьківського компонента.
+            </p>
+            <br />
+            <p class="props__description">
+              Розглянемо просту схему взаємодії компонентів:
+            </p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>Parent Component
+       |
+       | Props
+       v
+Child Component
+       |
+       v
+Uses received data</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              <span>Як це працює:</span>
+            </p>
+            <ol class="props__list m-list">
+              <li>Батьківський компонент зберігає або отримує певні дані.</li>
+              <li>Він передає ці дані дочірньому компоненту через Props.</li>
+              <li>
+                Дочірній компонент отримує Props та використовує їх для
+                формування свого інтерфейсу.
+              </li>
+              <li>
+                Якщо дані в батьківському компоненті змінюються, React передає
+                оновлені значення дочірньому компоненту під час наступного
+                відображення.
+              </li>
+            </ol>
+            <br />
+            <p class="props__description">
+              Розглянемо приклад, у якому батьківський компонент передає ім'я
+              користувача дочірньому компоненту:
+            </p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function User({ name }) {
+  return &lt;h2&gt;User: {name}&lt;/h2&gt;;
+}
+
+function App() {
+  const userName = "Alex";
+
+  return &lt;User name={userName} /&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              У цьому прикладі компонент <code>App</code> передає значення
+              <code>userName</code> дочірньому компоненту
+              <code>User</code> через Props. Компонент <code>User</code> отримує
+              це значення та відображає його.
+            </p>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">
+              Як передати інформацію від дочірнього компонента до батьківського?
+            </h3>
+            <br />
+            <p class="props__description">
+              Хоча Props передаються тільки від батьківського компонента до
+              дочірнього, React дозволяє організувати зворотну взаємодію за
+              допомогою функцій.
+            </p>
+            <br />
+            <p class="props__description">
+              Батьківський компонент створює функцію та передає її дочірньому
+              через Props. Дочірній компонент може викликати цю функцію, щоб
+              повідомити батьківський про певну подію або передати йому дані.
+            </p>
+            <br />
+            <p class="props__description">Розглянемо приклад:</p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function Child({ onSendMessage }) {
+  return (
+    &lt;button onClick={() =&gt; onSendMessage("Hello, Parent!")}&gt;
+      Send message
+    &lt;/button&gt;
+  );
+}
+
+function App() {
+  function handleMessage(message) {
+    console.log(message);
+  }
+
+  return &lt;Child onSendMessage={handleMessage} /&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ol class="props__list m-list">
+              <li>
+                Батьківський компонент <code>App</code> створює функцію
+                <code>handleMessage</code>.
+              </li>
+              <li>
+                Функція передається дочірньому компоненту через Props під назвою
+                <code>onSendMessage</code>.
+              </li>
+              <li>
+                Після натискання кнопки дочірній компонент викликає цю функцію
+                та передає їй повідомлення.
+              </li>
+              <li>
+                Батьківський компонент отримує повідомлення та виводить його в
+                консоль.
+              </li>
+            </ol>
+            <br />
+            <p class="props__description">
+              <span>Важливо:</span> Передавання функції дочірньому компоненту не
+              змінює напрямок потоку Props. Сама функція передається від
+              батьківського до дочірнього, а її виклик дозволяє дочірньому
+              компоненту повідомити батьківський про певну подію.
+            </p>
+          </div>
+
+          <div class="props__div border-bottom p15">
+            <h2 class="props__title m-b15 title-adaptation">
+              Передавання пропсів через кілька рівнів компонентів (Props
+              Drilling)
+            </h2>
+            <p class="props__description">
+              <span
+                >Props Drilling (Передавання пропсів через кілька рівнів)</span
+              >
+              — це ситуація в React, коли дані потрібно передати від
+              батьківського компонента до глибоко вкладеного дочірнього
+              компонента через декілька проміжних компонентів, які самі ці дані
+              не використовують.
+            </p>
+            <br />
+            <p class="props__description">
+              Простіше кажучи, Props Drilling виникає тоді, коли компонент
+              передає Props іншому компоненту лише для того, щоб той передав їх
+              далі.
+            </p>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">
+              Як виникає Props Drilling?
+            </h3>
+            <br />
+            <p class="props__description">
+              Уявімо, що в нас є декілька вкладених компонентів:
+            </p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>App
+ |
+ v
+Parent
+ |
+ v
+Child
+ |
+ v
+User</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              Компонент <code>App</code> має дані користувача, які потрібно
+              передати компоненту <code>User</code>. Але між ними знаходяться ще
+              два компоненти — <code>Parent</code> та <code>Child</code>.
+            </p>
+            <br />
+            <p class="props__description">
+              Щоб <code>User</code> отримав ці дані, кожен проміжний компонент
+              повинен прийняти відповідні Props та передати їх наступному
+              компоненту.
+            </p>
+            <br />
+            <p class="props__description">Розглянемо приклад:</p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function User({ name }) {
+  return &lt;h2&gt;User: {name}&lt;/h2&gt;;
+}
+
+function Child({ name }) {
+  return &lt;User name={name} /&gt;;
+}
+
+function Parent({ name }) {
+  return &lt;Child name={name} /&gt;;
+}
+
+function App() {
+  const userName = "Alex";
+
+  return &lt;Parent name={userName} /&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="props__list m-list">
+              <li>
+                Компонент <code>App</code> створює змінну
+                <code>userName</code> зі значенням <code>"Alex"</code>.
+              </li>
+              <li>
+                <code>App</code> передає значення компоненту
+                <code>Parent</code>.
+              </li>
+              <li>
+                <code>Parent</code> отримує <code>name</code> і передає його
+                компоненту <code>Child</code>.
+              </li>
+              <li>
+                <code>Child</code> отримує те саме значення та передає його
+                компоненту <code>User</code>.
+              </li>
+              <li>
+                <code>User</code> використовує отримане значення та відображає
+                ім'я користувача.
+              </li>
+            </ol>
+            <br />
+            <p class="props__description">
+              У цьому прикладі компоненти <code>Parent</code> та
+              <code>Child</code> не використовують <code>name</code> для
+              власного відображення. Вони лише передають його далі, що і є
+              прикладом Props Drilling.
+            </p>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">Недоліки Props Drilling</h3>
+            <br />
+            <p class="props__description">
+              Коли компонентів стає багато, таке передавання даних може
+              ускладнити структуру застосунку та зробити код менш зручним для
+              підтримки.
+            </p>
+            <br />
+            <ul class="props__list m-list">
+              <li>
+                <span>Зайві Props:</span> проміжні компоненти отримують дані,
+                які їм фактично не потрібні.
+              </li>
+              <li>
+                <span>Складність підтримки:</span> якщо потрібно змінити назву
+                або спосіб передавання властивості, доведеться оновлювати
+                декілька компонентів.
+              </li>
+              <li>
+                <span>Ускладнення структури:</span> що глибше вкладені
+                компоненти, то більше проміжних передач даних потрібно
+                організувати.
+              </li>
+            </ul>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">
+              Як уникнути Props Drilling?
+            </h3>
+            <br />
+            <p class="props__description">
+              Для зменшення кількості проміжних передач даних у React існують
+              різні підходи:
+            </p>
+            <br />
+            <ul class="props__list m-list">
+              <li>
+                <span>Context API:</span> дозволяє передавати дані компонентам
+                без необхідності вручну передавати Props через кожен проміжний
+                рівень.
+              </li>
+              <li>
+                <span>Component Composition:</span> дозволяє будувати компоненти
+                з інших компонентів та передавати готові елементи через
+                <code>children</code> або інші Props.
+              </li>
+              <li>
+                <span>State Management Libraries:</span> спеціальні бібліотеки,
+                наприклад Redux або Zustand, допомагають організовувати спільний
+                стан між багатьма компонентами.
+              </li>
+            </ul>
+            <br />
+            <p class="props__description">
+              <span>Важливо:</span> Props Drilling не є помилкою або забороненим
+              підходом. Для невеликих компонентних структур він цілком
+              нормальний. Проблемою він стає тоді, коли передавання Props через
+              багато рівнів робить код складним для розуміння та підтримки.
+            </p>
+          </div>
+
+          <div class="props__div border-bottom p15">
+            <h2 class="props__title m-b15 title-adaptation">
+              Перевірка типів Props (PropTypes)
+            </h2>
+            <p class="props__description">
+              <span>PropTypes</span> — це механізм перевірки типів властивостей
+              компонентів React, який дозволяє визначити, які дані компонент
+              очікує отримати через Props, та виявляти невідповідності типів.
+            </p>
+            <br />
+            <p class="props__description">
+              Наприклад, якщо компонент очікує отримати ім'я користувача у
+              вигляді рядка, але замість нього отримує число, PropTypes може
+              вивести попередження в консоль браузера під час розробки.
+            </p>
+            <br />
+            <p class="props__description">
+              PropTypes допомагають зробити компоненти зрозумілішими та
+              полегшують пошук помилок, пов'язаних із неправильними даними.
+            </p>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">Встановлення PropTypes</h3>
+            <br />
+            <p class="props__description">
+              У сучасному React PropTypes використовуються як окрема бібліотека,
+              тому її потрібно встановити в проєкт:
+            </p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>npm install prop-types</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              Після встановлення бібліотеку потрібно імпортувати у файл
+              компонента:
+            </p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>import PropTypes from "prop-types";</code></pre>
+            </div>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">Визначення типів Props</h3>
+            <br />
+            <p class="props__description">
+              Для перевірки властивостей компонента використовується спеціальна
+              властивість <code>propTypes</code>. У ній зазначають назви Props
+              та типи даних, які вони повинні отримувати.
+            </p>
+            <br />
+            <p class="props__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="props__code-box fig-nectar">
+              <pre><code>Component.propTypes = {
+  propName: PropTypes.dataType
+};</code></pre>
+            </div>
+            <br />
+            <p class="props__description">Де:</p>
+            <ul class="props__list m-list">
+              <li><code>Component</code> — назва компонента;</li>
+              <li>
+                <code>propTypes</code> — об'єкт із правилами перевірки Props;
+              </li>
+              <li><code>propName</code> — назва властивості;</li>
+              <li><code>PropTypes.dataType</code> — очікуваний тип даних.</li>
+            </ul>
+            <br />
+            <p class="props__description">Розглянемо приклад:</p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import PropTypes from "prop-types";
+
+function User({ name, age, isOnline }) {
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;{name}&lt;/h2&gt;
+      &lt;p&gt;Age: {age}&lt;/p&gt;
+      &lt;p&gt;{isOnline ? "Online" : "Offline"}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+User.propTypes = {
+  name: PropTypes.string,
+  age: PropTypes.number,
+  isOnline: PropTypes.bool
+};
+
+export default User;</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              У цьому прикладі визначено три правила:
+            </p>
+            <ul class="props__list m-list">
+              <li><code>name: PropTypes.string</code> — очікується рядок;</li>
+              <li><code>age: PropTypes.number</code> — очікується число;</li>
+              <li>
+                <code>isOnline: PropTypes.bool</code> — очікується булеве
+                значення.
+              </li>
+            </ul>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">Основні типи PropTypes</h3>
+            <br />
+            <p class="props__description">
+              PropTypes надає готові перевірки для найпоширеніших типів даних:
+            </p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>PropTypes.string   // Рядок
+PropTypes.number   // Число
+PropTypes.bool     // Булеве значення
+PropTypes.array    // Масив
+PropTypes.object   // Об'єкт
+PropTypes.func     // Функція
+
+PropTypes.node
+// Будь-який вміст, який React може відобразити
+
+PropTypes.element  // React-елемент</code></pre>
+            </div>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">
+              Обов'язкові Props (isRequired)
+            </h3>
+            <br />
+            <p class="props__description">
+              За замовчуванням усі перевірки PropTypes є необов'язковими. Якщо
+              потрібно вказати, що компонент обов'язково повинен отримати певну
+              властивість, використовують <code>isRequired</code>.
+            </p>
+            <br />
+            <p class="props__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="props__code-box fig-nectar">
+              <pre><code>propName: PropTypes.string.isRequired</code></pre>
+            </div>
+            <br />
+            <p class="props__description">Наприклад:</p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>User.propTypes = {
+  name: PropTypes.string.isRequired,
+  age: PropTypes.number
+};</code></pre>
+            </div>
+            <br />
+            <p class="props__description">
+              У цьому випадку властивість <code>name</code> є обов'язковою, а
+              <code>age</code> можна не передавати.
+            </p>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">Обмеження PropTypes</h3>
+            <br />
+            <p class="props__description">
+              Важливо розуміти, що PropTypes не змінюють отримані дані та не
+              зупиняють виконання застосунку. Вони лише виводять попередження в
+              консолі під час розробки, якщо дані не відповідають заданим
+              правилам.
+            </p>
+            <br />
+            <p class="props__description">
+              Також PropTypes не замінюють TypeScript, який дозволяє перевіряти
+              типи даних на етапі розробки та виявляти багато помилок ще до
+              запуску застосунку.
+            </p>
+            <br />
+            <p class="props__description">
+              <span>Важливо:</span> У сучасних React-проєктах для перевірки
+              типів часто використовують TypeScript. PropTypes залишаються
+              корисними для JavaScript-проєктів, але в React 19 перевірка
+              PropTypes для функціональних компонентів більше не виконується
+              самим React. Тому цей механізм варто розглядати як додатковий або
+              застарілий підхід, а не як основний спосіб типізації сучасних
+              компонентів.
+            </p>
+          </div>
+
+          <div class="props__div border-bottom p15">
+            <h2 class="props__title m-b15 title-adaptation">
+              Відмінності між Props та State (Props vs State)
+            </h2>
+            <p class="props__description">
+              <span>Props vs State</span> — це порівняння двох способів
+              зберігання та передавання даних у React. Props отримують
+              компоненти від батьківських компонентів, а State — це власний стан
+              компонента, який він може змінювати.
+            </p>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">Основні відмінності</h3>
+            <br />
+            <ul class="props__list m-list">
+              <li>
+                <b>Props</b> — передаються від батьківського компонента до
+                дочірнього. Компонент не повинен змінювати отримані props.
+              </li>
+              <li>
+                <b>State</b> — належить самому компоненту. Його можна змінювати
+                за допомогою спеціальних функцій, наприклад
+                <code>useState</code>.
+              </li>
+              <li>
+                <b>Props</b> використовуються для передавання даних між
+                компонентами.
+              </li>
+              <li>
+                <b>State</b> використовується для зберігання даних, які можуть
+                змінюватися під час роботи компонента.
+              </li>
+              <li>
+                Зміна state спричиняє повторний рендер компонента, а зміна props
+                з боку батьківського компонента може спричинити повторний рендер
+                дочірнього компонента.
+              </li>
+            </ul>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">
+              Порівняння Props та State
+            </h3>
+            <br />
+            <table class="props__table f-s-adaptation">
+              <tr>
+                <th>Props</th>
+                <th>State</th>
+              </tr>
+              <tr>
+                <td>Отримуються від батьківського компонента.</td>
+                <td>Створюється всередині компонента.</td>
+              </tr>
+              <tr>
+                <td>Компонент не може змінювати їх напряму.</td>
+                <td>Може оновлюватися за допомогою setter-функції.</td>
+              </tr>
+              <tr>
+                <td>Використовуються для передавання даних.</td>
+                <td>Використовується для зберігання змінюваних даних.</td>
+              </tr>
+              <tr>
+                <td>Значення визначає батьківський компонент.</td>
+                <td>Значення контролює компонент, якому належить state.</td>
+              </tr>
+            </table>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">
+              Приклад використання Props та State разом
+            </h3>
+            <br />
+            <p class="props__description">
+              Props і State часто використовуються разом. Наприклад,
+              батьківський компонент зберігає кількість натискань у state та
+              передає її дочірньому компоненту через props.
+            </p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useState } from "react";
+
+function CounterDisplay({ count }) {
+  return &lt;p&gt;Count: {count}&lt;/p&gt;;
+}
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;div&gt;
+      &lt;CounterDisplay count={count} /&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+        Increase
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">Як працює приклад?</h3>
+            <br />
+            <ul class="props__list m-list">
+              <li>
+                <code>useState(0)</code> створює state зі початковим значенням
+                <code>0</code>.
+              </li>
+              <li>
+                <code>setCount</code> оновлює значення state після натискання
+                кнопки.
+              </li>
+              <li>
+                <code>count</code> передається компоненту
+                <code>CounterDisplay</code> як prop.
+              </li>
+              <li>
+                <code>CounterDisplay</code> отримує значення через props і
+                відображає його, але самостійно не змінює.
+              </li>
+              <li>
+                Після оновлення state компонент <code>App</code> повторно
+                рендериться та передає дочірньому компоненту нове значення.
+              </li>
+            </ul>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">
+              Коли використовувати Props, а коли State?
+            </h3>
+            <br />
+            <ul class="props__list m-list">
+              <li>
+                Використовуй <b>Props</b>, коли потрібно передати дані від
+                одного компонента до іншого.
+              </li>
+              <li>
+                Використовуй <b>State</b>, коли компоненту потрібно зберігати та
+                оновлювати власні дані.
+              </li>
+            </ul>
+          </div>
+
+          <div class="props__div p15">
+            <h2 class="props__title m-b15 title-adaptation">
+              Передавання Props за допомогою Spread-оператора (Spread Props )
+            </h2>
+            <p class="props__description">
+              <span>Spread Props</span> — це спосіб передати всі властивості
+              об'єкта як окремі props компонента за допомогою оператора
+              розширення (<code>...</code>). Це дозволяє не перераховувати кожну
+              властивість вручну.
+            </p>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">
+              Передавання Props без Spread
+            </h3>
+            <br />
+            <p class="props__description">
+              Зазвичай кожну властивість об'єкта потрібно передавати окремо:
+            </p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function User({ name, age, city }) {
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Name: {name}&lt;/p&gt;
+      &lt;p&gt;Age: {age}&lt;/p&gt;
+      &lt;p&gt;City: {city}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+function App() {
+  const user = {
+    name: "Alex",
+    age: 25,
+    city: "Kyiv"
+  };
+
+  return (
+    &lt;User
+      name={user.name}
+      age={user.age}
+      city={user.city}
+    /&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">
+              Передавання Props за допомогою Spread
+            </h3>
+            <br />
+            <p class="props__description">
+              Замість того щоб передавати кожну властивість окремо, можна
+              використати оператор <code>...</code>, який розгортає об'єкт і
+              передає його властивості компоненту як окремі props:
+            </p>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function App() {
+  const user = {
+    name: "Alex",
+    age: 25,
+    city: "Kyiv"
+  };
+
+  return &lt;User {...user} /&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">Як це працює?</h3>
+            <br />
+            <p class="props__description">
+              Запис <code>{...user}</code> передає кожну властивість об'єкта
+              <code>user</code> як окремий prop:
+            </p>
+            <br />
+            <div class="props__code-box fig-nectar">
+              <pre><code>&lt;User {...user} /&gt;
+
+// Те саме, що:
+&lt;User
+  name="Alex"
+  age={25}
+  city="Kyiv"
+/&gt;</code></pre>
+            </div>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">
+              Коли використовувати Spread Props?
+            </h3>
+            <br />
+            <ul class="props__list m-list">
+              <li>
+                Коли потрібно передати компоненту багато властивостей з одного
+                об'єкта.
+              </li>
+              <li>Коли набір властивостей уже зібраний в об'єкті.</li>
+              <li>Коли потрібно уникнути повторення однакових записів.</li>
+            </ul>
+            <br />
+            <p class="props__description">
+              Водночас не варто використовувати Spread без потреби. Явне
+              передавання props іноді зрозуміліше, оскільки одразу видно, які
+              саме дані отримує компонент.
+            </p>
+            <br />
+            <h3 class="props__subtitle velvet-dusk">Важливі особливості</h3>
+            <br />
+            <ul class="props__list m-list">
+              <li>
+                Spread передає лише власні перелічувані властивості об'єкта.
+              </li>
+              <li>
+                Якщо об'єкт містить зайві властивості, вони також будуть
+                передані компоненту.
+              </li>
+              <li>
+                Якщо після Spread вказати окрему властивість, вона перевизначить
+                однойменну властивість з об'єкта.
+              </li>
+            </ul>
+            <br />
+            <div
+              class="props__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const user = {
+  name: "Alex",
+  age: 25
+};
+
+&lt;User {...user} age={30} /&gt;
+
+// Компонент отримає age = 30</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

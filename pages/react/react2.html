@@ -1,0 +1,1493 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSX and Rendering Elements</title>
+    <link rel="stylesheet" href="../../fonts/stylesheet.css" />
+    <link rel="stylesheet" href="../../styles/styles.css" />
+    <link rel="stylesheet" href="../../styles/media.css" />
+  </head>
+  <body>
+    <header class="header background-accent center-txt basic-padding">
+      <div class="container">
+        <div class="header__div flex column gap">
+          <h1 class="header__title">JSX and Rendering Elements</h1>
+          <p class="header__description peach-veil fs15">
+            a syntax extension for JavaScript that allows you to write HTML-like
+            code inside JavaScript to describe the user interface in React
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="background basic-padding">
+      <section class="jsx">
+        <div class="container jsx__container">
+          <div class="jsx__div border-bottom p15">
+            <h2 class="jsx__title m-b15 title-adaptation">
+              Що таке JSX (What is JSX)?
+            </h2>
+            <p class="jsx__description">
+              <span>JSX (JavaScript XML)</span> — це розширення синтаксису
+              JavaScript, яке дозволяє писати HTML-подібну розмітку
+              безпосередньо в JavaScript-коді. У React JSX використовується для
+              опису того, як має виглядати інтерфейс користувача.
+            </p>
+            <br />
+            <p class="jsx__description">
+              Простіше кажучи, JSX дозволяє поєднувати JavaScript і розмітку в
+              одному файлі, завдяки чому створювати компоненти та описувати
+              структуру сторінки стає зручніше.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Наприклад:</span> замість того, щоб створювати HTML-елементи
+              за допомогою JavaScript-методів, ми можемо записати їх у звичному
+              HTML-подібному вигляді.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Hello, React!&lt;/h1&gt;
+      &lt;p&gt;Welcome to my application.&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              У цьому прикладі функція <code>App</code> повертає JSX-розмітку,
+              яка описує елементи інтерфейсу: заголовок і параграф.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">Навіщо потрібен JSX?</h3>
+            <br />
+            <p class="jsx__description">
+              JSX робить написання React-компонентів простішим і зрозумілішим,
+              оскільки дозволяє описувати структуру інтерфейсу безпосередньо
+              поруч із логікою компонента.
+            </p>
+            <br />
+            <p class="jsx__description">Основні переваги JSX:</p>
+            <ul class="jsx__list m-list">
+              <li>
+                дозволяє писати HTML-подібну розмітку всередині JavaScript;
+              </li>
+              <li>робить структуру інтерфейсу зрозумілішою;</li>
+              <li>
+                дозволяє використовувати JavaScript-вирази безпосередньо в
+                розмітці;
+              </li>
+              <li>спрощує створення та підтримку React-компонентів.</li>
+            </ul>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">Чи є JSX звичайним HTML?</h3>
+            <br />
+            <p class="jsx__description">
+              Ні. Попри схожість із HTML, JSX має власні правила та особливості.
+              Він не є окремою мовою програмування і не може безпосередньо
+              виконуватися браузером.
+            </p>
+            <br />
+            <p class="jsx__description">
+              Перед виконанням JSX перетворюється на звичайний JavaScript за
+              допомогою спеціальних інструментів — наприклад, компілятора Babel
+              або засобів, які використовує Vite.
+            </p>
+            <br />
+            <p class="jsx__description">
+              У результаті JSX перетворюється на виклики функції
+              <code>jsx()</code> (або відповідні виклики React залежно від
+              налаштувань трансформації), які створюють React-елементи.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Важливо:</span> JSX лише описує, які елементи потрібно
+              відобразити. Саме React відповідає за їхнє відображення та
+              оновлення інтерфейсу.
+            </p>
+          </div>
+
+          <div class="jsx__div border-bottom p15">
+            <h2 class="jsx__title m-b15 title-adaptation">
+              Синтаксис JSX (JSX Syntax)
+            </h2>
+            <p class="jsx__description">
+              <span>JSX Syntax (Синтаксис JSX)</span> — це правила написання
+              HTML-подібної розмітки всередині JavaScript-коду, які визначають,
+              як правильно створювати елементи та описувати структуру інтерфейсу
+              в React.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">Основна структура JSX</h3>
+            <br />
+            <p class="jsx__description">
+              JSX можна записувати безпосередньо всередині функції компонента.
+              Найчастіше розмітку повертають за допомогою оператора
+              <code>return</code>.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Hello, React!&lt;/h1&gt;
+      &lt;p&gt;This is my first component.&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">У цьому прикладі:</p>
+            <ul class="jsx__list m-list">
+              <li>
+                <code>function App()</code> — оголошення React-компонента;
+              </li>
+              <li><code>return</code> — повертає JSX-розмітку;</li>
+              <li><code>div</code> — батьківський елемент;</li>
+              <li><code>h1</code> та <code>p</code> — дочірні елементи.</li>
+            </ul>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">JSX усередині змінної</h3>
+            <br />
+            <p class="jsx__description">
+              JSX можна зберігати у змінних, а потім використовувати всередині
+              компонента. Для цього застосовуються звичайні змінні JavaScript.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const title = &lt;h1&gt;Hello, React!&lt;/h1&gt;;
+
+function App() {
+  return (
+    &lt;div&gt;
+      {title}
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              У цьому прикладі JSX зберігається у змінній <code>title</code>.
+              Щоб вставити його в іншу JSX-розмітку, ми використовуємо фігурні
+              дужки <code>{}</code>.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">Вкладені JSX-елементи</h3>
+            <br />
+            <p class="jsx__description">
+              JSX дозволяє вкладати одні елементи в інші, створюючи ієрархічну
+              структуру інтерфейсу. Вкладені елементи можуть мати власні дочірні
+              елементи.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  return (
+    &lt;div&gt;
+      &lt;header&gt;
+        &lt;h1&gt;My Website&lt;/h1&gt;
+      &lt;/header&gt;
+
+      &lt;main&gt;
+        &lt;p&gt;Welcome to my website!&lt;/p&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              У цьому прикладі елементи <code>header</code> і
+              <code>main</code> вкладені в <code>div</code>, а всередині них
+              розміщені інші елементи.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Важливо:</span> JSX дозволяє створювати складну вкладену
+              структуру, але всі відкриті теги повинні бути правильно закриті.
+            </p>
+          </div>
+
+          <div class="jsx__div border-bottom p15">
+            <h2 class="jsx__title m-b15 title-adaptation">
+              Правила написання JSX (JSX Rules)
+            </h2>
+            <p class="jsx__description">
+              <span>JSX Rules (Правила JSX)</span> — це набір правил, яких
+              потрібно дотримуватися під час написання JSX-розмітки, щоб React
+              міг правильно її обробляти.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">
+              1. Один батьківський елемент (Single Parent Element)
+            </h3>
+            <br />
+            <p class="jsx__description">
+              JSX-компонент повинен повертати один спільний батьківський
+              елемент. Не можна повертати кілька сусідніх елементів без спільної
+              обгортки.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Неправильно:</span>
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function App() {
+  return (
+    &lt;h1&gt;Hello!&lt;/h1&gt;
+    &lt;p&gt;Welcome!&lt;/p&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              <span>Правильно:</span> потрібно обгорнути елементи в один
+              батьківський елемент, наприклад <code>div</code>.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function App() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Hello!&lt;/h1&gt;
+      &lt;p&gt;Welcome!&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">
+              2. Використання React Fragment
+            </h3>
+            <br />
+            <p class="jsx__description">
+              Якщо не потрібно додавати зайвий HTML-елемент у DOM, замість
+              <code>div</code> можна використати React Fragment.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function App() {
+  return (
+    &lt;&gt;
+      &lt;h1&gt;Hello!&lt;/h1&gt;
+      &lt;p&gt;Welcome!&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              Фрагмент дозволяє згрупувати кілька елементів без створення
+              додаткового DOM-вузла. Детальніше розглянемо його в окремій
+              підтемі.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">
+              3. Обов'язкове закриття тегів (Closing Tags)
+            </h3>
+            <br />
+            <p class="jsx__description">
+              У JSX кожен відкритий тег повинен мати відповідний закривальний
+              тег. Навіть HTML-елементи, які не потребують окремого
+              закривального тегу в HTML, у JSX потрібно записувати із символом
+              <code>/</code> перед закривальною дужкою.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Неправильно:</span>
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>&lt;img src="photo.jpg"&gt;
+&lt;input type="text"&gt;</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              <span>Правильно:</span>
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>&lt;img src="photo.jpg" /&gt;
+&lt;input type="text" /&gt;</code></pre>
+            </div>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">
+              4. Використання className замість class
+            </h3>
+            <br />
+            <p class="jsx__description">
+              Для додавання CSS-класів у JSX використовується атрибут
+              <code>className</code> замість звичайного HTML-атрибута
+              <code>class</code>.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Неправильно:</span>
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>&lt;h1 class="title"&gt;Hello!&lt;/h1&gt;</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              <span>Правильно:</span>
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>&lt;h1 className="title"&gt;Hello!&lt;/h1&gt;</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              <code>className</code> використовується тому, що JSX
+              перетворюється на JavaScript, де <code>class</code> є
+              зарезервованим словом.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">
+              5. Використання camelCase для атрибутів
+            </h3>
+            <br />
+            <p class="jsx__description">
+              У JSX більшість HTML-атрибутів, які складаються з кількох слів,
+              записуються у форматі <code>camelCase</code> — перше слово
+              починається з маленької літери, а кожне наступне з великої.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Приклади:</span>
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>&lt;button onClick={handleClick}&gt;
+  Click me
+&lt;/button&gt;
+
+&lt;input
+  autoFocus
+  tabIndex={0}
+/&gt;</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">Зверни увагу на відмінності:</p>
+            <br />
+            <ul class="jsx__list m-list">
+              <li><code>onclick</code> у HTML → <code>onClick</code> у JSX;</li>
+              <li>
+                <code>tabindex</code> у HTML → <code>tabIndex</code> у JSX;
+              </li>
+              <li>
+                <code>autofocus</code> у HTML → <code>autoFocus</code> у JSX.
+              </li>
+            </ul>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">
+              6. Використання фігурних дужок для атрибутів
+            </h3>
+            <br />
+            <p class="jsx__description">
+              Якщо значення атрибута потрібно задати за допомогою
+              JavaScript-виразу, його записують у фігурних дужках
+              <code>{}</code>.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const imageUrl = "/images/photo.jpg";
+
+function App() {
+  return (
+    &lt;img src={imageUrl} alt="Photo" /&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              Тут значення змінної <code>imageUrl</code> передається в атрибут
+              <code>src</code> за допомогою фігурних дужок.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Важливо:</span> звичайні текстові значення атрибутів
+              записуються в лапках, а JavaScript-вирази — у фігурних дужках.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>&lt;h1 className="title"&gt;Hello!&lt;/h1&gt;
+
+&lt;h1 className={className}&gt;Hello!&lt;/h1&gt;</code></pre>
+            </div>
+          </div>
+
+          <div class="jsx__div border-bottom p15">
+            <h2 class="jsx__title m-b15 title-adaptation">
+              JavaScript у JSX (JavaScript Expressions in JSX)
+            </h2>
+            <p class="jsx__description">
+              <span
+                >JavaScript Expressions in JSX (JavaScript-вирази в JSX)</span
+              >
+              — це можливість використовувати JavaScript-вирази безпосередньо
+              всередині JSX-розмітки за допомогою фігурних дужок
+              <code>{}</code>.
+            </p>
+            <br />
+            <p class="jsx__description">
+              Фігурні дужки дозволяють вставляти в розмітку значення змінних,
+              результати обчислень, виклики функцій та інші JavaScript-вирази.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">1. Виведення змінних</h3>
+            <br />
+            <p class="jsx__description">
+              Щоб відобразити значення JavaScript-змінної в JSX, потрібно
+              помістити її назву у фігурні дужки.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function App() {
+  const name = "Alex";
+  const age = 25;
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Hello, {name}!&lt;/h1&gt;
+      &lt;p&gt;Age: {age}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+// Результат:
+// Hello, Alex!
+// Age: 25</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              React підставляє значення змінних у відповідні місця розмітки. У
+              результаті користувач бачить не назви змінних, а їхні значення.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">2. Виконання виразів</h3>
+            <br />
+            <p class="jsx__description">
+              Усередині фігурних дужок можна використовувати JavaScript-вирази,
+              які повертають певне значення. Це можуть бути математичні
+              операції, об'єднання рядків, порівняння та інші обчислення.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  const price = 100;
+  const quantity = 3;
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Total: {price * quantity}&lt;/p&gt;
+      &lt;p&gt;Next year: {2026 + 1}&lt;/p&gt;
+      &lt;p&gt;Is adult: {18 &gt;= 18 ? "Yes" : "No"}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+// Результат:
+// Total: 300
+// Next year: 2027
+// Is adult: Yes</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              У цьому прикладі JavaScript виконує обчислення та передає отримані
+              результати в JSX.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">3. Виклик функцій</h3>
+            <br />
+            <p class="jsx__description">
+              У JSX можна викликати функції, якщо вони повертають значення, яке
+              можна відобразити. Для цього також використовують фігурні дужки.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function getMessage() {
+  return "Welcome to React!";
+}
+
+function App() {
+  return (
+    &lt;h1&gt;{getMessage()}&lt;/h1&gt;
+  );
+}
+
+// Результат:
+// Welcome to React!</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              Під час обробки JSX викликається функція
+              <code>getMessage()</code>, а її результат відображається всередині
+              заголовка.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">
+              4. Вставлення JavaScript-виразів в атрибути
+            </h3>
+            <br />
+            <p class="jsx__description">
+              Фігурні дужки можна використовувати не лише між тегами, а й
+              усередині атрибутів JSX. Це дозволяє динамічно задавати класи,
+              посилання, зображення та інші значення.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  const imageUrl = "/images/photo.jpg";
+  const title = "My Photo";
+
+  return (
+    &lt;div&gt;
+      &lt;img src={imageUrl} alt={title} /&gt;
+      &lt;h1 title={title}&gt;{title}&lt;/h1&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              У цьому прикладі значення змінних <code>imageUrl</code> і
+              <code>title</code> передаються в атрибути елементів за допомогою
+              фігурних дужок.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">
+              5. Що не можна записувати у фігурних дужках?
+            </h3>
+            <br />
+            <p class="jsx__description">
+              Усередині JSX-фігурних дужок можна використовувати вирази, але не
+              звичайні інструкції JavaScript, які не повертають значення.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Наприклад:</span> не можна безпосередньо використовувати
+              <code>if</code>, <code>for</code> або оголошувати змінні за
+              допомогою <code>const</code> усередині JSX-розмітки.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Неправильно:</span>
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>return (
+  &lt;div&gt;
+    {if (isLoggedIn) {
+      "Welcome!"
+    }}
+  &lt;/div&gt;
+);</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              <span>Правильно:</span> для умов можна використовувати тернарний
+              оператор або логічний оператор <code>&amp;&amp;</code>. Детальніше
+              розглянемо їх у темі умовного відображення.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>return (
+  &lt;div&gt;
+    {isLoggedIn ? "Welcome!" : "Please log in"}
+  &lt;/div&gt;
+);</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              <span>Важливо:</span> JavaScript-вирази повинні повертати
+              значення. Якщо потрібно виконати інструкції, наприклад оголосити
+              змінну або використати цикл, це роблять поза JSX — зазвичай перед
+              оператором <code>return</code>.
+            </p>
+          </div>
+
+          <div class="jsx__div border-bottom p15">
+            <h2 class="jsx__title m-b15 title-adaptation">
+              Відображення елементів (Rendering Elements)
+            </h2>
+            <p class="jsx__description">
+              <span>Rendering Elements (Відображення елементів)</span> — це
+              процес, під час якого React створює та відображає елементи
+              інтерфейсу на сторінці, використовуючи опис структури, отриманий
+              від компонента.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">Що таке React Element?</h3>
+            <br />
+            <p class="jsx__description">
+              <span>React Element (Елемент React)</span> — це звичайний
+              JavaScript-об'єкт, який описує, що саме потрібно відобразити на
+              сторінці: HTML-елемент, його властивості та дочірні елементи.
+            </p>
+            <br />
+            <p class="jsx__description">Наприклад, JSX-вираз:</p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const element = &lt;h1&gt;Hello, React!&lt;/h1&gt;;</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              Створює React-елемент, який описує заголовок із текстом. Сам по
+              собі цей об'єкт ще не відображається в браузері — він лише описує
+              майбутній інтерфейс.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">
+              Як React відображає елементи?
+            </h3>
+            <br />
+            <p class="jsx__description">
+              Для відображення React-елементів у браузері React використовує DOM
+              — структуру документа, яка представляє HTML-сторінку у вигляді
+              об'єктів.
+            </p>
+            <br />
+            <p class="jsx__description">
+              У React DOM відповідає за взаємодію між React-елементами та
+              справжнім DOM браузера.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Наприклад:</span> у стандартному React-проєкті з Vite файл
+              <code>main.jsx</code> містить точку входу, з якої React починає
+              відображення застосунку.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { createRoot } from "react-dom/client";
+import App from "./App.jsx";
+
+const root = createRoot(
+  document.getElementById("root")
+);
+
+root.render(&lt;App /&gt;);</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              Розглянемо, що відбувається в цьому коді:
+            </p>
+            <ol class="jsx__list m-list">
+              <li>
+                <code>createRoot()</code> створює кореневий вузол React для
+                відображення застосунку.
+              </li>
+              <li>
+                <code>document.getElementById("root")</code> знаходить
+                HTML-елемент із відповідним <code>id</code>, у якому буде
+                розміщений React-застосунок.
+              </li>
+              <li>
+                <code>root.render(&lt;App /&gt;)</code> наказує React
+                відобразити компонент <code>App</code> усередині цього вузла.
+              </li>
+            </ol>
+            <br />
+            <p class="jsx__description">
+              <span>Зверни увагу:</span> <code>createRoot()</code> і
+              <code>root.render()</code> зазвичай налаштовуються один раз у
+              точці входу застосунку. Надалі React керує відображенням
+              компонентів усередині створеного кореневого вузла.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">Що таке Virtual DOM?</h3>
+            <br />
+            <p class="jsx__description">
+              <span>Virtual DOM (Віртуальний DOM)</span> — це умовна назва
+              JavaScript-представлення структури інтерфейсу, яке React
+              використовує для визначення необхідних змін у реальному DOM.
+            </p>
+            <br />
+            <p class="jsx__description">
+              Коли інтерфейс змінюється, React створює новий опис елементів і
+              порівнює його з попереднім. На основі цього порівняння React
+              визначає, які зміни потрібно внести до реального DOM.
+            </p>
+            <br />
+            <p class="jsx__description">
+              Основна ідея такого підходу — не перебудовувати всю сторінку
+              щоразу, коли змінюються дані, а оновлювати лише необхідні частини
+              інтерфейсу.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">Що таке Re-rendering?</h3>
+            <br />
+            <p class="jsx__description">
+              <span>Re-rendering (Повторне відображення)</span> — це процес
+              повторного виклику компонента React для отримання оновленого опису
+              інтерфейсу.
+            </p>
+            <br />
+            <p class="jsx__description">
+              Повторне відображення може відбуватися, коли:
+            </p>
+            <ul class="jsx__list m-list">
+              <li>змінюється стан компонента (<code>state</code>);</li>
+              <li>компонент отримує нові властивості (<code>props</code>);</li>
+              <li>
+                повторно відображається його батьківський компонент (якщо немає
+                оптимізації, яка пропускає цей рендеринг).
+              </li>
+            </ul>
+            <br />
+            <p class="jsx__description">
+              <span>Наприклад:</span> уявімо лічильник, значення якого
+              змінюється після натискання кнопки.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useState } from "react";
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+        Increase
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">У цьому прикладі:</p>
+            <ol class="jsx__list m-list">
+              <li>
+                Спочатку значення <code>count</code> дорівнює <code>0</code>.
+              </li>
+              <li>Користувач натискає кнопку.</li>
+              <li><code>setCount()</code> змінює стан компонента.</li>
+              <li>React повторно викликає компонент <code>Counter</code>.</li>
+              <li>
+                У результаті на сторінці відображається оновлене значення
+                лічильника.
+              </li>
+            </ol>
+            <br />
+            <p class="jsx__description">
+              <span>Важливо:</span> повторне відображення компонента не означає,
+              що весь DOM повністю створюється заново. React визначає необхідні
+              зміни та оновлює відповідні частини інтерфейсу.
+            </p>
+          </div>
+
+          <div class="jsx__div border-bottom p15">
+            <h2 class="jsx__title m-b15 title-adaptation">
+              Відображення списків (Rendering Lists)
+            </h2>
+            <p class="jsx__description">
+              <span>Rendering Lists (Відображення списків)</span> — це процес
+              створення та відображення кількох React-елементів на основі масиву
+              даних за допомогою JavaScript.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">Використання методу map()</h3>
+            <br />
+            <p class="jsx__description">
+              <span>map()</span> — це метод масивів JavaScript, який перебирає
+              кожен елемент масиву, виконує для нього передану функцію та
+              повертає новий масив із результатами.
+            </p>
+            <br />
+            <p class="jsx__description">
+              У React метод <code>map()</code> найчастіше використовують для
+              перетворення масиву даних на масив JSX-елементів.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Наприклад:</span> маємо масив із назвами фруктів і хочемо
+              відобразити їх у вигляді списку.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  const fruits = ["Apple", "Banana", "Orange"];
+
+  return (
+    &lt;ul&gt;
+      {fruits.map((fruit) =&gt; (
+        &lt;li key={fruit}&gt;{fruit}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">У цьому прикладі:</p>
+            <ol class="jsx__list m-list">
+              <li>
+                Створюється масив <code>fruits</code> із трьома елементами.
+              </li>
+              <li>Метод <code>map()</code> перебирає кожен фрукт у масиві.</li>
+              <li>
+                Для кожного фрукта створюється окремий JSX-елемент
+                <code>li</code>.
+              </li>
+              <li>React відображає отримані елементи у вигляді списку.</li>
+            </ol>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">
+              Відображення масиву об'єктів
+            </h3>
+            <br />
+            <p class="jsx__description">
+              У реальних React-проєктах дані часто зберігаються не просто у
+              вигляді рядків або чисел, а в масивах об'єктів. Кожен об'єкт
+              містить декілька властивостей, які можна використовувати під час
+              створення елементів.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Наприклад:</span> маємо масив користувачів, у якому кожен
+              об'єкт містить ім'я та вік.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  const users = [
+    { id: 1, name: "Alex", age: 25 },
+    { id: 2, name: "Anna", age: 22 },
+    { id: 3, name: "John", age: 30 }
+  ];
+
+  return (
+    &lt;ul&gt;
+      {users.map((user) =&gt; (
+        &lt;li key={user.id}&gt;
+          {user.name} — {user.age} years old
+        &lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              Тут метод <code>map()</code> перебирає масив <code>users</code>, а
+              для кожного об'єкта створює елемент списку з ім'ям та віком
+              користувача.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">Що таке key?</h3>
+            <br />
+            <p class="jsx__description">
+              <span>key</span> — це спеціальний атрибут React, який допомагає
+              визначати та розрізняти елементи списку під час їхнього оновлення.
+            </p>
+            <br />
+            <p class="jsx__description">
+              Коли React відображає список, йому потрібно розуміти, який елемент
+              був доданий, видалений або змінений. Для цього кожному елементу
+              списку потрібно призначити стабільний та унікальний ключ.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Наприклад:</span>
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const users = [
+  { id: 1, name: "Alex" },
+  { id: 2, name: "Anna" },
+  { id: 3, name: "John" }
+];
+
+function App() {
+  return (
+    &lt;ul&gt;
+      {users.map((user) =&gt; (
+        &lt;li key={user.id}&gt;{user.name}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              У цьому прикладі <code>user.id</code> використовується як ключ,
+              оскільки кожен користувач має власний унікальний ідентифікатор.
+            </p>
+            <br />
+            <p class="jsx__description">
+              Основні правила використання <code>key</code>:
+            </p>
+            <br />
+            <ul class="jsx__list m-list">
+              <li>кожен елемент списку повинен мати ключ;</li>
+              <li>
+                ключі повинні бути унікальними серед сусідніх елементів списку;
+              </li>
+              <li>
+                ключі повинні залишатися стабільними між повторними
+                відображеннями;
+              </li>
+              <li>
+                найкраще використовувати унікальні ідентифікатори з даних,
+                наприклад <code>id</code>.
+              </li>
+            </ul>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">
+              Чи можна використовувати індекс масиву як key?
+            </h3>
+            <br />
+            <p class="jsx__description">
+              Метод <code>map()</code> може передавати в callback-функцію не
+              лише поточний елемент, а й його індекс. Тому технічно можна
+              використовувати індекс як ключ.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const fruits = ["Apple", "Banana", "Orange"];
+
+function App() {
+  return (
+    &lt;ul&gt;
+      {fruits.map((fruit, index) =&gt; (
+        &lt;li key={index}&gt;{fruit}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              Проте використання індексу не рекомендується, якщо список може
+              змінюватися: елементи додаються, видаляються або змінюють порядок.
+              У таких випадках React може неправильно співвідносити елементи з
+              їхнім попереднім станом.
+            </p>
+            <br />
+            <p class="jsx__description">
+              Використання індексу допустиме для статичних списків, які ніколи
+              не змінюються та не мають власного стану.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Важливо:</span> атрибут <code>key</code> використовується
+              React для внутрішньої роботи та не передається компоненту як
+              звичайний <code>prop</code>. Якщо компоненту потрібен
+              ідентифікатор, його потрібно передати окремо.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;User key={user.id} id={user.id} name={user.name} /&gt;</code></pre>
+            </div>
+          </div>
+
+          <div class="jsx__div border-bottom p15">
+            <h2 class="jsx__title m-b15 title-adaptation">
+              Умовне відображення (Conditional Rendering)
+            </h2>
+            <p class="jsx__description">
+              <span>Conditional Rendering (Умовне відображення)</span> — це
+              можливість відображати різні JSX-елементи або компоненти залежно
+              від певних умов.
+            </p>
+            <br />
+            <p class="jsx__description">
+              Умовне відображення дозволяє змінювати інтерфейс відповідно до
+              стану застосунку, значень змінних або інших даних.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">1. Використання if / else</h3>
+            <br />
+            <p class="jsx__description">
+              Звичайну конструкцію <code>if / else</code> можна використовувати
+              всередині компонента до оператора <code>return</code>. Залежно від
+              результату перевірки можна повернути різну JSX-розмітку.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function App() {
+  const isLoggedIn = true;
+
+  if (isLoggedIn) {
+    return &lt;h1&gt;Welcome back!&lt;/h1&gt;;
+  } else {
+    return &lt;h1&gt;Please log in.&lt;/h1&gt;;
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">У цьому прикладі:</p>
+            <ul class="jsx__list m-list">
+              <li>
+                якщо <code>isLoggedIn</code> дорівнює <code>true</code>,
+                відображається повідомлення <code>Welcome back!</code>;
+              </li>
+              <li>
+                якщо значення дорівнює <code>false</code>, відображається
+                повідомлення <code>Please log in.</code>.
+              </li>
+            </ul>
+            <br />
+            <p class="jsx__description">
+              Також можна використовувати <code>if</code> для визначення змінної
+              з потрібною JSX-розміткою, а потім вставляти її в
+              <code>return</code>.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  const isLoggedIn = true;
+  let message;
+
+  if (isLoggedIn) {
+    message = &lt;h1&gt;Welcome back!&lt;/h1&gt;;
+  } else {
+    message = &lt;h1&gt;Please log in.&lt;/h1&gt;;
+  }
+
+  return &lt;div&gt;{message}&lt;/div&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">
+              2. Тернарний оператор (Ternary Operator)
+            </h3>
+            <br />
+            <p class="jsx__description">
+              Тернарний оператор
+              <code>condition ? value1 : value2</code> дозволяє вибрати один із
+              двох варіантів залежно від результату умови. Його зручно
+              використовувати безпосередньо всередині JSX.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="jsx__code-box fig-nectar f-s-adaptation">
+              <pre><code>{condition ? expressionIfTrue : expressionIfFalse}
+
+condition — умова для перевірки;
+expressionIfTrue — вираз, якщо умова true;
+expressionIfFalse — вираз, якщо умова false.</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function App() {
+  const isLoggedIn = true;
+
+  return (
+    &lt;div&gt;
+      {isLoggedIn
+        ? &lt;h1&gt;Welcome back!&lt;/h1&gt;
+        : &lt;h1&gt;Please log in.&lt;/h1&gt;
+      }
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              Якщо умова істинна, React відображає перший елемент, якщо хибна —
+              другий.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">
+              3. Логічний оператор && (Logical AND)
+            </h3>
+            <br />
+            <p class="jsx__description">
+              Логічний оператор <code>&amp;&amp;</code> використовують, коли
+              потрібно відобразити елемент лише за умови, що певна перевірка
+              повертає <code>true</code>. Якщо умова хибна, елемент не
+              відображається.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="jsx__code-box fig-nectar f-s-adaptation">
+              <pre><code>{condition && expression}
+
+condition — умова для перевірки;
+expression — JSX-елемент, який потрібно відобразити,
+якщо умова істинна.</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  const hasMessage = true;
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;My Account&lt;/h1&gt;
+
+      {hasMessage && &lt;p&gt;You have a new message!&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              Якщо <code>hasMessage</code> дорівнює <code>true</code>,
+              повідомлення відображається. Якщо <code>false</code> — React
+              нічого не відображає на цьому місці.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Важливо:</span> не варто використовувати число безпосередньо
+              як умову з оператором <code>&amp;&amp;</code>, якщо воно може
+              дорівнювати <code>0</code>. React може відобразити саме число
+              <code>0</code>.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>const messages = 0;
+
+// Не бажано:
+{messages && &lt;p&gt;New messages&lt;/p&gt;}
+
+// Краще:
+{messages &gt; 0 && &lt;p&gt;New messages&lt;/p&gt;}</code></pre>
+            </div>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">
+              4. Умовне відображення за допомогою null
+            </h3>
+            <br />
+            <p class="jsx__description">
+              Значення <code>null</code> можна використовувати, коли потрібно
+              нічого не відображати. React не створює видимого елемента для
+              значень <code>null</code>, <code>undefined</code> та
+              <code>boolean</code>.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  const isVisible = false;
+
+  return (
+    &lt;div&gt;
+      {isVisible ? &lt;p&gt;Hello!&lt;/p&gt; : null}
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              У цьому прикладі, якщо <code>isVisible</code> дорівнює
+              <code>false</code>, замість елемента повертається
+              <code>null</code>, тому повідомлення не відображається.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Важливо:</span> вибір способу умовного відображення залежить
+              від завдання:
+            </p>
+            <br />
+            <ul class="jsx__list m-list">
+              <li>
+                <code>if / else</code> — коли потрібно виконати складнішу
+                перевірку або повернути різну розмітку;
+              </li>
+              <li>
+                тернарний оператор <code>? :</code> — коли потрібно вибрати один
+                із двох варіантів;
+              </li>
+              <li>
+                <code>&amp;&amp;</code> — коли потрібно відобразити елемент лише
+                за істинної умови;
+              </li>
+              <li>
+                <code>null</code> — коли потрібно явно вказати, що нічого не
+                потрібно відображати.
+              </li>
+            </ul>
+          </div>
+
+          <div class="jsx__div p15">
+            <h2 class="jsx__title m-b15 title-adaptation">
+              Фрагменти React (React Fragments)
+            </h2>
+            <p class="jsx__description">
+              <span>React Fragment (Фрагмент React)</span> — це спеціальний
+              механізм React, який дозволяє групувати декілька JSX-елементів без
+              створення додаткового HTML-елемента в DOM.
+            </p>
+            <br />
+            <p class="jsx__description">
+              Фрагменти допомагають повертати декілька сусідніх елементів із
+              компонента, не додаючи зайвих контейнерів до структури сторінки.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">
+              Навіщо потрібні React Fragments?
+            </h3>
+            <br />
+            <p class="jsx__description">
+              Зазвичай JSX повинен мати один спільний батьківський елемент. Для
+              цього часто використовують <code>div</code>, але він створює
+              додатковий вузол у DOM.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Наприклад:</span> звичайна обгортка за допомогою
+              <code>div</code>.
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function App() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Hello!&lt;/h1&gt;
+      &lt;p&gt;Welcome to React!&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              У цьому випадку <code>div</code> є додатковим батьківським
+              елементом, який потрапляє до DOM.
+            </p>
+            <br />
+            <p class="jsx__description">
+              Якщо цей контейнер не потрібен для стилізації або структури
+              сторінки, можна замінити його фрагментом.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">
+              Скорочений синтаксис Fragment
+            </h3>
+            <br />
+            <p class="jsx__description">
+              Найпростіший спосіб використання фрагмента — скорочений синтаксис
+              <code>&lt;&gt;...&lt;/&gt;</code>. Він дозволяє групувати елементи
+              без додаткової обгортки.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="jsx__code-box fig-nectar">
+              <pre><code>&lt;&gt;
+  JSX-елементи
+&lt;/&gt;</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function App() {
+  return (
+    &lt;&gt;
+      &lt;h1&gt;Hello!&lt;/h1&gt;
+      &lt;p&gt;Welcome to React!&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              У цьому прикладі фрагмент групує заголовок і параграф, але не
+              створює додаткового елемента в DOM.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">Повний синтаксис Fragment</h3>
+            <br />
+            <p class="jsx__description">
+              React також дозволяє використовувати повний синтаксис фрагмента
+              через компонент <code>Fragment</code>, який потрібно імпортувати з
+              бібліотеки <code>react</code>.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="jsx__code-box fig-nectar">
+              <pre><code>import { Fragment } from "react";
+
+&lt;Fragment&gt;
+  JSX-елементи
+&lt;/Fragment&gt;</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>import { Fragment } from "react";
+
+function App() {
+  return (
+    &lt;Fragment&gt;
+      &lt;h1&gt;Hello!&lt;/h1&gt;
+      &lt;p&gt;Welcome to React!&lt;/p&gt;
+    &lt;/Fragment&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              Обидва варіанти працюють однаково: групують елементи без створення
+              додаткового DOM-вузла.
+            </p>
+            <br />
+            <h3 class="jsx__subtitle velvet-dusk">
+              Коли використовувати повний синтаксис?
+            </h3>
+            <br />
+            <p class="jsx__description">
+              Скорочений синтаксис зручний у більшості випадків. Проте він не
+              дозволяє передавати атрибути, зокрема <code>key</code>.
+            </p>
+            <br />
+            <p class="jsx__description">
+              Якщо потрібно використовувати <code>key</code> для фрагментів,
+              наприклад під час відображення списку, необхідно застосовувати
+              повний синтаксис <code>Fragment</code>.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="jsx__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>import { Fragment } from "react";
+
+function App() {
+  const users = [
+    { id: 1, name: "Alex" },
+    { id: 2, name: "Anna" }
+  ];
+
+  return (
+    &lt;div&gt;
+      {users.map((user) =&gt; (
+        &lt;Fragment key={user.id}&gt;
+          &lt;h2&gt;{user.name}&lt;/h2&gt;
+          &lt;hr /&gt;
+        &lt;/Fragment&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="jsx__description">
+              У цьому прикладі кожен фрагмент групує заголовок користувача та
+              горизонтальну лінію. Атрибут <code>key</code> допомагає React
+              розрізняти ці групи під час оновлення списку.
+            </p>
+            <br />
+            <p class="jsx__description">
+              <span>Важливо:</span> Fragment не створює додаткового
+              HTML-елемента, тому до нього не можна застосовувати CSS-класи або
+              стилі так само, як до звичайного <code>div</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

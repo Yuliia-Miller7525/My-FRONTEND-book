@@ -261,7 +261,10 @@ span {
 .web__table,
 .forms__table,
 .reg_exp__table,
-.vite__table {
+.vite__table,
+.react_common__table,
+.props__table,
+.class-comps__table {
   width: 100%;
   max-width: 700px;
   border-collapse: collapse;
@@ -284,7 +287,10 @@ span {
 .web__table,
 .forms__table,
 .reg_exp__table,
-.vite__table {
+.vite__table,
+.react_common__table,
+.props__table,
+.class-comps__table {
   text-align: left;
 }
 .operators__table th,
@@ -326,7 +332,13 @@ span {
 .reg_exp__table th,
 .reg_exp__table td,
 .vite__table th,
-.vite__table td {
+.vite__table td,
+.react_common__table th,
+.react_common__table td,
+.props__table th,
+.props__table td,
+.class-comps__table th,
+.class-comps__table td {
   padding: 5px;
   border: 1px solid #8c3c4a;
 }
@@ -349,7 +361,10 @@ span {
 .web__table th,
 .forms__table th,
 .reg_exp__table th,
-.vite__table th {
+.vite__table th,
+.react_common__table th,
+.props__table th,
+.class-comps__table th {
   background-color: #8c3c4a;
   color: #fffde5;
   font-weight: 700;
@@ -382,7 +397,8 @@ span {
 .bom__subdiv,
 .async_common__div,
 .subsection__div,
-.html__div {
+.html__div,
+.react_main__div {
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
 }
