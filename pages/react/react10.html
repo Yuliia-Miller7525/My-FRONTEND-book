@@ -1,0 +1,1534 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Error Boundaries</title>
+    <link rel="stylesheet" href="../../fonts/stylesheet.css" />
+    <link rel="stylesheet" href="../../styles/styles.css" />
+    <link rel="stylesheet" href="../../styles/media.css" />
+  </head>
+  <body>
+    <header class="header background-accent center-txt basic-padding">
+      <div class="container">
+        <div class="header__div flex column gap">
+          <h1 class="header__title">Error Boundaries</h1>
+          <p class="header__description peach-veil fs15">
+            React components that catch rendering errors in their child
+            components and display fallback UI instead of crashing the entire
+            application
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="background basic-padding">
+      <section class="error_boundarie">
+        <div class="container error_boundarie__container">
+          <div class="error_boundaries__div border-bottom p15">
+            <h2 class="error_boundaries__title m-b15 title-adaptation">
+              Що таке межі обробки помилок?
+            </h2>
+            <p class="error_boundaries__description">
+              <span>Error Boundaries (Межі обробки помилок)</span> — це
+              спеціальні компоненти React, які перехоплюють помилки під час
+              відображення дочірніх компонентів і замість зламаної частини
+              сторінки показують інший інтерфейс із повідомленням про помилку.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Простіше кажучи, Error Boundary — це своєрідний захисник, який не
+              дозволяє помилці в одному компоненті зламати весь інтерфейс
+              застосунку.
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              Навіщо потрібні Error Boundaries?
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Уявімо, що React-застосунок складається з кількох частин:
+            </p>
+            <ul class="error_boundaries__list m-list">
+              <li>шапка сторінки (Header);</li>
+              <li>бічна панель (Sidebar);</li>
+              <li>основний вміст (Main Content);</li>
+              <li>нижня частина сторінки (Footer).</li>
+            </ul>
+            <br />
+            <p class="error_boundaries__description">
+              Припустимо, що під час відображення основного вмісту виникла
+              помилка. Без Error Boundary ця помилка може призвести до того, що
+              React прибере весь інтерфейс із екрана.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Якщо ж ми використаємо Error Boundary, він перехопить помилку та
+              покаже замість проблемного компонента резервний інтерфейс. Інші
+              частини сторінки зможуть залишитися на місці.
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              Як це працює?
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Принцип роботи можна представити у вигляді трьох простих кроків:
+            </p>
+            <ol class="error_boundaries__list m-list">
+              <li>Дочірній компонент намагається відобразитися.</li>
+              <li>Під час його відображення виникає помилка.</li>
+              <li>
+                Error Boundary перехоплює помилку та показує замість компонента
+                резервний інтерфейс.
+              </li>
+            </ol>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Приклад із життя:</span> уявімо, що в торговому центрі є
+              кілька магазинів. Якщо один магазин тимчасово закриється через
+              проблему, це не означає, що весь торговий центр повинен закритися.
+              Інші магазини продовжують працювати.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Так само працюють Error Boundaries: проблема в одному компоненті
+              не обов'язково повинна впливати на весь застосунок.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Важливо:</span> Error Boundary не виправляє помилку
+              всередині компонента. Він лише перехоплює її та дозволяє показати
+              користувачу інтерфейс замість компонента, який не вдалося
+              відобразити.
+            </p>
+          </div>
+
+          <div class="error_boundaries__div border-bottom p15">
+            <h2 class="error_boundaries__title m-b15 title-adaptation">
+              Які помилки перехоплюють межі обробки помилок?
+            </h2>
+            <p class="error_boundaries__description">
+              <span>Error Boundaries</span> перехоплюють помилки, які виникають
+              під час відображення дочірніх компонентів React, а також деякі
+              помилки під час роботи методів життєвого циклу та конструкторів
+              цих компонентів.
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              Які помилки перехоплюють Error Boundaries?
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Error Boundaries можуть перехоплювати такі помилки:
+            </p>
+            <br />
+            <ul class="error_boundaries__list m-list">
+              <li>
+                <span>Помилки під час рендерингу (Rendering Errors)</span> —
+                виникають, коли React намагається відобразити компонент, але під
+                час виконання його коду щось іде не так.
+              </li>
+              <li>
+                <span
+                  >Помилки в методах життєвого циклу (Lifecycle Errors)</span
+                >
+                — виникають під час виконання спеціальних методів, які
+                відповідають за різні етапи роботи класових компонентів.
+              </li>
+              <li>
+                <span>Помилки в конструкторах (Constructor Errors)</span> —
+                виникають під час створення дочірнього класового компонента,
+                якщо в його конструкторі з'являється помилка.
+              </li>
+            </ul>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Наприклад:</span> якщо компонент намагається звернутися до
+              властивості об'єкта, якого не існує, під час рендерингу може
+              виникнути помилка. Error Boundary зможе її перехопити та показати
+              резервний інтерфейс.
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              Які помилки Error Boundaries НЕ перехоплюють?
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Є ситуації, у яких Error Boundaries не допоможуть. Для таких
+              помилок потрібно використовувати інші способи обробки.
+            </p>
+            <ul class="error_boundaries__list m-list">
+              <li>
+                <span>Помилки в обробниках подій (Event Handlers)</span> —
+                наприклад, помилка всередині функції, яка виконується після
+                натискання кнопки.
+              </li>
+              <li>
+                <span>Асинхронні помилки (Asynchronous Errors)</span> — помилки,
+                які виникають пізніше під час виконання асинхронного коду,
+                наприклад усередині <code>setTimeout</code> або після завершення
+                Promise.
+              </li>
+              <li>
+                <span
+                  >Помилки під час серверного рендерингу (Server-Side Rendering
+                  Errors)</span
+                >
+                — помилки, які виникають під час формування HTML на сервері.
+              </li>
+              <li>
+                <span>Помилки всередині самого Error Boundary</span> — якщо
+                помилка виникла в самому захисному компоненті, його власний
+                механізм не зможе її перехопити. Для цього може знадобитися
+                інший Error Boundary вище в дереві компонентів.
+              </li>
+            </ul>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              Порівняння: які помилки перехоплюються?
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Щоб було легше запам'ятати, розглянемо коротку таблицю:
+            </p>
+            <table class="error_boundaries__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Тип помилки</th>
+                  <th>Error Boundary</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Під час рендерингу</td>
+                  <td>Так</td>
+                </tr>
+                <tr>
+                  <td>У методах життєвого циклу</td>
+                  <td>Так</td>
+                </tr>
+                <tr>
+                  <td>У конструкторах дочірніх компонентів</td>
+                  <td>Так</td>
+                </tr>
+                <tr>
+                  <td>В обробниках подій</td>
+                  <td>Ні</td>
+                </tr>
+                <tr>
+                  <td>В асинхронному коді</td>
+                  <td>Ні</td>
+                </tr>
+                <tr>
+                  <td>Під час серверного рендерингу</td>
+                  <td>Ні</td>
+                </tr>
+                <tr>
+                  <td>У самому Error Boundary</td>
+                  <td>Ні, потрібен зовнішній захист</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Важливо:</span> якщо помилка виникла під час обробки події
+              або в асинхронному коді, її потрібно обробляти окремо. Наприклад,
+              за допомогою <code>try...catch</code> або
+              <code>.catch()</code> для Promise.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Запам'ятай просте правило: Error Boundaries захищають насамперед
+              від помилок під час відображення компонентів, але не замінюють
+              звичайну обробку помилок у JavaScript.
+            </p>
+          </div>
+
+          <div class="error_boundaries__div border-bottom p15">
+            <h2 class="error_boundaries__title m-b15 title-adaptation">
+              Створення межі обробки помилок
+            </h2>
+            <p class="error_boundaries__description">
+              <span>Creating an Error Boundary</span> — це створення
+              спеціального класового компонента React, який стежить за помилками
+              у своїх дочірніх компонентах і показує резервний інтерфейс, якщо
+              щось пішло не так.
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              Чому використовуються класові компоненти?
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Більшість сучасних компонентів React створюються за допомогою
+              функцій. Але для створення власного Error Boundary потрібно
+              використовувати класовий компонент.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Це пов'язано з тим, що React надає спеціальні методи життєвого
+              циклу, які дозволяють перехоплювати помилки. Ці методи доступні
+              саме в класових компонентах.
+            </p>
+            <br />
+            <p class="error_boundaries__description">Основними методами є:</p>
+            <br />
+            <ul class="error_boundaries__list m-list">
+              <li>
+                <code>getDerivedStateFromError()</code> — допомагає змінити стан
+                компонента після виникнення помилки.
+              </li>
+              <li>
+                <code>componentDidCatch()</code> — дозволяє отримати інформацію
+                про помилку та, наприклад, записати її в журнал помилок.
+              </li>
+            </ul>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              Метод getDerivedStateFromError()
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              <span>getDerivedStateFromError()</span> — це спеціальний статичний
+              метод класового компонента, який викликається, коли React
+              перехоплює помилку в дочірньому компоненті.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Його завдання — змінити стан Error Boundary так, щоб React
+              зрозумів: сталася помилка і потрібно показати резервний інтерфейс.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Наприклад, якщо помилки немає, стан <code>hasError</code> має
+              значення <code>false</code>. Коли виникає помилка, метод повертає
+              нове значення <code>true</code>.
+            </p>
+            <br />
+            <p class="error_boundaries__description">Синтаксис:</p>
+            <div class="error_boundaries__code-box fig-nectar">
+              <pre><code>static getDerivedStateFromError(error) {
+  return { hasError: true };
+}</code></pre>
+            </div>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Що тут відбувається:</span>
+            </p>
+            <ul class="error_boundaries__list m-list">
+              <li>
+                <code>static</code> — означає, що метод належить класу, а не
+                окремому екземпляру компонента.
+              </li>
+              <li>
+                <code>getDerivedStateFromError()</code> — назва спеціального
+                методу React.
+              </li>
+              <li><code>error</code> — об'єкт із інформацією про помилку.</li>
+              <li>
+                <code>return</code> — повертає нове значення стану компонента.
+              </li>
+              <li>
+                <code>hasError: true</code> — повідомляє React, що потрібно
+                показати резервний інтерфейс.
+              </li>
+            </ul>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Важливо:</span> цей метод повинен бути чистим, тобто лише
+              повертати новий стан. У ньому не потрібно виконувати побічні дії,
+              наприклад надсилати повідомлення на сервер або записувати помилки
+              в журнал.
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              Метод componentDidCatch()
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              <span>componentDidCatch()</span> — це спеціальний метод класового
+              компонента, який викликається після того, як React перехопив
+              помилку в дочірньому компоненті.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Його основне завдання — дозволити нам дізнатися, яка помилка
+              виникла та де саме вона сталася.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Наприклад, за допомогою цього методу можна записати інформацію про
+              помилку в консоль або відправити її до спеціальної системи, яка
+              збирає помилки застосунку.
+            </p>
+            <br />
+            <p class="error_boundaries__description">Синтаксис:</p>
+            <div class="error_boundaries__code-box fig-nectar f-s-adaptation">
+              <pre><code>componentDidCatch(error, info) {
+  console.error("Something went wrong:", error);
+  console.error("Error details:", info.componentStack);
+}</code></pre>
+            </div>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Що тут відбувається:</span>
+            </p>
+            <ul class="error_boundaries__list m-list">
+              <li>
+                <code>componentDidCatch()</code> — спеціальний метод React для
+                обробки інформації про перехоплену помилку.
+              </li>
+              <li><code>error</code> — сам об'єкт помилки.</li>
+              <li>
+                <code>info</code> — додаткова інформація про місце виникнення
+                помилки.
+              </li>
+              <li>
+                <code>info.componentStack</code> — показує шлях компонентів,
+                через які виникла помилка.
+              </li>
+              <li>
+                <code>console.error()</code> — виводить інформацію про помилку в
+                консоль браузера.
+              </li>
+            </ul>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              Різниця між getDerivedStateFromError() та componentDidCatch()
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Обидва методи працюють із помилками, але виконують різні завдання:
+            </p>
+            <br />
+            <table class="error_boundaries__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Метод</th>
+                  <th>Призначення</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>getDerivedStateFromError()</code></td>
+                  <td>Змінює стан, щоб показати резервний інтерфейс.</td>
+                </tr>
+                <tr>
+                  <td><code>componentDidCatch()</code></td>
+                  <td>
+                    Отримує інформацію про помилку та дозволяє її записати.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Запам'ятай:</span> перший метод допомагає показати
+              користувачу інший інтерфейс, а другий — дізнатися більше про
+              помилку та зафіксувати її.
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              Основна структура Error Boundary
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Тепер об'єднаємо вивчене та подивимося на просту структуру
+              класового компонента Error Boundary:
+            </p>
+            <br />
+            <div
+              class="error_boundaries__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { Component } from "react";
+
+class ErrorBoundary extends Component {
+  state = {
+    hasError: false
+  };
+
+  static getDerivedStateFromError(error) {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error, info) {
+    console.error("Error:", error);
+    console.error("Details:", info.componentStack);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return &lt;h2&gt;Something went wrong!&lt;/h2&gt;;
+    }
+
+    return this.props.children;
+  }
+}
+
+export default ErrorBoundary;</code></pre>
+            </div>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Розберемо, як працює цей компонент:</span>
+            </p>
+            <ol class="error_boundaries__list m-list">
+              <li>
+                Ми імпортуємо <code>Component</code> із React, щоб створити
+                класовий компонент.
+              </li>
+              <li>
+                Створюємо клас <code>ErrorBoundary</code>, який успадковує
+                <code>Component</code>.
+              </li>
+              <li>
+                Створюємо стан <code>hasError: false</code>. Спочатку помилки
+                немає.
+              </li>
+              <li>
+                Метод <code>getDerivedStateFromError()</code> змінює стан на
+                <code>true</code>, якщо виникає помилка.
+              </li>
+              <li>
+                Метод <code>componentDidCatch()</code> виводить інформацію про
+                помилку в консоль.
+              </li>
+              <li>Метод <code>render()</code> перевіряє стан компонента.</li>
+              <li>
+                Якщо <code>hasError</code> дорівнює <code>true</code>,
+                показується повідомлення про помилку.
+              </li>
+              <li>
+                Якщо помилки немає, <code>this.props.children</code> відображає
+                дочірні компоненти, які знаходяться всередині Error Boundary.
+              </li>
+            </ol>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Важливо:</span> <code>this.props.children</code> — це
+              дочірні елементи, які ми передаємо всередину компонента.
+              Наприклад, це може бути звичайний функціональний компонент React.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              У наступній підтеми ми окремо розберемо Fallback UI — резервний
+              інтерфейс, який користувач бачить замість компонента, якщо виникла
+              помилка.
+            </p>
+          </div>
+
+          <div class="error_boundaries__div border-bottom p15">
+            <h2 class="error_boundaries__title m-b15 title-adaptation">
+              Fallback UI (Резервний інтерфейс)
+            </h2>
+            <p class="error_boundaries__description">
+              <span>Fallback UI (Резервний інтерфейс)</span> — це альтернативний
+              інтерфейс, який React показує замість компонента, якщо під час
+              його відображення виникла помилка.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Простіше кажучи, якщо компонент не може нормально відобразитися,
+              користувач побачить інше повідомлення або інший елемент сторінки
+              замість порожнього чи зламаного вмісту.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Наприклад:</span> уявімо, що на сторінці є блок із прогнозом
+              погоди. Через помилку він не може відобразитися. Замість цього
+              блоку можна показати повідомлення: «Не вдалося завантажити прогноз
+              погоди. Спробуйте пізніше».
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              Навіщо потрібен Fallback UI?
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Fallback UI потрібен для того, щоб користувач не бачив
+              незрозумілий результат після виникнення помилки.
+            </p>
+            <br />
+            <ul class="error_boundaries__list m-list">
+              <li>
+                Показує зрозуміле повідомлення замість компонента, який не
+                вдалося відобразити.
+              </li>
+              <li>Допомагає зберегти інші частини сторінки.</li>
+              <li>Повідомляє користувача, що щось пішло не так.</li>
+              <li>За потреби може запропонувати повторити дію.</li>
+            </ul>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              Як створити Fallback UI?
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Для створення резервного інтерфейсу використовується умова
+              всередині методу <code>render()</code> класового компонента Error
+              Boundary.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Ми перевіряємо значення <code>hasError</code>. Якщо воно дорівнює
+              <code>true</code>, замість дочірніх компонентів повертаємо
+              резервний інтерфейс.
+            </p>
+            <br />
+            <p class="error_boundaries__description">Приклад:</p>
+            <br />
+            <div
+              class="error_boundaries__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>render() {
+  if (this.state.hasError) {
+    return &lt;h2&gt;Something went wrong!&lt;/h2&gt;;
+  }
+
+  return this.props.children;
+}</code></pre>
+            </div>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="error_boundaries__list m-list">
+              <li>React викликає метод <code>render()</code>.</li>
+              <li>Перевіряється значення <code>this.state.hasError</code>.</li>
+              <li>
+                Якщо значення <code>true</code>, користувач побачить
+                повідомлення <code>Something went wrong!</code>.
+              </li>
+              <li>
+                Якщо значення <code>false</code>, React відобразить дочірні
+                компоненти через <code>this.props.children</code>.
+              </li>
+            </ol>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              Власний дизайн резервного інтерфейсу
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Fallback UI не обов'язково має бути звичайним текстом. Ми можемо
+              створити повноцінний блок із заголовком, описом і кнопкою.
+            </p>
+            <br />
+            <p class="error_boundaries__description">Наприклад:</p>
+            <br />
+            <div
+              class="error_boundaries__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>render() {
+  if (this.state.hasError) {
+    return (
+      &lt;div&gt;
+        &lt;h2&gt;Oops! Something went wrong.&lt;/h2&gt;
+        &lt;p&gt;We couldn't display this section.&lt;/p&gt;
+      &lt;/div&gt;
+    );
+  }
+
+  return this.props.children;
+}</code></pre>
+            </div>
+            <br />
+            <p class="error_boundaries__description">
+              У цьому прикладі резервний інтерфейс складається з двох елементів:
+            </p>
+            <ul class="error_boundaries__list m-list">
+              <li>Заголовок повідомляє, що сталася помилка.</li>
+              <li>
+                Текст пояснює, що певну частину сторінки не вдалося відобразити.
+              </li>
+            </ul>
+            <br />
+            <p class="error_boundaries__description">
+              Ми можемо змінювати цей інтерфейс відповідно до дизайну нашого
+              застосунку: додавати зображення, кнопки, посилання та інші
+              елементи.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Важливо:</span> Fallback UI — це не окремий спеціальний
+              компонент React і не окремий метод. Це будь-який інтерфейс, який
+              ми повертаємо замість дочірніх компонентів після перехоплення
+              помилки.
+            </p>
+          </div>
+
+          <div class="error_boundaries__div border-bottom p15">
+            <h2 class="error_boundaries__title m-b15 title-adaptation">
+              Використання меж обробки помилок у застосунку
+            </h2>
+            <p class="error_boundaries__description">
+              <span>Using Error Boundaries</span> — це використання спеціального
+              компонента Error Boundary навколо інших компонентів React, щоб
+              перехоплювати помилки під час їхнього відображення.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Ми вже знаємо, що Error Boundary — це класовий компонент. Але це
+              не означає, що всі компоненти всередині нього також повинні бути
+              класовими. Він може захищати звичайні функціональні компоненти.
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              Як використовувати Error Boundary?
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Щоб захистити компонент, потрібно помістити його всередину Error
+              Boundary так само, як ми зазвичай вкладаємо один компонент React в
+              інший.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Наприклад, маємо звичайний функціональний компонент:
+            </p>
+            <br />
+            <div
+              class="error_boundaries__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function UserProfile() {
+  return &lt;h2&gt;User Profile&lt;/h2&gt;;
+}
+
+export default UserProfile;</code></pre>
+            </div>
+            <br />
+            <p class="error_boundaries__description">
+              Тепер використаємо його всередині Error Boundary:
+            </p>
+            <br />
+            <div
+              class="error_boundaries__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import ErrorBoundary from "./ErrorBoundary";
+import UserProfile from "./UserProfile";
+
+function App() {
+  return (
+    &lt;ErrorBoundary&gt;
+      &lt;UserProfile /&gt;
+    &lt;/ErrorBoundary&gt;
+  );
+}
+
+export default App;</code></pre>
+            </div>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Що тут відбувається:</span>
+            </p>
+            <ol class="error_boundaries__list m-list">
+              <li>Імпортуємо компонент <code>ErrorBoundary</code>.</li>
+              <li>Імпортуємо компонент <code>UserProfile</code>.</li>
+              <li>
+                Поміщаємо <code>UserProfile</code> всередину
+                <code>ErrorBoundary</code>.
+              </li>
+              <li>
+                Тепер Error Boundary захищає дочірній компонент від помилок, які
+                виникають під час його відображення.
+              </li>
+            </ol>
+            <br />
+            <p class="error_boundaries__description">
+              Усе, що знаходиться всередині відкривального та закривального
+              тегів Error Boundary, передається йому через властивість
+              <code>children</code>.
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              Де розміщувати Error Boundaries?
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Error Boundary можна розміщувати в різних частинах застосунку. Від
+              цього залежить, яку саме частину інтерфейсу він буде захищати.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Є два поширені способи використання:
+            </p>
+            <br />
+            <p><b>1. Один Error Boundary для всього застосунку</b></p>
+            <br />
+            <p class="error_boundaries__description">
+              Ми можемо обгорнути весь основний компонент застосунку в один
+              Error Boundary.
+            </p>
+            <br />
+            <div
+              class="error_boundaries__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  return (
+    &lt;ErrorBoundary&gt;
+      &lt;Header /&gt;
+      &lt;Sidebar /&gt;
+      &lt;MainContent /&gt;
+      &lt;Footer /&gt;
+    &lt;/ErrorBoundary&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="error_boundaries__description">
+              У цьому випадку всі чотири компоненти знаходяться під захистом
+              одного Error Boundary. Якщо помилка виникне в одному з них,
+              резервний інтерфейс замінить усю захищену частину.
+            </p>
+            <br />
+            <p><b>2. Окремий Error Boundary для кожної частини</b></p>
+            <br />
+            <p class="error_boundaries__description">
+              Ми також можемо створити окремі межі обробки помилок для різних
+              частин сторінки.
+            </p>
+            <br />
+            <div
+              class="error_boundaries__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  return (
+    &lt;&gt;
+      &lt;Header /&gt;
+
+      &lt;ErrorBoundary&gt;
+        &lt;Sidebar /&gt;
+      &lt;/ErrorBoundary&gt;
+
+      &lt;ErrorBoundary&gt;
+        &lt;MainContent /&gt;
+      &lt;/ErrorBoundary&gt;
+
+      &lt;Footer /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="error_boundaries__description">
+              Тепер кожна частина має власний захист. Якщо помилка виникне в
+              <code>MainContent</code>, резервний інтерфейс з'явиться лише
+              замість основного вмісту. Шапка, бічна панель і нижня частина
+              сторінки зможуть продовжувати відображатися.
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              Один Error Boundary чи декілька?
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Кількість Error Boundaries залежить від структури застосунку та
+              того, які його частини потрібно захистити окремо.
+            </p>
+            <br />
+            <table class="error_boundaries__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Підхід</th>
+                  <th>Результат</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Один для всього застосунку</td>
+                  <td>Помилка може замінити весь захищений інтерфейс.</td>
+                </tr>
+                <tr>
+                  <td>Окремі для різних частин</td>
+                  <td>
+                    Помилка замінює лише ту частину, яка має власний захист.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Важливо:</span> якщо ми хочемо, щоб помилка в одному
+              невеликому блоці не впливала на решту сторінки, краще розмістити
+              для нього окремий Error Boundary.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Також Error Boundary може захищати інший Error Boundary, якщо він
+              розміщений вище в дереві компонентів. Це дозволяє передбачити
+              додатковий рівень захисту на випадок помилки всередині самого
+              Error Boundary.
+            </p>
+          </div>
+
+          <div class="error_boundaries__div border-bottom p15">
+            <h2 class="error_boundaries__title m-b15 title-adaptation">
+              Відновлення після помилки
+            </h2>
+            <p class="error_boundaries__description">
+              <span>Error Recovery (Відновлення після помилки)</span> — це
+              процес повернення компонента до нормальної роботи після того, як
+              виникла помилка.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Простіше кажучи, якщо компонент перестав нормально відображатися,
+              ми можемо дати користувачу можливість спробувати завантажити його
+              ще раз.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Наприклад:</span> користувач відкриває сторінку з
+              інформацією про погоду, але через тимчасову проблему компонент не
+              може відобразитися. Замість нього з'являється повідомлення про
+              помилку та кнопка «Спробувати ще раз».
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              Як працює відновлення після помилки?
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Коли Error Boundary перехоплює помилку, його стан змінюється на
+              <code>hasError: true</code>. Через це замість дочірнього
+              компонента відображається резервний інтерфейс.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Щоб спробувати відновити компонент, потрібно повернути стан
+              помилки до початкового значення:
+            </p>
+            <br />
+            <div class="error_boundaries__code-box fig-nectar">
+              <pre><code>this.setState({ hasError: false });</code></pre>
+            </div>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Що тут відбувається:</span>
+            </p>
+            <ul class="error_boundaries__list m-list">
+              <li>
+                <code>this.setState()</code> — змінює стан класового компонента.
+              </li>
+              <li>
+                <code>hasError: false</code> — повідомляє React, що Error
+                Boundary більше не перебуває в стані помилки.
+              </li>
+              <li>
+                React повторно викликає метод <code>render()</code> і
+                намагається відобразити дочірні компоненти.
+              </li>
+            </ul>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Важливо:</span> скидання стану помилки саме по собі не
+              виправляє причину помилки. Якщо проблема залишилася, компонент
+              знову може викликати помилку.
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              Кнопка Retry (Повторна спроба)
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Retry (Повторна спроба)</span> — це можливість повторити
+              дію, яка раніше завершилася помилкою.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Ми можемо додати кнопку до резервного інтерфейсу. Після її
+              натискання Error Boundary скине стан помилки та повторно спробує
+              відобразити дочірній компонент.
+            </p>
+            <br />
+            <p class="error_boundaries__description">Приклад:</p>
+            <br />
+            <div
+              class="error_boundaries__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { Component } from "react";
+
+class ErrorBoundary extends Component {
+  state = {
+    hasError: false
+  };
+
+  static getDerivedStateFromError(error) {
+    return { hasError: true };
+  }
+
+  handleRetry = () => {
+    this.setState({ hasError: false });
+  };
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        &lt;div&gt;
+          &lt;h2&gt;Something went wrong!&lt;/h2&gt;
+          &lt;button onClick={this.handleRetry}&gt;
+            Try again
+          &lt;/button&gt;
+        &lt;/div&gt;
+      );
+    }
+
+    return this.props.children;
+  }
+}
+
+export default ErrorBoundary;</code></pre>
+            </div>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Розберемо, як працює цей приклад:</span>
+            </p>
+            <ol class="error_boundaries__list m-list">
+              <li>Спочатку компонент відображає своїх дочірніх елементів.</li>
+              <li>
+                Якщо виникає помилка,
+                <code>getDerivedStateFromError()</code> змінює
+                <code>hasError</code> на <code>true</code>.
+              </li>
+              <li>
+                Замість дочірніх компонентів з'являється повідомлення
+                <code>Something went wrong!</code> та кнопка
+                <code>Try again</code>.
+              </li>
+              <li>Користувач натискає кнопку.</li>
+              <li>Викликається функція <code>handleRetry()</code>.</li>
+              <li>
+                <code>this.setState({ hasError: false })</code> скидає стан
+                помилки.
+              </li>
+              <li>
+                React повторно намагається відобразити дочірні компоненти.
+              </li>
+            </ol>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Зверни увагу:</span> повторне відображення компонента не
+              означає, що його проблема обов'язково зникне. Наприклад, якщо
+              компонент звертається до властивості, якої не існує, натискання
+              кнопки не виправить цю помилку.
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              Скидання помилки та повторне завантаження
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Важливо розрізняти дві дії:
+            </p>
+            <br />
+            <ul class="error_boundaries__list m-list">
+              <li>
+                <span>Скидання помилки</span> — повертає Error Boundary до
+                початкового стану та дозволяє повторно відобразити дочірній
+                компонент.
+              </li>
+              <li>
+                <span>Повторне завантаження даних</span> — запускає запит до
+                сервера або іншу операцію, щоб отримати дані ще раз.
+              </li>
+            </ul>
+            <br />
+            <p class="error_boundaries__description">
+              Наприклад, якщо проблема виникла через тимчасову помилку сервера,
+              для повноцінного відновлення може знадобитися не лише скинути стан
+              Error Boundary, а й повторно виконати запит до сервера.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Важливо:</span> Error Boundary самостійно не перезавантажує
+              сторінку, не повторює запити до сервера та не виправляє помилки.
+              Він лише дозволяє повторно спробувати відобразити дочірні
+              компоненти.
+            </p>
+          </div>
+
+          <div class="error_boundaries__div border-bottom p15">
+            <h2 class="error_boundaries__title m-b15 title-adaptation">
+              Обмеження меж обробки помилок
+            </h2>
+            <p class="error_boundaries__description">
+              <span
+                >Limitations of Error Boundaries (Обмеження меж обробки
+                помилок)</span
+              >
+              — це ситуації, у яких Error Boundaries не можуть перехопити
+              помилку та для її обробки потрібно використовувати інші засоби.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Ми вже знаємо, що Error Boundaries допомагають захищати компоненти
+              під час їхнього відображення. Але вони не можуть перехоплювати
+              абсолютно всі помилки, які виникають у JavaScript або React.
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              1. Помилки в обробниках подій (Event Handlers)
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Event Handler (Обробник події)</span> — це функція, яка
+              виконується у відповідь на певну дію користувача, наприклад
+              натискання кнопки.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Якщо помилка виникає всередині такої функції, Error Boundary не
+              зможе її перехопити.
+            </p>
+            <br />
+            <p class="error_boundaries__description">Наприклад:</p>
+            <br />
+            <div
+              class="error_boundaries__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  const handleClick = () => {
+    throw new Error("Something went wrong!");
+  };
+
+  return (
+    &lt;button onClick={handleClick}&gt;
+      Click me
+    &lt;/button&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="error_boundaries__description">
+              У цьому прикладі помилка виникає лише після натискання кнопки.
+              Error Boundary не перехопить її, тому що вона виникла всередині
+              обробника події, а не під час рендерингу компонента.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Як обробляти такі помилки?</span> Використовувати
+              <code>try...catch</code> безпосередньо всередині обробника події.
+            </p>
+            <br />
+            <div
+              class="error_boundaries__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  const handleClick = () => {
+    try {
+      throw new Error("Something went wrong!");
+    } catch (error) {
+      console.error("Error:", error);
+    }
+  };
+
+  return (
+    &lt;button onClick={handleClick}&gt;
+      Click me
+    &lt;/button&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              2. Асинхронні помилки (Asynchronous Errors)
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Asynchronous Errors (Асинхронні помилки)</span> — це
+              помилки, які виникають під час виконання операцій, результат яких
+              ми отримуємо пізніше.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Наприклад, під час виконання таймера, запиту до сервера або роботи
+              з Promise.
+            </p>
+            <br />
+            <p class="error_boundaries__description">Розглянемо приклад:</p>
+            <br />
+            <div
+              class="error_boundaries__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  const handleClick = () => {
+    setTimeout(() => {
+      throw new Error("Timer error!");
+    }, 1000);
+  };
+
+  return (
+    &lt;button onClick={handleClick}&gt;
+      Start timer
+    &lt;/button&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="error_boundaries__description">
+              У цьому прикладі помилка виникає всередині функції
+              <code>setTimeout()</code> через одну секунду. Error Boundary не
+              зможе її перехопити, тому що вона виникає поза процесом рендерингу
+              React.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Як обробляти такі помилки?</span> Використовувати
+              <code>try...catch</code> для відповідної асинхронної операції або
+              метод <code>.catch()</code> для Promise.
+            </p>
+            <br />
+            <p class="error_boundaries__description">Наприклад:</p>
+            <br />
+            <div
+              class="error_boundaries__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>async function loadData() {
+  try {
+    const response = await fetch("/api/data");
+
+    if (!response.ok) {
+      throw new Error("Request failed!");
+    }
+
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Error:", error);
+  }
+}</code></pre>
+            </div>
+            <br />
+            <p class="error_boundaries__description">
+              Тут <code>try...catch</code> дозволяє перехопити помилку під час
+              виконання асинхронної операції та обробити її самостійно.
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              3. Помилки всередині самого Error Boundary
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Error Boundary не може перехопити власну помилку. Наприклад, якщо
+              проблема виникла всередині його методу <code>render()</code>, він
+              не зможе самостійно її обробити.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Для цього можна використати інший Error Boundary, який буде
+              розташований вище в дереві компонентів і захищатиме перший.
+            </p>
+            <br />
+            <p class="error_boundaries__description">Наприклад:</p>
+            <br />
+            <div
+              class="error_boundaries__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  return (
+    &lt;ErrorBoundary&gt;
+      &lt;ErrorBoundary&gt;
+        &lt;MainContent /&gt;
+      &lt;/ErrorBoundary&gt;
+    &lt;/ErrorBoundary&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="error_boundaries__description">
+              У цьому прикладі зовнішній Error Boundary захищає внутрішній. Якщо
+              помилка виникне в самому внутрішньому Error Boundary, зовнішній
+              зможе її перехопити.
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              4. Помилки під час серверного рендерингу (Server-Side Rendering)
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Server-Side Rendering (SSR)</span> — це спосіб формування
+              HTML сторінки на сервері перед тим, як вона потрапить до браузера
+              користувача.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Якщо помилка виникає під час формування сторінки на сервері,
+              звичайний Error Boundary не зможе її перехопити. Він працює з
+              помилками під час відображення компонентів у React на клієнті.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Для обробки таких помилок використовуються механізми самого
+              сервера або фреймворку, наприклад спеціальні сторінки помилок.
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              Чим замінити Error Boundaries у різних ситуаціях?
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Щоб було легше запам'ятати, розглянемо, який спосіб обробки
+              підходить для різних типів помилок:
+            </p>
+            <br />
+            <table class="error_boundaries__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Ситуація</th>
+                  <th>Що використовувати?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Помилка під час рендерингу</td>
+                  <td>Error Boundary</td>
+                </tr>
+                <tr>
+                  <td>Помилка в обробнику події</td>
+                  <td><code>try...catch</code></td>
+                </tr>
+                <tr>
+                  <td>Помилка в асинхронній функції</td>
+                  <td><code>try...catch</code> або <code>.catch()</code></td>
+                </tr>
+                <tr>
+                  <td>Помилка всередині Error Boundary</td>
+                  <td>Зовнішній Error Boundary</td>
+                </tr>
+                <tr>
+                  <td>Помилка під час SSR</td>
+                  <td>Обробка на сервері або засобами фреймворку</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="error_boundaries__description">
+              <span>Важливо:</span> Error Boundaries не замінюють
+              <code>try...catch</code>. Це різні інструменти для різних
+              ситуацій. Error Boundaries захищають від помилок під час
+              відображення компонентів, а <code>try...catch</code> допомагає
+              обробляти помилки під час виконання звичайного JavaScript-коду.
+            </p>
+          </div>
+
+          <div class="error_boundaries__div p15">
+            <h2 class="error_boundaries__title m-b15 title-adaptation">
+              Error Boundaries на практиці
+            </h2>
+            <p class="error_boundaries__description">
+              Розглянемо приклад, у якому один із компонентів навмисно викликає
+              помилку під час рендерингу. Error Boundary перехопить її та покаже
+              резервний інтерфейс, не дозволяючи цій помилці зламати всю
+              сторінку.
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              1. Створення ErrorBoundary.jsx
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Спочатку створимо класовий компонент <span>ErrorBoundary</span>.
+              Він буде стежити за помилками у своїх дочірніх компонентах і
+              показувати повідомлення, якщо щось піде не так.
+            </p>
+            <br />
+            <div
+              class="error_boundaries__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>import { Component } from "react";
+
+class ErrorBoundary extends Component {
+    state = {
+        hasError: false
+    };
+
+    static getDerivedStateFromError(error) {
+        return { hasError: true };
+    }
+
+    componentDidCatch(error, info) {
+        console.error("Error caught:", error);
+        console.error("Component stack:", info.componentStack);
+    }
+
+    render() {
+        if (this.state.hasError) {
+            return (
+                &lt;div&gt;
+                    &lt;h2&gt;Something went wrong!&lt;/h2&gt;
+                    &lt;p&gt;This part of the page is temporarily unavailable.&lt;/p&gt;
+                &lt;/div&gt;
+            );
+        }
+
+        return this.props.children;
+    }
+}
+
+export default ErrorBoundary;</code></pre>
+            </div>
+            <br />
+            <p class="error_boundaries__description">
+              Якщо помилки немає, компонент показує своїх дочірніх елементів
+              через <span>this.props.children</span>. Якщо помилка виникає, він
+              змінює інтерфейс і показує повідомлення замість дочірнього
+              компонента.
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              2. Створення BuggyComponent.jsx
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Тепер створимо компонент, який навмисно містить помилку. Змінній
+              <span>user</span> присвоєно значення <span>null</span>, але ми
+              намагаємося звернутися до її властивості <span>name</span>.
+            </p>
+            <br />
+            <div
+              class="error_boundaries__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function BuggyComponent() {
+    const user = null;
+
+    return &lt;h2&gt;{user.name}&lt;/h2&gt;;
+}
+
+export default BuggyComponent;</code></pre>
+            </div>
+            <br />
+            <p class="error_boundaries__description">
+              Під час рендерингу React спробує отримати властивість
+              <span>name</span> у значення <span>null</span>. Це спричинить
+              помилку, яку зможе перехопити Error Boundary.
+            </p>
+            <br />
+            <p class="error_boundaries__description">
+              Важливо: це лише навчальний приклад. У реальному застосунку
+              потрібно перевіряти дані перед зверненням до їхніх властивостей.
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              3. Використання в App.jsx
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Тепер імпортуємо обидва компоненти в головний компонент
+              <span>App</span>. Помістимо <span>BuggyComponent</span> всередину
+              <span>ErrorBoundary</span>, щоб захистити його від помилок.
+            </p>
+            <br />
+            <div
+              class="error_boundaries__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>import ErrorBoundary from "./ErrorBoundary";
+import BuggyComponent from "./BuggyComponent";
+
+function App() {
+    return (
+        &lt;div&gt;
+            &lt;h1&gt;My React App&lt;/h1&gt;
+
+            &lt;p&gt;This part works normally.&lt;/p&gt;
+
+            &lt;ErrorBoundary&gt;
+                &lt;BuggyComponent /&gt;
+            &lt;/ErrorBoundary&gt;
+
+            &lt;p&gt;The rest of the application is still working.&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}
+
+export default App;</code></pre>
+            </div>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              4. Як працює цей приклад?
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Коли React відображає застосунок, відбувається така послідовність:
+            </p>
+            <br />
+            <ol class="error_boundaries__list m-list">
+              <li>React починає відображати компонент <span>App</span>.</li>
+              <li>
+                Компонент <span>BuggyComponent</span> намагається звернутися до
+                <span>user.name</span> і викликає помилку.
+              </li>
+              <li>
+                Компонент <span>ErrorBoundary</span> перехоплює цю помилку.
+              </li>
+              <li>
+                Метод <span>getDerivedStateFromError()</span> змінює стан,
+                встановлюючи <span>hasError: true</span>.
+              </li>
+              <li>
+                Метод <span>render()</span> замість зламаного компонента показує
+                резервний інтерфейс (Fallback UI).
+              </li>
+              <li>
+                Метод <span>componentDidCatch()</span> записує інформацію про
+                помилку в консоль.
+              </li>
+            </ol>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              5. Що побачить користувач?
+            </h3>
+            <br />
+            <p class="error_boundaries__description">
+              Замість компонента з помилкою користувач побачить повідомлення:
+            </p>
+            <br />
+            <div
+              class="error_boundaries__code-box fig-nectar border-radius p15 f-s-adaptation"
+            >
+              <pre><code>My React App
+
+This part works normally.
+
+Something went wrong!
+This part of the page is temporarily unavailable.
+
+The rest of the application is still working.</code></pre>
+            </div>
+            <br />
+            <p class="error_boundaries__description">
+              Як бачимо, помилка в <span>BuggyComponent</span> не зламала всю
+              сторінку. Error Boundary замінив лише той компонент, який викликав
+              помилку, а решта інтерфейсу продовжила працювати.
+            </p>
+            <br />
+            <h3 class="error_boundaries__subtitle velvet-dusk">
+              Що потрібно запам'ятати?
+            </h3>
+            <br />
+            <ul class="error_boundaries__list m-list">
+              <li>
+                Error Boundary захищає дочірні компоненти від помилок під час
+                рендерингу.
+              </li>
+              <li>
+                Для створення власного Error Boundary використовується класовий
+                компонент.
+              </li>
+              <li>
+                <span>getDerivedStateFromError()</span> допомагає перемкнути
+                інтерфейс на резервний.
+              </li>
+              <li>
+                <span>componentDidCatch()</span> дозволяє записати інформацію
+                про помилку.
+              </li>
+              <li>
+                Якщо помилка виникає всередині Error Boundary, він показує
+                Fallback UI замість зламаної частини інтерфейсу.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

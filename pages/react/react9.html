@@ -1,0 +1,1906 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Context API</title>
+    <link rel="stylesheet" href="../../fonts/stylesheet.css" />
+    <link rel="stylesheet" href="../../styles/styles.css" />
+    <link rel="stylesheet" href="../../styles/media.css" />
+  </head>
+  <body>
+    <header class="header background-accent center-txt basic-padding">
+      <div class="container">
+        <div class="header__div flex column gap">
+          <h1 class="header__title">Context API</h1>
+          <p class="header__description peach-veil fs15">
+            allows React components to share data without passing props through
+            every level of the component tree
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="background basic-padding">
+      <section class="context">
+        <div class="container context__container">
+          <div class="context__div border-bottom p15">
+            <h2 class="context__title m-b15 title-adaptation">
+              Вступ до Context API
+            </h2>
+            <p class="context__description">
+              <span>Context API</span> — це вбудований механізм React, який
+              дозволяє передавати дані між компонентами без необхідності вручну
+              передавати props через кожен проміжний рівень дерева компонентів.
+            </p>
+            <br />
+            <p class="context__description">
+              Простіше кажучи, Context API дозволяє створити спільне джерело
+              даних, до якого можуть звертатися різні компоненти, навіть якщо
+              вони знаходяться на різних рівнях вкладеності.
+            </p>
+            <br />
+            <p class="context__description">
+              У звичайному React компоненти передають дані один одному за
+              допомогою props. Але коли багато компонентів потребують однакових
+              даних, передавання props через усі проміжні компоненти стає
+              незручним. Context API допомагає уникнути цієї проблеми.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Навіщо потрібен Context API?
+            </h3>
+            <br />
+            <p class="context__description">
+              Context API використовується тоді, коли одні й ті самі дані
+              потрібні кільком компонентам у різних частинах застосунку.
+            </p>
+            <br />
+            <p class="context__description">Наприклад:</p>
+            <ul class="context__list m-list">
+              <li>
+                <span>Тема оформлення (Theme)</span> — перемикання між світлою
+                та темною темами для всього застосунку.
+              </li>
+              <li>
+                <span>Авторизація (Authentication)</span> — зберігання
+                інформації про поточного користувача та доступ до неї в різних
+                компонентах.
+              </li>
+              <li>
+                <span>Мова інтерфейсу (Language)</span> — можливість
+                використовувати вибрану мову в різних частинах сторінки.
+              </li>
+              <li>
+                <span>Налаштування користувача (User Settings)</span> — доступ
+                до спільних налаштувань у різних компонентах.
+              </li>
+            </ul>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Як працює Context API?
+            </h3>
+            <br />
+            <p class="context__description">
+              Принцип роботи Context API полягає в тому, що один компонент надає
+              спільні дані, а інші компоненти можуть отримувати їх
+              безпосередньо, не передаючи props через усі проміжні компоненти.
+            </p>
+            <br />
+            <p class="context__description">
+              Для роботи з Context API використовуються три основні поняття:
+            </p>
+            <ul class="context__list m-list">
+              <li>
+                <span>createContext()</span> — створює об'єкт контексту, через
+                який компоненти можуть обмінюватися даними.
+              </li>
+              <li>
+                <span>Provider</span> — надає значення контексту дочірнім
+                компонентам у межах своєї області дії.
+              </li>
+              <li>
+                <span>useContext()</span> — React Hook, за допомогою якого
+                компонент отримує поточне значення контексту.
+              </li>
+            </ul>
+            <br />
+            <p class="context__description">
+              Детальніше кожен із цих елементів розглянемо в наступних підтемах.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Context API та передавання Props
+            </h3>
+            <br />
+            <p class="context__description">
+              Щоб краще зрозуміти призначення Context API, порівняймо два
+              підходи до передавання даних між компонентами.
+            </p>
+            <br />
+            <p class="context__description">
+              <span>Без Context API:</span> дані передаються від батьківського
+              компонента до дочірніх за допомогою props. Якщо потрібному
+              компоненту потрібні дані з верхнього рівня, усі проміжні
+              компоненти також повинні приймати та передавати ці props.
+            </p>
+            <br />
+            <p class="context__description">
+              <span>З Context API:</span> дані можна надати через Provider, а
+              компоненти, яким вони потрібні, отримують їх безпосередньо з
+              контексту. Проміжним компонентам не потрібно передавати ці дані
+              далі.
+            </p>
+            <br />
+            <p class="context__description">
+              <span>Важливо:</span> Context API не замінює props повністю. Props
+              залишаються основним способом передавання даних між безпосередньо
+              пов'язаними компонентами, а Context API зручний для даних, які
+              потрібні багатьом компонентам на різних рівнях дерева.
+            </p>
+          </div>
+
+          <div class="context__div border-bottom p15">
+            <h2 class="context__title m-b15 title-adaptation">
+              Prop Drilling (Проблема передавання Props через компоненти)
+            </h2>
+            <p class="context__description">
+              <span>Prop Drilling</span> — це ситуація в React, коли дані
+              передаються через props від батьківського компонента до глибоко
+              вкладеного дочірнього компонента через кілька проміжних
+              компонентів, яким ці дані насправді не потрібні.
+            </p>
+            <br />
+            <p class="context__description">
+              Простіше кажучи, уявімо, що один компонент має певні дані, які
+              потрібні іншому компоненту, розташованому глибше в дереві. Щоб
+              передати ці дані, доводиться передавати їх через усі проміжні
+              компоненти, навіть якщо вони самі їх не використовують.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Як виникає Prop Drilling?
+            </h3>
+            <br />
+            <p class="context__description">
+              Розглянемо приклад структури компонентів:
+            </p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>App
+ └── Dashboard
+      └── Sidebar
+           └── UserProfile</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              Припустимо, компонент <code>App</code> зберігає інформацію про
+              користувача, а компонент <code>UserProfile</code> повинен
+              відобразити його ім'я.
+            </p>
+            <br />
+            <p class="context__description">
+              Для цього дані потрібно передати через <code>Dashboard</code> і
+              <code>Sidebar</code>, хоча ці компоненти не використовують
+              інформацію про користувача.
+            </p>
+            <br />
+            <p class="context__description">Розглянемо приклад:</p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  const user = "Anna";
+
+  return &lt;Dashboard user={user} /&gt;;
+}
+
+function Dashboard({ user }) {
+  return &lt;Sidebar user={user} /&gt;;
+}
+
+function Sidebar({ user }) {
+  return &lt;UserProfile user={user} /&gt;;
+}
+
+function UserProfile({ user }) {
+  return &lt;h2&gt;Hello, {user}!&lt;/h2&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="context__list m-list">
+              <li>
+                Компонент <code>App</code> створює змінну <code>user</code> зі
+                значенням <code>"Anna"</code>.
+              </li>
+              <li>
+                <code>App</code> передає це значення компоненту
+                <code>Dashboard</code> через prop.
+              </li>
+              <li>
+                <code>Dashboard</code> отримує <code>user</code> і передає його
+                далі компоненту <code>Sidebar</code>.
+              </li>
+              <li>
+                <code>Sidebar</code> також отримує <code>user</code> і передає
+                його компоненту <code>UserProfile</code>.
+              </li>
+              <li>
+                <code>UserProfile</code> використовує отримане значення та
+                відображає привітання <code>Hello, Anna!</code>.
+              </li>
+            </ol>
+            <br />
+            <p class="context__description">
+              Як бачимо, компоненти <code>Dashboard</code> і
+              <code>Sidebar</code>
+              лише передають дані далі, але самі їх не використовують. Саме така
+              ситуація і називається Prop Drilling.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Чому Prop Drilling може бути проблемою?
+            </h3>
+            <br />
+            <p class="context__description">
+              Коли застосунок стає більшим, а компоненти мають багато рівнів
+              вкладеності, передавання props через усі проміжні компоненти може
+              ускладнювати роботу з кодом.
+            </p>
+            <br />
+            <p class="context__description">Основні недоліки:</p>
+            <br />
+            <ul class="context__list m-list">
+              <li>
+                <span>Зайвий код:</span> доводиться додавати однакові props у
+                багато компонентів, навіть якщо вони їх не використовують.
+              </li>
+              <li>
+                <span>Складніше підтримувати код:</span> якщо змінюється спосіб
+                передавання даних, потрібно перевіряти кілька проміжних
+                компонентів.
+              </li>
+              <li>
+                <span>Зниження читабельності:</span> велика кількість props може
+                ускладнювати розуміння структури компонентів.
+              </li>
+              <li>
+                <span>Складніше розширювати застосунок:</span> додавання нових
+                рівнів вкладеності може вимагати додаткового передавання тих
+                самих даних.
+              </li>
+            </ul>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Як Context API допомагає вирішити Prop Drilling?
+            </h3>
+            <br />
+            <p class="context__description">
+              Context API дозволяє надати дані через Provider, щоб потрібні
+              компоненти могли отримувати їх безпосередньо з контексту.
+            </p>
+            <br />
+            <p class="context__description">
+              У нашому прикладі компонент <code>App</code> зможе надати
+              інформацію про користувача через Context Provider, а
+              <code>UserProfile</code>
+              зможе отримати її безпосередньо, не передаючи props через
+              <code>Dashboard</code> та <code>Sidebar</code>.
+            </p>
+            <br />
+            <p class="context__description">
+              Таким чином, проміжні компоненти більше не повинні приймати та
+              передавати дані, які їм не потрібні.
+            </p>
+            <br />
+            <p class="context__description">
+              <span>Важливо:</span> Prop Drilling не є помилкою React. Для
+              невеликої кількості компонентів передавання props — цілком
+              нормальний підхід. Context API варто використовувати тоді, коли
+              спільні дані потрібні багатьом компонентам і звичайне передавання
+              props стає незручним.
+            </p>
+          </div>
+
+          <div class="context__div border-bottom p15">
+            <h2 class="context__title m-b15 title-adaptation">Спільний стан</h2>
+            <p class="context__description">
+              <span>Shared State (Спільний стан)</span> — це дані, які
+              використовуються кількома компонентами React і повинні залишатися
+              узгодженими між ними.
+            </p>
+            <br />
+            <p class="context__description">
+              Простіше кажучи, якщо різним компонентам потрібна одна й та сама
+              інформація, її можна зберігати в одному спільному місці та
+              надавати доступ усім компонентам, яким вона потрібна.
+            </p>
+            <br />
+            <p class="context__description">
+              Наприклад, якщо користувач перемикає тему оформлення сайту на
+              темну, ця зміна повинна відобразитися не лише в одному компоненті,
+              а й в інших частинах інтерфейсу.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Локальний стан (Local State) та спільний стан (Shared State)
+            </h3>
+            <br />
+            <p class="context__description">
+              У React стан (State) — це дані, які компонент зберігає та
+              використовує для керування своєю поведінкою і відображенням.
+            </p>
+            <br />
+            <p class="context__description">
+              Залежно від того, скільки компонентів використовують ці дані,
+              розрізняють локальний і спільний стан.
+            </p>
+            <br />
+            <p class="context__description">
+              <span>Local State (Локальний стан)</span> — це дані, які належать
+              конкретному компоненту та використовуються переважно тільки в
+              ньому.
+            </p>
+            <br />
+            <p class="context__description">
+              Наприклад, стан відкритого або закритого випадаючого меню,
+              значення поля введення чи стан натискання кнопки.
+            </p>
+            <br />
+            <p class="context__description">
+              Розглянемо приклад локального стану:
+            </p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useState } from "react";
+
+function ToggleButton() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    &lt;button onClick={() => setIsOpen(!isOpen)}&gt;
+      {isOpen ? "Close" : "Open"}
+    &lt;/button&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ol class="context__list m-list">
+              <li>
+                Створюється стан <code>isOpen</code>, початкове значення якого —
+                <code>false</code>.
+              </li>
+              <li>
+                Після натискання кнопки викликається <code>setIsOpen()</code>,
+                яка змінює значення стану.
+              </li>
+              <li>
+                Компонент оновлюється та відображає відповідний текст:
+                <code>Open</code> або <code>Close</code>.
+              </li>
+            </ol>
+            <br />
+            <p class="context__description">
+              У цьому випадку стан потрібен лише компоненту
+              <code>ToggleButton</code>, тому немає необхідності передавати його
+              іншим компонентам.
+            </p>
+            <br />
+            <p class="context__description">
+              <span>Shared State (Спільний стан)</span> — це дані, які потрібні
+              кільком компонентам, тому їх зберігають у спільному місці та
+              організовують доступ до них.
+            </p>
+            <br />
+            <p class="context__description">
+              Наприклад, інформація про поточного користувача може бути потрібна
+              компоненту Header, Sidebar та UserProfile.
+            </p>
+            <br />
+            <p class="context__description">
+              Якщо кожен компонент зберігатиме власну копію цих даних, їх
+              доведеться окремо оновлювати. Це може призвести до ситуації, коли
+              різні компоненти відображатимуть різну інформацію про одного
+              користувача.
+            </p>
+            <br />
+            <p class="context__description">
+              Натомість спільний стан дозволяє використовувати одне джерело
+              даних, щоб компоненти отримували узгоджену інформацію.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Приклади використання спільного стану
+            </h3>
+            <br />
+            <ul class="context__list m-list">
+              <li>
+                <span>Тема оформлення (Theme):</span> декілька компонентів
+                використовують однакову тему — світлу або темну.
+              </li>
+              <li>
+                <span>Авторизація (Authentication):</span> різні компоненти
+                отримують інформацію про поточного користувача.
+              </li>
+              <li>
+                <span>Кошик покупок (Shopping Cart):</span> кількість товарів
+                відображається в різних частинах інтерфейсу.
+              </li>
+              <li>
+                <span>Мова інтерфейсу (Language):</span> різні компоненти
+                використовують однакову вибрану мову.
+              </li>
+            </ul>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Де зберігати спільний стан?
+            </h3>
+            <br />
+            <p class="context__description">
+              У React є кілька способів організувати спільний стан. Вибір
+              залежить від того, скільки компонентів використовують дані та
+              наскільки складна логіка їх оновлення.
+            </p>
+            <br />
+            <ul class="context__list m-list">
+              <li>
+                <span>Підняття стану (Lifting State Up):</span> перенесення
+                стану до найближчого спільного батьківського компонента та
+                передавання його дочірнім компонентам через props.
+              </li>
+              <li>
+                <span>Context API:</span> надання спільних даних багатьом
+                компонентам через Provider без необхідності передавати props
+                через кожен рівень.
+              </li>
+              <li>
+                <span>Зовнішні бібліотеки керування станом:</span> наприклад,
+                Redux або Zustand, які допомагають організовувати складнішу
+                логіку спільного стану.
+              </li>
+            </ul>
+            <br />
+            <p class="context__description">
+              <span>Важливо:</span> не кожен стан потрібно робити спільним. Якщо
+              дані використовуються лише одним компонентом, краще залишити їх
+              локальними. Це допомагає уникнути зайвої складності в застосунку.
+            </p>
+          </div>
+
+          <div class="context__div border-bottom p15">
+            <h2 class="context__title m-b15 title-adaptation">
+              Створення контексту
+            </h2>
+            <p class="context__description">
+              <span>createContext()</span> — це функція React, яка створює
+              об'єкт контексту (Context Object), через який компоненти можуть
+              отримувати спільні дані без необхідності передавати їх через props
+              на кожному рівні дерева компонентів.
+            </p>
+            <br />
+            <p class="context__description">
+              Простіше кажучи, за допомогою <code>createContext()</code> ми
+              створюємо контекст — спеціальний механізм, який дозволяє надавати
+              дані одним компонентам і отримувати їх в інших.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Синтаксис createContext()
+            </h3>
+            <br />
+            <p class="context__description">
+              Для створення контексту використовується функція
+              <code>createContext()</code>, яку потрібно імпортувати з React.
+            </p>
+            <br />
+            <div class="context__code-box fig-nectar f-s-adaptation">
+              <pre><code>import { createContext } from "react";
+
+const MyContext = createContext(defaultValue);</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              <span>Пояснення:</span>
+            </p>
+            <ul class="context__list m-list">
+              <li>
+                <code>createContext</code> — функція для створення контексту.
+              </li>
+              <li>
+                <code>MyContext</code> — змінна, у якій зберігається створений
+                об'єкт контексту. Назву можна обрати самостійно.
+              </li>
+              <li>
+                <code>defaultValue</code> — значення контексту за замовчуванням,
+                яке використовується, якщо компонент не має відповідного
+                Provider над собою.
+              </li>
+            </ul>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Створення першого контексту
+            </h3>
+            <br />
+            <p class="context__description">
+              Розглянемо простий приклад. Створимо контекст для зберігання теми
+              оформлення застосунку.
+            </p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { createContext } from "react";
+
+export const ThemeContext = createContext("light");</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="context__list m-list">
+              <li>
+                Імпортуємо функцію <code>createContext</code> з бібліотеки
+                React.
+              </li>
+              <li>
+                Викликаємо <code>createContext("light")</code> і створюємо новий
+                об'єкт контексту.
+              </li>
+              <li>Зберігаємо його у змінній <code>ThemeContext</code>.</li>
+              <li>
+                Ключове слово <code>export</code> дозволяє використовувати цей
+                контекст в інших файлах застосунку.
+              </li>
+            </ol>
+            <br />
+            <p class="context__description">
+              Тепер у нас є контекст <code>ThemeContext</code>, який можна
+              використовувати для передавання значення теми різним компонентам.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Значення за замовчуванням (Default Value)
+            </h3>
+            <br />
+            <p class="context__description">
+              <span>Default Value (Значення за замовчуванням)</span> — це
+              початкове значення, яке передається у
+              <code>createContext()</code> та використовується компонентом, якщо
+              над ним немає відповідного Provider.
+            </p>
+            <br />
+            <p class="context__description">
+              Наприклад, у нашому випадку значенням за замовчуванням є
+              <code>"light"</code>.
+            </p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const ThemeContext = createContext("light");</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              Якщо компонент спробує отримати значення
+              <code>ThemeContext</code>, але над ним не буде відповідного
+              Provider, він отримає <code>"light"</code>.
+            </p>
+            <br />
+            <p class="context__description">
+              <span>Важливо:</span> значення за замовчуванням не є початковим
+              станом застосунку і не змінюється автоматично. Воно
+              використовується лише тоді, коли відповідного Provider над
+              компонентом немає.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Що можна зберігати в Context?
+            </h3>
+            <br />
+            <p class="context__description">
+              Контекст може містити різні типи даних залежно від потреб
+              застосунку.
+            </p>
+            <br />
+            <ul class="context__list m-list">
+              <li>
+                Рядки — наприклад, <code>"light"</code> або <code>"dark"</code>.
+              </li>
+              <li>Числа — наприклад, кількість товарів у кошику.</li>
+              <li>
+                Об'єкти — наприклад, інформація про поточного користувача.
+              </li>
+              <li>Функції — наприклад, функція для зміни теми оформлення.</li>
+              <li>Масиви — наприклад, список доступних налаштувань.</li>
+            </ul>
+            <br />
+            <p class="context__description">
+              <span>Важливо:</span> створення контексту саме по собі ще не
+              передає дані компонентам. Для цього потрібно використати Provider,
+              який надасть потрібне значення. Його розглянемо в наступній
+              підтеми.
+            </p>
+          </div>
+
+          <div class="context__div border-bottom p15">
+            <h2 class="context__title m-b15 title-adaptation">
+              Context Provider (Провайдер контексту)
+            </h2>
+            <p class="context__description">
+              <span>Provider (Провайдер)</span> — це спеціальний компонент
+              React, який надає значення контексту всім своїм дочірнім
+              компонентам, що знаходяться всередині його дерева.
+            </p>
+            <br />
+            <p class="context__description">
+              Простіше кажучи, Provider створює область, усередині якої інші
+              компоненти можуть отримувати спільні дані з контексту без
+              необхідності передавати їх через props.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">Синтаксис Provider</h3>
+            <br />
+            <p class="context__description">
+              Після створення контексту за допомогою
+              <code>createContext()</code>
+              можна використовувати його Provider, щоб надати значення дочірнім
+              компонентам.
+            </p>
+            <br />
+            <p class="context__description">
+              У сучасному React є два способи запису Provider. Починаючи з React
+              19, можна використовувати сам об'єкт контексту як компонент. У
+              попередніх версіях React використовується <code>.Provider</code>.
+            </p>
+            <br />
+            <p class="context__description">
+              <span>React 19 і новіші версії:</span>
+            </p>
+            <br />
+            <div class="context__code-box fig-nectar">
+              <pre><code>&lt;ThemeContext value="dark"&gt;
+  &lt;App /&gt;
+&lt;/ThemeContext&gt;</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              <span>React 18 та попередні версії:</span>
+            </p>
+            <br />
+            <div class="context__code-box fig-nectar">
+              <pre><code>&lt;ThemeContext.Provider value="dark"&gt;
+  &lt;App /&gt;
+&lt;/ThemeContext.Provider&gt;</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              У наших прикладах надалі використовуватимемо запис
+              <code>ThemeContext.Provider</code>, оскільки він працює в різних
+              версіях React і залишається поширеним у навчальних матеріалах.
+            </p>
+            <br />
+            <p class="context__description">
+              <span>Пояснення:</span>
+            </p>
+            <ul class="context__list m-list">
+              <li>
+                <code>ThemeContext.Provider</code> — провайдер створеного
+                контексту.
+              </li>
+              <li>
+                <code>value</code> — спеціальний prop, через який передається
+                значення контексту.
+              </li>
+              <li>
+                <code>"dark"</code> — значення, яке отримуватимуть компоненти
+                всередині Provider.
+              </li>
+              <li>
+                <code>children</code> — дочірні компоненти, розміщені всередині
+                Provider.
+              </li>
+            </ul>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Як Provider надає дані компонентам?
+            </h3>
+            <br />
+            <p class="context__description">
+              Розглянемо приклад із темою оформлення. Спочатку створимо
+              контекст, а потім використаємо його Provider у компоненті App.
+            </p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>// ThemeContext.js
+
+import { createContext } from "react";
+
+export const ThemeContext = createContext("light");</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              Тепер надамо значення <code>"dark"</code> компонентам, які
+              знаходяться всередині Provider:
+            </p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>// App.jsx
+
+import { ThemeContext } from "./ThemeContext";
+
+function App() {
+  return (
+    &lt;ThemeContext.Provider value="dark"&gt;
+      &lt;Header /&gt;
+      &lt;Main /&gt;
+    &lt;/ThemeContext.Provider&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="context__list m-list">
+              <li>Створюється контекст <code>ThemeContext</code>.</li>
+              <li>
+                У компоненті <code>App</code> використовується
+                <code>ThemeContext.Provider</code>.
+              </li>
+              <li>
+                Через prop <code>value</code> передається значення
+                <code>"dark"</code>.
+              </li>
+              <li>
+                Компоненти <code>Header</code> та <code>Main</code> знаходяться
+                всередині Provider, тому можуть отримати це значення.
+              </li>
+            </ol>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Область дії Provider (Provider Scope)
+            </h3>
+            <br />
+            <p class="context__description">
+              <span>Provider Scope</span> — це область дерева компонентів, у
+              межах якої дочірні компоненти можуть отримувати значення
+              відповідного контексту.
+            </p>
+            <br />
+            <p class="context__description">
+              Важливо розуміти, що доступ до контексту мають лише ті компоненти,
+              які знаходяться всередині відповідного Provider. Компоненти за
+              його межами не отримують його значення.
+            </p>
+            <br />
+            <p class="context__description">Наприклад:</p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  return (
+    &lt;&gt;
+      &lt;Header /&gt;
+
+      &lt;ThemeContext.Provider value="dark"&gt;
+        &lt;Main /&gt;
+        &lt;Footer /&gt;
+      &lt;/ThemeContext.Provider&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="context__description">У цьому прикладі:</p>
+            <ul class="context__list m-list">
+              <li>
+                <code>Header</code> знаходиться за межами Provider, тому не
+                отримує значення <code>"dark"</code> через цей Provider.
+              </li>
+              <li>
+                <code>Main</code> та <code>Footer</code> знаходяться всередині
+                Provider і можуть отримати значення <code>"dark"</code>.
+              </li>
+            </ul>
+            <br />
+            <p class="context__description">
+              Якщо компонент не має відповідного Provider над собою, він отримує
+              значення за замовчуванням, яке було вказане під час створення
+              контексту через <code>createContext()</code>.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Вкладені Provider (Nested Providers)
+            </h3>
+            <br />
+            <p class="context__description">
+              Для одного контексту можна створювати декілька Provider на різних
+              рівнях дерева компонентів. Це дозволяє надавати різні значення
+              різним частинам застосунку.
+            </p>
+            <br />
+            <p class="context__description">
+              Якщо Provider вкладені один в одного, компонент отримує значення
+              найближчого Provider над собою.
+            </p>
+            <br />
+            <p class="context__description">Розглянемо приклад:</p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  return (
+    &lt;ThemeContext.Provider value="light"&gt;
+      &lt;Header /&gt;
+
+      &lt;ThemeContext.Provider value="dark"&gt;
+        &lt;Main /&gt;
+      &lt;/ThemeContext.Provider&gt;
+
+    &lt;/ThemeContext.Provider&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="context__description">У цьому прикладі:</p>
+            <ul class="context__list m-list">
+              <li>
+                <code>Header</code> отримує значення <code>"light"</code> від
+                зовнішнього Provider.
+              </li>
+              <li>
+                <code>Main</code> отримує значення <code>"dark"</code> від
+                внутрішнього Provider, оскільки він розташований ближче до цього
+                компонента.
+              </li>
+            </ul>
+            <br />
+            <p class="context__description">
+              <span>Важливо:</span> Provider не робить дані автоматично
+              доступними всьому застосунку. Доступ залежить від розташування
+              компонента в дереві та наявності відповідного Provider над ним.
+            </p>
+          </div>
+
+          <div class="context__div border-bottom p15">
+            <h2 class="context__title m-b15 title-adaptation">
+              Передавання та отримання даних через Context
+            </h2>
+            <p class="context__description">
+              <span>Providing and Consuming Context</span> — це процес
+              передавання спільних даних через Provider та отримання цих даних
+              компонентами, які знаходяться всередині відповідного контексту.
+            </p>
+            <br />
+            <p class="context__description">
+              Простіше кажучи, один компонент надає дані, а інші компоненти
+              можуть отримувати та використовувати їх без необхідності
+              передавати props через усі проміжні рівні.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Отримання даних через useContext()
+            </h3>
+            <br />
+            <p class="context__description">
+              <span>useContext()</span> — це React Hook, який дозволяє
+              компоненту отримати поточне значення контексту, надане найближчим
+              відповідним Provider над ним.
+            </p>
+            <br />
+            <p class="context__description">
+              Щоб використовувати контекст у компоненті, потрібно імпортувати
+              <code>useContext</code> з React та передати йому об'єкт контексту.
+            </p>
+            <br />
+            <p class="context__description">Синтаксис:</p>
+            <br />
+            <div class="context__code-box fig-nectar">
+              <pre><code>import { useContext } from "react";
+
+const value = useContext(MyContext);</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              <span>Пояснення:</span>
+            </p>
+            <ul class="context__list m-list">
+              <li>
+                <code>useContext</code> — Hook для отримання значення контексту.
+              </li>
+              <li>
+                <code>MyContext</code> — об'єкт контексту, створений через
+                <code>createContext()</code>.
+              </li>
+              <li>
+                <code>value</code> — змінна, у якій зберігається отримане
+                значення.
+              </li>
+            </ul>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Отримання значення з контексту
+            </h3>
+            <br />
+            <p class="context__description">
+              Розглянемо приклад із темою оформлення. Створимо контекст, надамо
+              значення через Provider та отримаємо його в дочірньому компоненті.
+            </p>
+            <br />
+            <p class="context__description">Спочатку створимо контекст:</p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>// ThemeContext.js
+
+import { createContext } from "react";
+
+export const ThemeContext = createContext("light");</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              Тепер надамо значення через Provider:
+            </p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>// App.jsx
+
+import { ThemeContext } from "./ThemeContext";
+
+function App() {
+  return (
+    &lt;ThemeContext.Provider value="dark"&gt;
+      &lt;Header /&gt;
+    &lt;/ThemeContext.Provider&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              Отримаємо значення в компоненті Header:
+            </p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>// Header.jsx
+
+import { useContext } from "react";
+import { ThemeContext } from "./ThemeContext";
+
+function Header() {
+  const theme = useContext(ThemeContext);
+
+  return (
+    &lt;header&gt;
+      Current theme: {theme}
+    &lt;/header&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="context__list m-list">
+              <li>
+                Створюється контекст <code>ThemeContext</code> зі значенням за
+                замовчуванням <code>"light"</code>.
+              </li>
+              <li>
+                Компонент <code>App</code> надає значення <code>"dark"</code>
+                через Provider.
+              </li>
+              <li>
+                Компонент <code>Header</code> викликає
+                <code>useContext(ThemeContext)</code>.
+              </li>
+              <li>
+                React знаходить найближчий Provider над компонентом
+                <code>Header</code> і повертає його значення —
+                <code>"dark"</code>.
+              </li>
+              <li>
+                Отримане значення використовується для відображення тексту.
+              </li>
+            </ol>
+            <br />
+            <p class="context__description">
+              Результат: <code>Current theme: dark</code>.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Передавання декількох значень через Context
+            </h3>
+            <br />
+            <p class="context__description">
+              Через Context можна передавати не лише одне значення, а й об'єкти,
+              які містять декілька пов'язаних даних.
+            </p>
+            <br />
+            <p class="context__description">
+              Наприклад, можна передати інформацію про користувача та його роль:
+            </p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const user = {
+  name: "Anna",
+  role: "Admin"
+};
+
+&lt;UserContext.Provider value={user}&gt;
+  &lt;Dashboard /&gt;
+&lt;/UserContext.Provider&gt;</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              Тепер будь-який компонент усередині Provider може отримати цей
+              об'єкт:
+            </p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function UserProfile() {
+  const user = useContext(UserContext);
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;{user.name}&lt;/h2&gt;
+      &lt;p&gt;Role: {user.role}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              У цьому випадку компонент <code>UserProfile</code> отримує об'єкт
+              користувача та може використовувати його властивості
+              <code>name</code> і <code>role</code>.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Оновлення даних через Context
+            </h3>
+            <br />
+            <p class="context__description">
+              Контекст може передавати не лише звичайні значення, а й функції
+              для їх зміни. Найчастіше для цього використовують
+              <code>useState()</code>.
+            </p>
+            <br />
+            <p class="context__description">
+              Стан зберігається в батьківському компоненті, а через Provider
+              передаються як саме значення, так і функція для його оновлення.
+            </p>
+            <br />
+            <p class="context__description">
+              Розглянемо приклад перемикання теми оформлення:
+            </p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>// App.jsx
+
+import { useState } from "react";
+import { ThemeContext } from "./ThemeContext";
+
+function App() {
+  const [theme, setTheme] = useState("light");
+
+  const toggleTheme = () => {
+    setTheme(prevTheme =>
+      prevTheme === "light" ? "dark" : "light"
+    );
+  };
+
+  return (
+    &lt;ThemeContext.Provider value={{ theme, toggleTheme }}&gt;
+      &lt;Header /&gt;
+    &lt;/ThemeContext.Provider&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              Тепер компонент Header може отримати і поточну тему, і функцію для
+              її зміни:
+            </p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>// Header.jsx
+
+import { useContext } from "react";
+import { ThemeContext } from "./ThemeContext";
+
+function Header() {
+  const { theme, toggleTheme } = useContext(ThemeContext);
+
+  return (
+    &lt;header&gt;
+      &lt;p&gt;Current theme: {theme}&lt;/p&gt;
+
+      &lt;button onClick={toggleTheme}&gt;
+        Change theme
+      &lt;/button&gt;
+    &lt;/header&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="context__list m-list">
+              <li>
+                У компоненті <code>App</code> створюється стан
+                <code>theme</code> за допомогою <code>useState()</code>.
+              </li>
+              <li>
+                Функція <code>toggleTheme</code> змінює тему з
+                <code>"light"</code> на <code>"dark"</code> і навпаки.
+              </li>
+              <li>
+                Через Provider передаються об'єкт із двома значеннями:
+                <code>theme</code> та <code>toggleTheme</code>.
+              </li>
+              <li>
+                Компонент <code>Header</code> отримує ці значення через
+                <code>useContext()</code>.
+              </li>
+              <li>
+                Після натискання кнопки викликається <code>toggleTheme</code>,
+                яка оновлює стан у компоненті <code>App</code>.
+              </li>
+              <li>
+                React повторно відображає компоненти, які використовують змінене
+                значення контексту.
+              </li>
+            </ol>
+            <br />
+            <p class="context__description">
+              <span>Важливо:</span> Context сам по собі не керує станом і не
+              змінює дані. Для цього можна використовувати
+              <code>useState()</code> або інші механізми керування станом, а
+              Context допомагає передавати ці дані та функції іншим компонентам.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Як Context реагує на зміни значень?
+            </h3>
+            <br />
+            <p class="context__description">
+              Коли значення, передане через Provider, змінюється, React
+              повідомляє компоненти, які використовують цей контекст, щоб вони
+              могли відобразити актуальні дані.
+            </p>
+            <br />
+            <p class="context__description">
+              Наприклад, якщо тема змінюється з <code>"light"</code> на
+              <code>"dark"</code>, компонент <code>Header</code>, який
+              використовує <code>ThemeContext</code>, отримає нове значення та
+              оновить відображення.
+            </p>
+            <br />
+            <p class="context__description">
+              React порівнює попереднє та нове значення Provider за допомогою
+              <code>Object.is()</code>. Якщо значення змінилося, компоненти, які
+              використовують цей контекст, отримують оновлення.
+            </p>
+            <br />
+            <p class="context__description">
+              <span>Важливо:</span> компонент, який використовує контекст,
+              оновлюється при зміні значення цього контексту, навіть якщо він
+              обгорнутий у <code>React.memo()</code>. Тому варто уважно
+              організовувати контексти та значення, які вони передають.
+            </p>
+          </div>
+
+          <div class="context__div border-bottom p15">
+            <h2 class="context__title m-b15 title-adaptation">
+              Практичне використання Context API
+            </h2>
+            <p class="context__description">
+              <span>Practical Use of Context API</span> — це використання
+              контексту для передавання спільних даних між компонентами в
+              реальних ситуаціях, наприклад для керування темою оформлення,
+              авторизацією або мовою інтерфейсу.
+            </p>
+            <br />
+            <p class="context__description">
+              Context API особливо корисний тоді, коли одна й та сама інформація
+              потрібна багатьом компонентам, розташованим на різних рівнях
+              дерева компонентів.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              1. Theme Context (Контекст теми оформлення)
+            </h3>
+            <br />
+            <p class="context__description">
+              <span>Theme Context</span> — це контекст, який дозволяє зберігати
+              поточну тему оформлення застосунку та надавати її різним
+              компонентам.
+            </p>
+            <br />
+            <p class="context__description">
+              Наприклад, користувач може перемикати сайт між світлою (Light
+              Theme) та темною (Dark Theme) темами. При цьому всі компоненти,
+              які використовують тему, повинні відображати актуальний варіант.
+            </p>
+            <br />
+            <p class="context__description">Спочатку створимо контекст:</p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>// ThemeContext.js
+
+import { createContext } from "react";
+
+export const ThemeContext = createContext(null);</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              Тепер створимо Provider, який зберігатиме тему та функцію для її
+              перемикання:
+            </p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>// App.jsx
+
+import { useState } from "react";
+import { ThemeContext } from "./ThemeContext";
+
+function App() {
+  const [theme, setTheme] = useState("light");
+
+  const toggleTheme = () => {
+    setTheme(prev =>
+      prev === "light" ? "dark" : "light"
+    );
+  };
+
+  return (
+    &lt;ThemeContext.Provider value={{ theme, toggleTheme }}&gt;
+      &lt;Header /&gt;
+      &lt;Main /&gt;
+    &lt;/ThemeContext.Provider&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              Отримаємо значення контексту в компоненті Header:
+            </p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>// Header.jsx
+
+import { useContext } from "react";
+import { ThemeContext } from "./ThemeContext";
+
+function Header() {
+  const { theme, toggleTheme } = useContext(ThemeContext);
+
+  return (
+    &lt;header className={theme}&gt;
+      &lt;p&gt;Current theme: {theme}&lt;/p&gt;
+
+      &lt;button onClick={toggleTheme}&gt;
+        Toggle theme
+      &lt;/button&gt;
+    &lt;/header&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              <span>Результат:</span> після натискання кнопки значення теми
+              змінюється, а компоненти, які використовують цей контекст,
+              отримують нове значення.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              2. Authentication Context (Контекст авторизації)
+            </h3>
+            <br />
+            <p class="context__description">
+              <span>Authentication Context</span> — це контекст, який дозволяє
+              зберігати інформацію про поточного користувача та надавати її
+              компонентам застосунку.
+            </p>
+            <br />
+            <p class="context__description">
+              Наприклад, після входу користувача в систему різним компонентам
+              може знадобитися інформація про нього:
+            </p>
+            <ul class="context__list m-list">
+              <li>Header — щоб відобразити ім'я користувача.</li>
+              <li>Profile — щоб показати інформацію про профіль.</li>
+              <li>Navigation — щоб відобразити відповідні пункти меню.</li>
+              <li>Dashboard — щоб показати персональні дані.</li>
+            </ul>
+            <br />
+            <p class="context__description">Створимо контекст авторизації:</p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>// AuthContext.js
+
+import { createContext } from "react";
+
+export const AuthContext = createContext(null);</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              Тепер створимо Provider, який зберігатиме інформацію про
+              користувача та надаватиме функції для входу й виходу із системи:
+            </p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>// App.jsx
+
+import { useState } from "react";
+import { AuthContext } from "./AuthContext";
+
+function App() {
+  const [user, setUser] = useState(null);
+
+  const login = () => {
+    setUser({
+      name: "Anna",
+      email: "anna@example.com"
+    });
+  };
+
+  const logout = () => {
+    setUser(null);
+  };
+
+  return (
+    &lt;AuthContext.Provider value={{ user, login, logout }}&gt;
+      &lt;Header /&gt;
+      &lt;Profile /&gt;
+    &lt;/AuthContext.Provider&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              Тепер компонент Profile може отримати інформацію про користувача:
+            </p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>// Profile.jsx
+
+import { useContext } from "react";
+import { AuthContext } from "./AuthContext";
+
+function Profile() {
+  const { user, login, logout } = useContext(AuthContext);
+
+  if (!user) {
+    return (
+      &lt;button onClick={login}&gt;
+        Log in
+      &lt;/button&gt;
+    );
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Welcome, {user.name}!&lt;/h2&gt;
+      &lt;p&gt;{user.email}&lt;/p&gt;
+
+      &lt;button onClick={logout}&gt;
+        Log out
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ol class="context__list m-list">
+              <li>
+                Спочатку стан <code>user</code> має значення <code>null</code>,
+                тобто користувач ще не авторизований.
+              </li>
+              <li>
+                Після натискання кнопки <code>Log in</code> викликається функція
+                <code>login()</code>, яка записує інформацію про користувача.
+              </li>
+              <li>
+                Компонент <code>Profile</code> отримує нові дані через Context і
+                відображає привітання.
+              </li>
+              <li>
+                Після натискання <code>Log out</code> викликається
+                <code>logout()</code>, яка повертає стан до <code>null</code>.
+              </li>
+            </ol>
+            <br />
+            <p class="context__description">
+              <span>Важливо:</span> це навчальний приклад. У реальному
+              застосунку авторизація також потребує взаємодії із сервером,
+              перевірки облікових даних і безпечного керування сесією. Сам по
+              собі Context API не забезпечує захист даних і не виконує
+              авторизацію.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              3. Language Context (Контекст мови інтерфейсу)
+            </h3>
+            <br />
+            <p class="context__description">
+              <span>Language Context</span> — це контекст, який дозволяє
+              зберігати вибрану мову інтерфейсу та використовувати її в різних
+              компонентах застосунку.
+            </p>
+            <br />
+            <p class="context__description">
+              Наприклад, користувач може перемикати мову сайту між українською
+              та англійською. Після зміни мови всі компоненти, які
+              використовують цей контекст, зможуть відобразити відповідний
+              текст.
+            </p>
+            <br />
+            <p class="context__description">Створимо контекст:</p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>// LanguageContext.js
+
+import { createContext } from "react";
+
+export const LanguageContext = createContext(null);</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              Створимо Provider, який зберігатиме вибрану мову:
+            </p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>// App.jsx
+
+import { useState } from "react";
+import { LanguageContext } from "./LanguageContext";
+
+function App() {
+  const [language, setLanguage] = useState("uk");
+
+  const toggleLanguage = () => {
+    setLanguage(prev =>
+      prev === "uk" ? "en" : "uk"
+    );
+  };
+
+  return (
+    &lt;LanguageContext.Provider value={{ language, toggleLanguage }}&gt;
+      &lt;Header /&gt;
+      &lt;Main /&gt;
+    &lt;/LanguageContext.Provider&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              Тепер використаємо контекст у компоненті Header:
+            </p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>// Header.jsx
+
+import { useContext } from "react";
+import { LanguageContext } from "./LanguageContext";
+
+function Header() {
+  const { language, toggleLanguage } = useContext(LanguageContext);
+
+  return (
+    &lt;header&gt;
+      &lt;h2&gt;
+        {language === "uk" ? "Вітаємо!" : "Welcome!"}
+      &lt;/h2&gt;
+
+      &lt;button onClick={toggleLanguage}&gt;
+        {language === "uk" ? "English" : "Українська"}
+      &lt;/button&gt;
+    &lt;/header&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              <span>Результат:</span> після натискання кнопки значення
+              <code>language</code> змінюється, а текст у компоненті
+              <code>Header</code> оновлюється відповідно до вибраної мови.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              Де розміщувати Provider у застосунку?
+            </h3>
+            <br />
+            <p class="context__description">
+              Provider зазвичай розміщують на рівні компонента, який є спільним
+              батьківським для всіх компонентів, яким потрібні відповідні дані.
+              Це може бути <code>App</code> або навіть вищий рівень застосунку.
+            </p>
+            <br />
+            <p class="context__description">
+              Наприклад, якщо тема оформлення потрібна майже всьому застосунку,
+              Provider можна розмістити в кореневому компоненті:
+            </p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  return (
+    &lt;ThemeProvider&gt;
+      &lt;Header /&gt;
+      &lt;Main /&gt;
+      &lt;Footer /&gt;
+    &lt;/ThemeProvider&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              Якщо певні дані потрібні лише окремій частині застосунку, Provider
+              можна розмістити ближче до цієї частини. Так не потрібно надавати
+              контекст усьому застосунку без необхідності.
+            </p>
+            <br />
+            <p class="context__description">
+              <span>Важливо:</span> Context API допомагає організувати спільний
+              доступ до даних, але не означає, що всі дані застосунку потрібно
+              зберігати в одному глобальному контексті. Кожен контекст має
+              відповідати конкретній потребі.
+            </p>
+          </div>
+
+          <div class="context__div p15">
+            <h2 class="context__title m-b15 title-adaptation">
+              Обмеження та найкращі практики
+            </h2>
+            <p class="context__description">
+              <span>Limitations and Best Practices</span> — це обмеження та
+              рекомендації щодо використання Context API, які допомагають
+              уникати зайвих оновлень компонентів і правильно організовувати
+              спільний стан у React-додатку.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              1. Обмеження Context API (Limitations)
+            </h3>
+            <br />
+            <p class="context__description">
+              Context API спрощує передавання спільних даних між компонентами,
+              але має певні особливості, які потрібно враховувати:
+            </p>
+            <br />
+            <ul class="context__list">
+              <li>
+                <b>Оновлення компонентів.</b> Коли значення <code>value</code> у
+                Provider змінюється, компоненти, які використовують цей Context,
+                отримують оновлення.
+              </li>
+              <li>
+                <b>Зайві повторні рендери.</b> Якщо в Context передається
+                великий об'єкт або дані часто змінюються, це може спричиняти
+                додаткові рендери компонентів.
+              </li>
+              <li>
+                <b>Складність великого Context.</b> Якщо зберігати всі дані в
+                одному Context, його стає складніше підтримувати та змінювати.
+              </li>
+              <li>
+                <b>Не підходить для будь-якого стану.</b> Context не потрібно
+                використовувати для кожної змінної або кожного стану компонента.
+              </li>
+            </ul>
+            <br />
+            <p class="context__description">
+              React порівнює попереднє та нове значення <code>value</code> за
+              допомогою <code>Object.is()</code>. Якщо значення змінилося,
+              компоненти, які використовують цей Context, отримують оновлення.
+              Це відбувається навіть тоді, коли компонент обгорнутий у
+              <code>React.memo()</code>.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              2. Розділення Context (Splitting Context)
+            </h3>
+            <br />
+            <p class="context__description">
+              Не рекомендується зберігати всі спільні дані в одному Context.
+              Краще створювати окремі контексти для різних типів інформації.
+            </p>
+            <br />
+            <p class="context__description">
+              Наприклад, тему оформлення та дані авторизованого користувача
+              можна зберігати окремо:
+            </p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>// Context для теми оформлення
+const ThemeContext = createContext("light");
+
+// Context для користувача
+const AuthContext = createContext(null);</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              Такий підхід дозволяє компонентам підписуватися лише на ті дані,
+              які їм потрібні, та робить структуру додатка зрозумілішою.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              3. Оптимізація Context (Context Optimization)
+            </h3>
+            <br />
+            <p class="context__description">
+              Якщо Provider передає об'єкт або функції, які створюються заново
+              під час кожного рендеру, React може сприймати їх як нове значення.
+              У деяких випадках це спричиняє непотрібні оновлення компонентів.
+            </p>
+            <br />
+            <p class="context__description">
+              Для оптимізації можна використовувати:
+            </p>
+            <br />
+            <ul class="context__list">
+              <li>
+                <code>useMemo()</code> — для збереження посилання на об'єкт між
+                рендерами, якщо його залежності не змінилися.
+              </li>
+              <li>
+                <code>useCallback()</code> — для збереження посилання на функцію
+                між рендерами, якщо її залежності не змінилися.
+              </li>
+            </ul>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useState, useMemo, useCallback } from "react";
+
+function ThemeProvider({ children }) {
+    const [theme, setTheme] = useState("light");
+
+    const toggleTheme = useCallback(() => {
+        setTheme(prevTheme =>
+            prevTheme === "light" ? "dark" : "light"
+        );
+    }, []);
+
+    const contextValue = useMemo(() => ({
+        theme,
+        toggleTheme
+    }), [theme, toggleTheme]);
+
+    return (
+        &lt;ThemeContext.Provider value={contextValue}&gt;
+            {children}
+        &lt;/ThemeContext.Provider&gt;
+    );
+}</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              У цьому прикладі <code>useCallback()</code> зберігає посилання на
+              функцію <code>toggleTheme</code>, а <code>useMemo()</code> — на
+              об'єкт <code>contextValue</code>. Завдяки цьому об'єкт не
+              створюється заново без потреби.
+            </p>
+            <br />
+            <p class="context__description">
+              Важливо: ці Hooks використовуються для оптимізації, а не є
+              обов'язковими для кожного Context. Їх варто додавати тоді, коли це
+              справді допомагає уникнути зайвих оновлень.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              4. Правильне розміщення Provider (Provider Placement)
+            </h3>
+            <br />
+            <p class="context__description">
+              Provider потрібно розміщувати достатньо високо в дереві
+              компонентів, щоб усі компоненти, яким потрібні дані, мали до них
+              доступ. Водночас не варто обгортати ним увесь додаток без
+              необхідності.
+            </p>
+            <br />
+            <div
+              class="context__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+    return (
+        &lt;ThemeContext.Provider value="dark"&gt;
+            &lt;Header /&gt;
+            &lt;Main /&gt;
+            &lt;Footer /&gt;
+        &lt;/ThemeContext.Provider&gt;
+    );
+}</code></pre>
+            </div>
+            <br />
+            <p class="context__description">
+              У цьому прикладі всі три компоненти — <code>Header</code>,
+              <code>Main</code> та <code>Footer</code> — можуть отримати
+              значення з <code>ThemeContext</code>.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              5. Найкращі практики використання Context API (Best Practices)
+            </h3>
+            <br />
+            <p class="context__description">
+              Щоб Context API залишався зручним та зрозумілим, дотримуйся таких
+              рекомендацій:
+            </p>
+            <br />
+            <ul class="context__list">
+              <li>
+                Використовуй Context для даних, які потрібні багатьом
+                компонентам.
+              </li>
+              <li>
+                Не використовуй Context для простого передавання даних від
+                батьківського компонента до дочірнього — для цього достатньо
+                Props.
+              </li>
+              <li>
+                Створюй окремі Context для різних типів даних, наприклад теми,
+                мови та інформації про користувача.
+              </li>
+              <li>Не перенось у Context кожен локальний стан компонента.</li>
+              <li>
+                Розміщуй Provider якомога ближче до компонентів, яким потрібні
+                спільні дані, але так, щоб усі споживачі мали доступ до нього.
+              </li>
+              <li>
+                Не передавай у Context зайві дані та функції, які не потрібні
+                його споживачам.
+              </li>
+              <li>
+                Використовуй <code>useMemo()</code> та
+                <code>useCallback()</code> для оптимізації лише за потреби.
+              </li>
+            </ul>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              6. Context API та бібліотеки керування станом (Context API vs
+              State Management Libraries)
+            </h3>
+            <br />
+            <p class="context__description">
+              Context API підходить для багатьох простих випадків спільного
+              стану, але для складніших додатків можуть бути корисними
+              спеціальні бібліотеки керування станом, наприклад Redux або
+              Zustand.
+            </p>
+            <br />
+            <table class="context__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Context API</th>
+                  <th>Redux / Zustand</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Вбудований інструмент React.</td>
+                  <td>Окремі бібліотеки, які потрібно встановлювати.</td>
+                </tr>
+                <tr>
+                  <td>Підходить для простого спільного стану.</td>
+                  <td>Можуть бути зручнішими для складного стану.</td>
+                </tr>
+                <tr>
+                  <td>
+                    Не має вбудованих селекторів для вибіркового отримання
+                    частин стану.
+                  </td>
+                  <td>Підтримують механізми вибіркового отримання даних.</td>
+                </tr>
+                <tr>
+                  <td>
+                    Не надає власних інструментів для middleware або розширеного
+                    керування оновленнями.
+                  </td>
+                  <td>
+                    Можуть надавати middleware, DevTools та додаткові
+                    інструменти.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="context__description">
+              Не потрібно одразу використовувати Redux або іншу бібліотеку. Для
+              невеликого додатка можливостей Context API може бути цілком
+              достатньо.
+            </p>
+            <br />
+            <h3 class="context__subtitle velvet-dusk">
+              7. Коли використовувати Context API? (When to Use Context API)
+            </h3>
+            <br />
+            <p class="context__description">
+              Context API варто використовувати, коли одні й ті самі дані
+              потрібні багатьом компонентам на різних рівнях дерева компонентів.
+            </p>
+            <br />
+            <p class="context__description">Типові приклади:</p>
+            <br />
+            <ul class="context__list">
+              <li><b>Theme:</b> тема оформлення — світла або темна.</li>
+              <li>
+                <b>Authentication:</b> інформація про поточного користувача та
+                стан входу в систему.
+              </li>
+              <li><b>Language:</b> поточна мова інтерфейсу.</li>
+              <li>
+                <b>User Settings:</b> налаштування користувача, доступні різним
+                компонентам.
+              </li>
+            </ul>
+            <br />
+            <p class="context__description">
+              Context API допомагає уникнути надмірного передавання Props та
+              зробити спільні дані доступними для потрібних компонентів. Однак
+              він не замінює серверну авторизацію, перевірку прав доступу,
+              серверне зберігання даних або спеціалізовані інструменти для
+              роботи з серверним станом.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -264,7 +264,10 @@ span {
 .vite__table,
 .react_common__table,
 .props__table,
-.class-comps__table {
+.class-comps__table,
+.hooks__table,
+.context__table,
+.error_boundaries__table {
   width: 100%;
   max-width: 700px;
   border-collapse: collapse;
@@ -290,7 +293,10 @@ span {
 .vite__table,
 .react_common__table,
 .props__table,
-.class-comps__table {
+.class-comps__table,
+.hooks__table,
+.context__table,
+.error_boundaries__table {
   text-align: left;
 }
 .operators__table th,
@@ -338,7 +344,13 @@ span {
 .props__table th,
 .props__table td,
 .class-comps__table th,
-.class-comps__table td {
+.class-comps__table td,
+.hooks__table th,
+.hooks__table td,
+.context__table th,
+.context__table td,
+.error_boundaries__table th,
+.error_boundaries__table td {
   padding: 5px;
   border: 1px solid #8c3c4a;
 }
@@ -364,7 +376,10 @@ span {
 .vite__table th,
 .react_common__table th,
 .props__table th,
-.class-comps__table th {
+.class-comps__table th,
+.hooks__table th,
+.context__table th,
+.error_boundaries__table th {
   background-color: #8c3c4a;
   color: #fffde5;
   font-weight: 700;

@@ -1,0 +1,3829 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Hooks</title>
+    <link rel="stylesheet" href="../../fonts/stylesheet.css" />
+    <link rel="stylesheet" href="../../styles/styles.css" />
+    <link rel="stylesheet" href="../../styles/media.css" />
+  </head>
+  <body>
+    <header class="header background-accent center-txt basic-padding">
+      <div class="container">
+        <div class="header__div flex column gap">
+          <h1 class="header__title">React Hooks</h1>
+          <p class="header__description peach-veil fs15">
+            special functions that let functional components use state,
+            lifecycle features, and other React features
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="background basic-padding">
+      <section class="hooks">
+        <div class="container hooks__container">
+          <div class="hooks__div border-bottom p15">
+            <h2 class="hooks__title m-b15 title-adaptation">
+              Вступ до React Hooks
+            </h2>
+            <p class="hooks__description">
+              <span>Hooks (хуки)</span> — це спеціальні функції React, які
+              дозволяють функціональним компонентам використовувати стан
+              (<code>state</code>), виконувати додаткові дії та користуватися
+              іншими можливостями React.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Простими словами: раніше функціональні компоненти переважно
+              приймали дані (<code>props</code>) і повертали розмітку (JSX). За
+              допомогою Hooks вони отримали можливість зберігати дані, реагувати
+              на зміни та виконувати додаткові дії.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Назви всіх вбудованих Hooks починаються зі слова <code>use</code>,
+              наприклад: <code>useState</code>, <code>useEffect</code>,
+              <code>useContext</code>.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">Навіщо з'явилися Hooks?</h3>
+            <br />
+            <p class="hooks__description">
+              До появи Hooks під час роботи з React виникали три основні
+              проблеми:
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>1. Складно повторно використовувати логіку.</span>
+            </p>
+            <p class="hooks__description">
+              Якщо однакова логіка була потрібна в різних компонентах,
+              доводилося використовувати складніші підходи, наприклад HOC
+              (Higher-Order Components) або Render Props. Hooks дозволили
+              створювати власні функції (Custom Hooks) і використовувати їх у
+              різних компонентах.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>2. Складна структура компонентів.</span>
+            </p>
+            <p class="hooks__description">
+              У великих класових компонентах код, який відповідав за одну
+              задачу, міг бути розміщений у різних методах життєвого циклу.
+              Наприклад, логіка роботи з таймером могла знаходитися в
+              <code>componentDidMount</code>, <code>componentDidUpdate</code> та
+              <code>componentWillUnmount</code>. Hooks дозволяють зручніше
+              групувати пов'язаний код в одному місці.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>3. Складнощі з <code>this</code>.</span>
+            </p>
+            <p class="hooks__description">
+              У класових компонентах потрібно було стежити за правильним
+              використанням
+              <code>this</code> та прив'язувати методи за допомогою
+              <code>.bind(this)</code>. Це ускладнювало код і могло призводити
+              до помилок. У функціональних компонентах з Hooks цієї проблеми
+              немає.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">Історія появи Hooks</h3>
+            <br />
+            <p class="hooks__description">
+              Hooks вперше представили на конференції React Conf у жовтні 2018
+              року, а офіційно додали до React у версії 16.8 в лютому 2019 року.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Важливо:</span> поява Hooks не означала, що класові
+              компоненти потрібно видалити або перестати використовувати. React
+              продовжує їх підтримувати. Hooks просто запропонували зручніший
+              спосіб створювати компоненти. Тому старі проєкти можна поступово
+              оновлювати, не переписуючи весь код одразу.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Hooks vs Class Components
+            </h3>
+            <br />
+            <p class="hooks__description">
+              У React можна створювати компоненти двома способами: за допомогою
+              функцій (Function Components) або класів (Class Components).
+              Основна відмінність полягає в тому, як вони організовують свою
+              роботу та використовують можливості React.
+            </p>
+            <br />
+            <table class="hooks__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Критерій</th>
+                  <th>Function Components + Hooks</th>
+                  <th>Class Components</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Синтаксис</td>
+                  <td>Звичайні функції, простіша структура коду.</td>
+                  <td>
+                    Класи, <code>constructor</code>, метод
+                    <code>render()</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Робота з <code>this</code></td>
+                  <td>Не використовується.</td>
+                  <td>Використовується, іноді потрібен <code>bind</code>.</td>
+                </tr>
+                <tr>
+                  <td>Стан (State)</td>
+                  <td><code>useState</code> або <code>useReducer</code>.</td>
+                  <td>
+                    <code>this.state</code> та <code>this.setState()</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Життєвий цикл</td>
+                  <td>
+                    Для роботи з побічними ефектами використовують, зокрема,
+                    <code>useEffect</code>.
+                  </td>
+                  <td>
+                    Методи <code>componentDidMount</code>,
+                    <code>componentDidUpdate</code>,
+                    <code>componentWillUnmount</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Сучасне використання</td>
+                  <td>Рекомендований підхід для нових компонентів.</td>
+                  <td>Підтримується та використовується в наявних проєктах.</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="hooks__description">
+              <span>Важливо:</span> функціональні компоненти з Hooks є основним
+              підходом у сучасній розробці на React. Проте класові компоненти не
+              є застарілими в технічному сенсі — вони досі підтримуються React.
+            </p>
+          </div>
+
+          <div class="hooks__div border-bottom p15">
+            <h2 class="hooks__title m-b15 title-adaptation">
+              Правила використання Hooks
+            </h2>
+            <p class="hooks__description">
+              Щоб React правильно працював зі станом та іншими Hooks, потрібно
+              дотримуватися двох основних правил. Вони допомагають React
+              правильно визначати, до якого компонента належить кожен Hook і які
+              дані він зберігає.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              1. Виклик Hooks лише на верхньому рівні компонента
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Hooks потрібно викликати безпосередньо всередині функції
+              компонента, до будь-яких умов (<code>if</code>), циклів
+              (<code>for</code>,
+              <code>while</code>) та вкладених функцій.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Також Hooks потрібно викликати до умовних операторів
+              <code>return</code>, щоб під час кожного рендеру вони викликалися
+              в однаковому порядку.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Правильно:</span> Hooks викликаються на початку компонента,
+              безпосередньо в його тілі.
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function Counter() {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    document.title = `Count: ${count}`;
+  }, [count]);
+
+  return (
+    &lt;button onClick={() => setCount(count + 1)}&gt;
+      {count}
+    &lt;/button&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              <span>Неправильно:</span> Hook викликається всередині умови
+              <code>if</code>.
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function Counter({ isReady }) {
+  if (isReady) {
+    const [count, setCount] = useState(0);
+  }
+
+  return null;
+}</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              У цьому прикладі <code>useState</code> викликається лише тоді,
+              коли <code>isReady</code> має значення <code>true</code>. Якщо
+              умова зміниться під час наступного рендеру, порядок виклику Hooks
+              також зміниться. Це може призвести до помилок.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              2. Виклик Hooks лише з React-функцій
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Hooks можна викликати тільки у двох місцях:
+            </p>
+            <ul class="hooks__list m-list">
+              <li>Усередині функціонального React-компонента.</li>
+              <li>
+                Усередині власного Hook (Custom Hook), назва якого починається
+                зі слова <code>use</code>, наприклад <code>useAuth</code> або
+                <code>useWindowSize</code>.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              <span>Не можна викликати Hooks:</span>
+            </p>
+            <ul class="hooks__list m-list">
+              <li>
+                У звичайних JavaScript-функціях, наприклад
+                <code>formatDate()</code>.
+              </li>
+              <li>Усередині класових компонентів.</li>
+              <li>
+                В обробниках подій, наприклад безпосередньо всередині
+                <code>onClick</code>.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              <span>Приклад неправильної роботи:</span>
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function handleClick() {
+  const [count, setCount] = useState(0);
+}
+
+function Counter() {
+  return (
+    &lt;button onClick={() => useState(0)}&gt;
+      Click
+    &lt;/button&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              У першому випадку Hook викликається у звичайній функції, а в
+              другому — в обробнику події. Обидва варіанти порушують правила
+              використання Hooks.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Чому не можна викликати Hooks в умовах, циклах і вкладених
+              функціях?
+            </h3>
+            <br />
+            <p class="hooks__description">
+              React запам'ятовує Hooks у тому порядку, в якому вони викликаються
+              під час рендеру компонента. Він не орієнтується на назви змінних,
+              наприклад <code>count</code>, а відстежує кожен Hook за його
+              порядковим номером.
+            </p>
+            <br />
+            <p class="hooks__description">Розглянемо простий приклад:</p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function Example({ showName }) {
+  const [count, setCount] = useState(0);
+
+  if (showName) {
+    const [name, setName] = useState('Alex');
+  }
+
+  const [age, setAge] = useState(20);
+
+  return null;
+}</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              Якщо <code>showName</code> дорівнює <code>true</code>, React
+              бачить три виклики Hooks. Якщо <code>false</code> — лише два. У
+              результаті порядок викликів змінюється, і React може неправильно
+              пов'язати Hooks зі збереженими даними.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Важливо:</span> React повинен бачити однаковий порядок
+              виклику Hooks під час кожного рендеру компонента. Саме тому їх не
+              можна розміщувати всередині умов, циклів або вкладених функцій.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Перевірка правил за допомогою ESLint
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Щоб не порушувати правила використання Hooks, можна
+              використовувати спеціальний плагін
+              <code>eslint-plugin-react-hooks</code>. Він перевіряє код і
+              попереджає про неправильне використання Hooks ще під час написання
+              програми.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Важливо:</span> цей плагін допомагає знаходити помилки, але
+              не замінює розуміння самих правил.
+            </p>
+          </div>
+
+          <div class="hooks__div border-bottom p15">
+            <h2 class="hooks__title m-b15 title-adaptation">
+              useState (Керування станом компонента)
+            </h2>
+            <p class="hooks__description">
+              <span>State (стан)</span> — це дані компонента, які можуть
+              змінюватися під час роботи застосунку. Наприклад, текст у полі
+              введення, значення лічильника, стан модального вікна або список
+              товарів.
+            </p>
+            <br />
+            <p class="hooks__description">
+              На відміну від звичайної змінної (<code>let x = 0</code>), зміна
+              стану за допомогою React запускає повторний рендер компонента
+              (Re-render). Це означає, що React оновлює інтерфейс і показує нове
+              значення.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>useState</span> — це Hook, який дозволяє створювати стан у
+              функціональному компоненті та змінювати його значення.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Створення стану за допомогою useState
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Щоб використовувати <code>useState</code>, спочатку потрібно
+              імпортувати його з бібліотеки React. Потім викликати всередині
+              функціонального компонента.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Синтаксис:</span>
+            </p>
+            <div class="hooks__code-box fig-nectar f-s-adaptation">
+              <pre><code>const [state, setState] = useState(initialValue);</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">Де:</p>
+            <ul class="hooks__list m-list">
+              <li><code>state</code> — змінна з поточним значенням стану.</li>
+              <li><code>setState</code> — функція для оновлення стану.</li>
+              <li><code>initialValue</code> — початкове значення стану.</li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              <span>Приклад:</span> створимо простий лічильник, який збільшує
+              своє значення після натискання на кнопку.
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useState } from 'react';
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;button onClick={() => setCount(count + 1)}&gt;
+      {count}
+    &lt;/button&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="hooks__list m-list">
+              <li>Імпортуємо <code>useState</code> з React.</li>
+              <li>
+                Викликаємо <code>useState(0)</code>, щоб створити стан із
+                початковим значенням <code>0</code>.
+              </li>
+              <li><code>count</code> зберігає поточне значення лічильника.</li>
+              <li>
+                <code>setCount</code> використовується для зміни значення
+                лічильника.
+              </li>
+              <li>
+                Після натискання на кнопку викликається <code>setCount</code>,
+                значення збільшується на одиницю, а React повторно відображає
+                компонент.
+              </li>
+            </ol>
+            <br />
+            <p class="hooks__description">
+              <span>Важливо:</span> стан не потрібно змінювати безпосередньо
+              через <code>count = count + 1</code>. Для цього завжди
+              використовуй функцію оновлення — <code>setCount</code>.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Оновлення стану (State Updates)
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Для зміни стану потрібно викликати функцію оновлення, яку повертає
+              <code>useState</code>. Наприклад, якщо стан створений як
+              <code>const [count, setCount] = useState(0)</code>, для його зміни
+              використовується <code>setCount()</code>.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Під час оновлення стану потрібно пам'ятати про декілька
+              особливостей:
+            </p>
+            <br />
+            <ul class="hooks__list m-list">
+              <li>
+                <span>Стан не змінюється одразу.</span> Виклик
+                <code>setCount()</code> повідомляє React про необхідність
+                оновити стан. Нове значення буде доступне під час наступного
+                рендеру.
+              </li>
+              <li>
+                <span>Кожен рендер має власний знімок стану (Snapshot).</span>
+                Значення змінної стану всередині поточного рендеру залишається
+                незмінним, навіть після виклику функції оновлення.
+              </li>
+              <li>
+                <span>React об'єднує оновлення (Batching).</span> Якщо за один
+                обробник події викликати декілька функцій оновлення стану, React
+                може об'єднати їх і виконати один повторний рендер.
+              </li>
+              <li>
+                <span>Однакові значення.</span> Якщо передати значення, яке не
+                відрізняється від поточного за допомогою <code>Object.is</code>,
+                React може пропустити повторний рендер.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              <span>Важливо:</span> виклик функції оновлення не змінює значення
+              стану в уже запущеному рендері. Тому не варто очікувати, що змінна
+              одразу отримає нове значення після <code>setCount()</code>.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Функціональне оновлення стану (Functional State Update)
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Іноді нове значення стану залежить від попереднього. У таких
+              випадках краще передавати у функцію оновлення іншу функцію, яка
+              отримує попереднє значення та повертає нове.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Синтаксис:</span>
+            </p>
+            <div class="hooks__code-box fig-nectar">
+              <pre><code>setState((prevState) => newValue);</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              Де <code>prevState</code> — попереднє значення стану, а
+              <code>newValue</code> — нове значення, яке потрібно повернути.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Приклад:</span> збільшимо лічильник одразу на три одиниці.
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function StepCounter() {
+  const [count, setCount] = useState(0);
+
+  function addThree() {
+    setCount((prev) => prev + 1);
+    setCount((prev) => prev + 1);
+    setCount((prev) => prev + 1);
+  }
+
+  return (
+    &lt;button onClick={addThree}&gt;
+      +3 ({count})
+    &lt;/button&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="hooks__list m-list">
+              <li>
+                Початкове значення <code>count</code> дорівнює <code>0</code>.
+              </li>
+              <li>
+                Перша функція отримує попереднє значення <code>0</code> і
+                повертає <code>1</code>.
+              </li>
+              <li>
+                Друга функція отримує вже оновлене значення <code>1</code> і
+                повертає <code>2</code>.
+              </li>
+              <li>
+                Третя функція отримує значення <code>2</code> і повертає
+                <code>3</code>.
+              </li>
+              <li>
+                Після виконання оновлень React відображає нове значення —
+                <code>3</code>.
+              </li>
+            </ol>
+            <br />
+            <p class="hooks__description">
+              Якщо замість функціонального оновлення тричі написати
+              <code>setCount(count + 1)</code>, усі три виклики використають
+              значення <code>count</code> з поточного рендеру. У результаті
+              лічильник збільшиться лише на одиницю, а не на три.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Коли використовувати:</span> функціональне оновлення
+              особливо корисне, коли новий стан залежить від попереднього або
+              потрібно виконати декілька оновлень підряд.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Стан із об'єктами та масивами (Objects and Arrays in State)
+            </h3>
+            <br />
+            <p class="hooks__description">
+              За допомогою <code>useState</code> можна зберігати не лише числа
+              та рядки, а й об'єкти та масиви. Але під час їх оновлення важливо
+              не змінювати початкові дані безпосередньо.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Мутація (Mutation)</span> — це пряма зміна наявного об'єкта
+              або масиву. У React цього потрібно уникати. Замість цього створюй
+              нову копію даних із потрібними змінами.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>1. Оновлення об'єкта:</span>
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const [user, setUser] = useState({
+  name: 'Alex',
+  age: 25
+});
+
+// Правильно
+setUser((prev) => ({
+  ...prev,
+  name: 'Олена'
+}));</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              Оператор <code>...</code> копіює попередні властивості об'єкта, а
+              <code>name</code> отримує нове значення. Інші властивості,
+              наприклад <code>age</code>, залишаються без змін.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>2. Додавання елемента в масив:</span>
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>setItems((prev) => [...prev, newItem]);</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              Створюється новий масив, який містить усі попередні елементи та
+              новий елемент <code>newItem</code>.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>3. Видалення елемента з масиву:</span>
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>setItems((prev) =>
+  prev.filter((item) => item.id !== targetId)
+);</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              Метод <code>filter()</code> створює новий масив, у якому
+              залишаються лише ті елементи, ID яких не збігається з
+              <code>targetId</code>.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>4. Оновлення елемента в масиві:</span>
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>setItems((prev) =>
+  prev.map((item) =>
+    item.id === targetId
+      ? { ...item, done: true }
+      : item
+  )
+);</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              Метод <code>map()</code> проходить по всіх елементах масиву. Якщо
+              ID елемента збігається з <code>targetId</code>, створюється його
+              копія зі зміненим значенням <code>done: true</code>. Інші елементи
+              залишаються без змін.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Важливо:</span> не змінюй об'єкти та масиви безпосередньо за
+              допомогою <code>push()</code>, <code>splice()</code> або
+              присвоєння нових значень властивостям. Створюй нову копію даних за
+              допомогою <code>...</code>, <code>map()</code>,
+              <code>filter()</code> та інших методів, які повертають новий
+              масив.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Лінива ініціалізація (Lazy Initialization)
+            </h3>
+            <br />
+            <p class="hooks__description">
+              <span>Lazy Initialization (лінива ініціалізація)</span> — це
+              спосіб створення початкового стану, коли замість готового значення
+              в <code>useState</code> передається функція, яка обчислює це
+              значення.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Цей підхід корисний, якщо початкове значення потрібно довго
+              обчислювати або отримувати з інших джерел. Функція виконується під
+              час початкового створення стану, а її результат стає початковим
+              значенням.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Синтаксис:</span>
+            </p>
+            <div class="hooks__code-box fig-nectar f-s-adaptation">
+              <pre><code>const [state, setState] = useState(() => calculateValue());</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>function Editor({ rawText }) {
+  // Функція виконається під час початкового створення стану
+  const [doc, setDoc] = useState(() => parseHeavyDocument(rawText));
+
+  return &lt;div&gt;{doc.title}&lt;/div&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              У цьому прикладі <code>parseHeavyDocument()</code> виконує складну
+              обробку тексту та повертає початкове значення для стану
+              <code>doc</code>.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Зверни увагу на різницю:</span>
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>// Лінива ініціалізація
+const [doc, setDoc] = useState(() => parseHeavyDocument(rawText));
+
+// Звичайна ініціалізація
+const [doc, setDoc] = useState(parseHeavyDocument(rawText));</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              У першому випадку передається сама функція, тому React викликає її
+              для отримання початкового значення стану. У другому випадку
+              функція
+              <code>parseHeavyDocument()</code> викликається під час кожного
+              рендеру, хоча React використовує її результат лише для початкового
+              значення.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Важливо:</span> лінива ініціалізація призначена саме для
+              обчислення початкового значення. Якщо потрібно оновлювати стан на
+              основі нових <code>props</code>, для цього використовують інші
+              підходи.
+            </p>
+          </div>
+
+          <div class="hooks__div border-bottom p15">
+            <h2 class="hooks__title m-b15 title-adaptation">
+              useEffect (Побічні ефекти та синхронізація)
+            </h2>
+            <p class="hooks__description">
+              <span>useEffect</span> — це React Hook, який дозволяє виконувати
+              додаткові дії після рендерингу компонента. Його використовують,
+              коли компоненту потрібно взаємодіяти із зовнішніми системами:
+              отримувати дані з сервера, працювати з таймерами, підписуватися на
+              події браузера або зберігати інформацію.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Що таке побічні ефекти (Side Effects)?
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Під час рендерингу React обчислює, що потрібно показати на екрані.
+              Але іноді компоненту потрібно виконати додаткову дію, яка виходить
+              за межі звичайного відображення інтерфейсу. Такі дії називають
+              <span>побічними ефектами (Side Effects)</span>.
+            </p>
+            <br />
+            <p class="hooks__description">Прикладами побічних ефектів є:</p>
+            <br />
+            <ul class="hooks__list m-list">
+              <li>
+                Отримання даних із сервера за допомогою <code>fetch()</code>.
+              </li>
+              <li>
+                Збереження або отримання даних із <code>localStorage</code>.
+              </li>
+              <li>
+                Створення таймерів за допомогою <code>setInterval()</code> або
+                <code>setTimeout()</code>.
+              </li>
+              <li>
+                Додавання обробників подій через
+                <code>addEventListener()</code>.
+              </li>
+              <li>
+                Зміна заголовка сторінки через <code>document.title</code>.
+              </li>
+            </ul>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">Синтаксис useEffect</h3>
+            <br />
+            <p class="hooks__description">
+              Хук <code>useEffect()</code> приймає два аргументи:
+            </p>
+            <br />
+            <ul class="hooks__list m-list">
+              <li>
+                <span>Effect Function</span> — функція, у якій виконується
+                побічний ефект.
+              </li>
+              <li>
+                <span>Dependency Array</span> — масив залежностей, який
+                визначає, коли потрібно повторно виконати ефект.
+              </li>
+            </ul>
+            <br />
+            <div class="hooks__code-box fig-nectar">
+              <pre><code>useEffect(() => {
+    // Код побічного ефекту
+}, [dependencies]);</code></pre>
+            </div>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Масив залежностей (Dependency Array)
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Масив залежностей визначає, коли React повинен запускати ефект
+              повторно. Залежно від того, що передано другим аргументом,
+              <code>useEffect()</code> може працювати по-різному.
+            </p>
+            <br />
+            <p><b>1. Без масиву залежностей</b></p>
+            <br />
+            <p class="hooks__description">
+              Якщо другий аргумент не вказаний, ефект виконується після кожного
+              рендерингу компонента.
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>useEffect(() => {
+    console.log("Компонент відрендерився");
+});</code></pre>
+            </div>
+            <br />
+            <p>
+              <b>2. Порожній масив залежностей <code>[]</code></b>
+            </p>
+            <br />
+            <p class="hooks__description">
+              Якщо передати порожній масив, ефект виконується після початкового
+              монтування компонента. Зазвичай такий варіант використовують для
+              дій, які потрібно виконати під час першого відображення
+              компонента.
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>useEffect(() => {
+    console.log("Компонент змонтовано");
+}, []);</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              Важливо: у режимі розробки <code>StrictMode</code> React може
+              додатково виконати цикл налаштування та очищення ефекту, щоб
+              допомогти знайти помилки. Тому не варто розраховувати, що ефект
+              завжди виконається рівно один раз.
+            </p>
+            <br />
+            <p>
+              <b>3. Масив із залежностями <code>[count]</code></b>
+            </p>
+            <br />
+            <p class="hooks__description">
+              Якщо вказати змінну в масиві залежностей, ефект виконається після
+              початкового монтування та повторно щоразу, коли значення цієї
+              змінної зміниться.
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>useEffect(() => {
+    console.log("Значення count змінилося:", count);
+}, [count]);</code></pre>
+            </div>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Коли виконується useEffect?
+            </h3>
+            <br />
+            <p class="hooks__description">
+              На відміну від звичайного коду компонента, який виконується під
+              час рендерингу, функція всередині
+              <code>useEffect()</code> запускається після того, як React оновить
+              DOM.
+            </p>
+            <br />
+            <p class="hooks__description">Спрощено процес виглядає так:</p>
+            <br />
+            <ol class="hooks__list m-list">
+              <li>React виконує код компонента.</li>
+              <li>React оновлює DOM відповідно до змін.</li>
+              <li>Браузер зазвичай відображає оновлений інтерфейс.</li>
+              <li>React виконує побічний ефект.</li>
+            </ol>
+            <br />
+            <p class="hooks__description">
+              Зазвичай <code>useEffect()</code> не блокує відображення сторінки.
+              Саме тому його зручно використовувати для більшості побічних
+              ефектів, які не повинні безпосередньо впливати на відображення
+              інтерфейсу.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Функція очищення (Cleanup Function)
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Іноді побічний ефект потрібно не тільки запустити, а й правильно
+              завершити. Наприклад, зупинити таймер, видалити обробник події або
+              скасувати підписку.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Для цього <code>useEffect()</code> може повертати спеціальну
+              функцію — <span>Cleanup Function</span> (функцію очищення).
+            </p>
+            <br />
+            <div class="hooks__code-box fig-nectar">
+              <pre><code>useEffect(() => {
+    // Налаштування побічного ефекту
+
+    return () => {
+        // Очищення побічного ефекту
+    };
+}, [dependencies]);</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              Функція очищення виконується у двох основних випадках:
+            </p>
+            <br />
+            <ul class="hooks__list m-list">
+              <li>
+                Перед повторним запуском ефекту, якщо змінилися його залежності.
+              </li>
+              <li>Під час видалення компонента з DOM (Unmount).</li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              Якщо залежності не змінюються, функція очищення не запускається
+              після кожного рендерингу.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Практичні приклади використання
+            </h3>
+            <br />
+            <p><b>1. Робота з таймером</b></p>
+            <br />
+            <p class="hooks__description">
+              Наприклад, потрібно запускати таймер, який щосекунди виводить
+              повідомлення в консоль. Після видалення компонента таймер потрібно
+              зупинити, щоб він не продовжував працювати.
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useEffect } from "react";
+
+function Timer() {
+    useEffect(() => {
+        const timer = setInterval(() => {
+            console.log("Минув час");
+        }, 1000);
+
+        return () => {
+            clearInterval(timer);
+        };
+    }, []);
+
+    return &lt;h2&gt;Таймер запущено&lt;/h2&gt;;
+}
+
+export default Timer;</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              <code>setInterval()</code> запускає повторювану дію, а
+              <code>clearInterval()</code> зупиняє таймер. Функція очищення
+              гарантує, що після видалення компонента таймер не залишиться
+              працювати.
+            </p>
+            <br />
+            <p><b>2. Отримання даних із сервера (Fetch)</b></p>
+            <br />
+            <p class="hooks__description">
+              <code>useEffect()</code> часто використовують для отримання даних
+              із сервера. Оскільки запит є асинхронною операцією, його можна
+              виконати всередині окремої асинхронної функції.
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>import { useEffect, useState } from "react";
+
+function Users() {
+    const [users, setUsers] = useState([]);
+
+    useEffect(() => {
+        async function fetchUsers() {
+            try {
+                const response = await fetch(
+                    "https://jsonplaceholder.typicode.com/users"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Помилка завантаження");
+                }
+
+                const data = await response.json();
+                setUsers(data);
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        fetchUsers();
+    }, []);
+
+    return (
+        &lt;ul&gt;
+            {users.map(user => (
+                &lt;li key={user.id}&gt;{user.name}&lt;/li&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}
+
+export default Users;</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              Тут запит виконується після монтування компонента. Отримані дані
+              зберігаються в стані через <code>setUsers()</code>, після чого
+              React оновлює інтерфейс.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Важливо: не можна безпосередньо робити функцію ефекту асинхронною,
+              тобто писати <code>useEffect(async () =&gt; {})</code>. React
+              очікує, що функція ефекту поверне або нічого, або функцію
+              очищення, а не Promise.
+            </p>
+            <br />
+            <p><b>3. Відстеження подій браузера</b></p>
+            <br />
+            <p class="hooks__description">
+              За допомогою <code>useEffect()</code> можна додати обробник події
+              браузера, наприклад відстежувати зміну розміру вікна. Після
+              завершення роботи компонента обробник потрібно видалити.
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>import { useEffect } from "react";
+
+function WindowSize() {
+    useEffect(() => {
+        function handleResize() {
+            console.log("Ширина вікна:", window.innerWidth);
+        }
+
+        window.addEventListener("resize", handleResize);
+
+        return () => {
+            window.removeEventListener("resize", handleResize);
+        };
+    }, []);
+
+    return &lt;h2&gt;Відстеження розміру вікна&lt;/h2&gt;;
+}
+
+export default WindowSize;</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              <code>addEventListener()</code> додає обробник події, а
+              <code>removeEventListener()</code> видаляє його. Це допомагає
+              уникнути зайвих обробників і небажаної поведінки.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Типові помилки під час використання useEffect
+            </h3>
+            <br />
+            <p><b>1. Нескінченний цикл (Infinite Loop)</b></p>
+            <br />
+            <p class="hooks__description">
+              Якщо змінювати стан усередині ефекту, який запускається після
+              кожного рендерингу, може виникнути нескінченний цикл.
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function Counter() {
+    const [count, setCount] = useState(0);
+
+    useEffect(() => {
+        setCount(count + 1);
+    });
+
+    return &lt;p&gt;{count}&lt;/p&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              У цьому прикладі ефект змінює стан, зміна стану запускає новий
+              рендеринг, а після нього ефект знову змінює стан. Так цикл
+              повторюється без зупинки.
+            </p>
+            <br />
+            <p><b>2. Відсутність функції очищення</b></p>
+            <br />
+            <p class="hooks__description">
+              Якщо створити таймер або додати обробник події, але не прибрати їх
+              після завершення роботи компонента, вони можуть продовжувати
+              працювати. Це призводить до зайвих операцій і потенційних помилок.
+            </p>
+            <br />
+            <p><b>3. Неправильно вказані залежності</b></p>
+            <br />
+            <p class="hooks__description">
+              Якщо ефект використовує змінну, але її немає в масиві залежностей,
+              він може працювати зі старим значенням цієї змінної. Тому потрібно
+              вказувати всі реактивні значення, які використовуються всередині
+              ефекту.
+            </p>
+            <br />
+            <p><b>4. Використання useEffect для звичайних обчислень</b></p>
+            <br />
+            <p class="hooks__description">
+              Не потрібно використовувати <code>useEffect()</code> для значень,
+              які можна просто обчислити під час рендерингу. Наприклад, якщо
+              потрібно отримати суму двох чисел, достатньо звичайного
+              JavaScript-виразу.
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function Total({ price, quantity }) {
+    const total = price * quantity;
+
+    return &lt;p&gt;Сума: {total}&lt;/p&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              Тут не потрібен <code>useEffect()</code>, тому що значення
+              <code>total</code> можна отримати безпосередньо під час
+              рендерингу.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Коли використовувати useEffect?
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Головне правило: <code>useEffect()</code> потрібен тоді, коли
+              компонент має синхронізуватися із зовнішньою системою, яка не
+              контролюється React.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Найчастіше його використовують для:
+            </p>
+            <br />
+            <ul class="hooks__list m-list">
+              <li>Отримання даних із сервера.</li>
+              <li>Роботи з таймерами.</li>
+              <li>Додавання та видалення обробників подій.</li>
+              <li>Підписок на зовнішні джерела даних.</li>
+              <li>Взаємодії з браузерними API.</li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              Якщо ж потрібно лише обчислити значення на основі props або state,
+              зазвичай достатньо звичайного JavaScript-коду без використання
+              ефекту.
+            </p>
+          </div>
+
+          <div class="hooks__div border-bottom p15">
+            <h2 class="hooks__title m-b15 title-adaptation">
+              useRef (Посилання на значення та DOM-елементи)
+            </h2>
+            <p class="hooks__description">
+              <span>useRef</span> — це React Hook, який дозволяє зберігати
+              значення між рендерами компонента та отримувати доступ до
+              DOM-елементів.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Простими словами, useRef створює спеціальний об'єкт, у якому можна
+              зберігати певне значення. Це значення не зникає після повторного
+              рендерингу компонента.
+            </p>
+            <br />
+            <p class="hooks__description">
+              На відміну від useState, зміна значення всередині useRef не
+              викликає повторного рендерингу компонента.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Навіщо потрібен useRef?</span> Його найчастіше
+              використовують для:
+            </p>
+            <ul class="hooks__list m-list">
+              <li>зберігання значень між рендерами;</li>
+              <li>отримання доступу до DOM-елементів;</li>
+              <li>зберігання попередніх значень;</li>
+              <li>
+                зберігання ID таймерів та інших значень, які не потрібно
+                відображати на екрані.
+              </li>
+            </ul>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">Синтаксис useRef</h3>
+            <br />
+            <p class="hooks__description">
+              Щоб використовувати useRef, потрібно імпортувати його з React і
+              викликати всередині функціонального компонента.
+            </p>
+            <br />
+            <div class="hooks__code-box fig-nectar">
+              <pre><code>import { useRef } from "react";
+
+const myRef = useRef(initialValue);</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              <span>Пояснення:</span>
+            </p>
+
+            <ul class="hooks__list m-list list">
+              <li>
+                <code>useRef()</code> — Hook, який створює об'єкт-посилання;
+              </li>
+              <li>
+                <code>initialValue</code> — початкове значення, яке потрібно
+                зберегти;
+              </li>
+              <li>
+                <code>myRef</code> — змінна, у якій зберігається створений
+                об'єкт.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              Об'єкт, який повертає useRef, має спеціальну властивість
+              <code>current</code>. Саме в ній зберігається наше значення.
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>const myRef = useRef(0);
+
+console.log(myRef.current); // 0
+
+myRef.current = 10;
+
+console.log(myRef.current); // 10</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              У цьому прикладі ми створили посилання з початковим значенням
+              <code>0</code>, а потім змінили його на <code>10</code>. Щоб
+              отримати або змінити збережене значення, використовуємо
+              <code>myRef.current</code>.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Зберігання значень між рендерами
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Однією з головних особливостей useRef є те, що він зберігає
+              значення навіть після повторного рендерингу компонента.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Рендеринг (Rendering)</span> — це процес, під час якого
+              React викликає компонент, щоб визначити, що потрібно відобразити
+              на екрані.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Під час повторного рендерингу React знову викликає функцію
+              компонента. Звичайні локальні змінні створюються заново, тому їхні
+              попередні значення не зберігаються.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Але useRef зберігає той самий об'єкт між рендерами. Тому значення
+              його властивості <code>current</code> залишається доступним.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Розглянемо приклад зі звичайною змінною:</span>
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useState } from "react";
+
+function App() {
+  let count = 0;
+
+  const [render, setRender] = useState(0);
+
+  const handleClick = () => {
+    count++;
+    setRender(render + 1);
+
+    console.log(count);
+  };
+
+  return (
+    &lt;button onClick={handleClick}&gt;
+      Натиснути
+    &lt;/button&gt;
+  );
+}
+
+export default App;</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ol class="hooks__list m-list">
+              <li>
+                Спочатку змінна <code>count</code> дорівнює <code>0</code>.
+              </li>
+              <li>
+                Після натискання кнопки її значення збільшується до
+                <code>1</code>.
+              </li>
+              <li>
+                Викликається <code>setRender()</code>, який запускає повторний
+                рендеринг.
+              </li>
+              <li>
+                Компонент виконується заново, і змінна <code>count</code> знову
+                отримує значення <code>0</code>.
+              </li>
+            </ol>
+            <br />
+            <p class="hooks__description">
+              Тому під час кожного натискання в консоль буде виводитися
+              <code>1</code>, а не послідовність чисел.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Тепер використаємо useRef:</span>
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useRef, useState } from "react";
+
+function App() {
+  const count = useRef(0);
+
+  const [render, setRender] = useState(0);
+
+  const handleClick = () => {
+    count.current++;
+    setRender(render + 1);
+
+    console.log(count.current);
+  };
+
+  return (
+    &lt;button onClick={handleClick}&gt;
+      Натиснути
+    &lt;/button&gt;
+  );
+}
+
+export default App;</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ol class="hooks__list m-list">
+              <li>
+                Створюється посилання <code>count</code> з початковим значенням
+                <code>0</code>.
+              </li>
+              <li>
+                Після натискання кнопки значення
+                <code>count.current</code> збільшується на одиницю.
+              </li>
+              <li>
+                <code>setRender()</code> запускає повторний рендеринг
+                компонента.
+              </li>
+              <li>
+                React зберігає попередній об'єкт <code>count</code> та його
+                значення.
+              </li>
+              <li>
+                Наступне натискання продовжує збільшувати значення, а не починає
+                з нуля.
+              </li>
+            </ol>
+            <br />
+            <p class="hooks__description">
+              У консолі послідовно з'являтимуться числа: <code>1</code>,
+              <code>2</code>, <code>3</code>, <code>4</code> тощо.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Важливо:</span> у цьому прикладі повторний рендеринг
+              запускає <code>setRender()</code>, а не зміна
+              <code>count.current</code>. Саме це демонструє, що useRef зберігає
+              значення, але самостійно не запускає повторний рендеринг.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">Доступ до DOM-елементів</h3>
+            <br />
+            <p class="hooks__description">
+              Ще одна важлива можливість useRef — отримання прямого доступу до
+              DOM-елементів.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>DOM (Document Object Model)</span> — це об'єктна модель
+              документа, яка представляє HTML-елементи сторінки у вигляді
+              об'єктів.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Наприклад, іноді потрібно програмно встановити курсор в поле
+              введення, прокрутити сторінку до певного елемента або отримати
+              доступ до кнопки. Для цього можна використовувати useRef.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Щоб отримати доступ до DOM-елемента, потрібно:
+            </p>
+            <ol class="hooks__list m-list">
+              <li>
+                Створити посилання за допомогою <code>useRef(null)</code>.
+              </li>
+              <li>
+                Передати це посилання в атрибут <code>ref</code> потрібного
+                HTML-елемента.
+              </li>
+              <li>
+                Звернутися до елемента через властивість <code>current</code>.
+              </li>
+            </ol>
+            <br />
+            <p class="hooks__description">
+              <span
+                >Приклад: автоматичне встановлення курсора в поле
+                введення.</span
+              >
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useRef } from "react";
+
+function App() {
+  const inputRef = useRef(null);
+
+  const handleClick = () => {
+    inputRef.current.focus();
+  };
+
+  return (
+    &lt;&gt;
+      &lt;input ref={inputRef} type="text" /&gt;
+
+      &lt;button onClick={handleClick}&gt;
+        Встановити курсор
+      &lt;/button&gt;
+    &lt;/&gt;
+  );
+}
+
+export default App;</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="hooks__list m-list">
+              <li>
+                Створюється посилання <code>inputRef</code> з початковим
+                значенням <code>null</code>.
+              </li>
+              <li>
+                Це посилання передається в атрибут <code>ref</code> елемента
+                <code>input</code>.
+              </li>
+              <li>
+                Після відображення елемента React записує його DOM-об'єкт у
+                <code>inputRef.current</code>.
+              </li>
+              <li>Користувач натискає кнопку.</li>
+              <li>
+                Викликається <code>inputRef.current.focus()</code>, і курсор
+                автоматично з'являється в полі введення.
+              </li>
+            </ol>
+            <br />
+            <p class="hooks__description">
+              <span>Чому початкове значення null?</span> Тому що під час
+              створення посилання DOM-елемент ще не підключений до нього. Після
+              того як React створить і відобразить елемент, він автоматично
+              запише його в <code>current</code>.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Корисні методи DOM:</span> після отримання посилання на
+              DOM-елемент можна використовувати його звичайні властивості та
+              методи.
+            </p>
+            <ul class="hooks__list m-list list">
+              <li><code>focus()</code> — встановлює фокус на елемент;</li>
+              <li><code>blur()</code> — прибирає фокус з елемента;</li>
+              <li>
+                <code>scrollIntoView()</code> — прокручує сторінку до елемента;
+              </li>
+              <li>
+                <code>value</code> — отримує або змінює значення поля введення.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              <span>Важливо:</span> доступ до DOM-елемента через
+              <code>ref.current</code>
+              потрібно використовувати після того, як React підключив цей
+              елемент. Зазвичай це роблять в обробниках подій або всередині
+              ефектів useEffect.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">useRef vs useState</h3>
+            <br />
+            <p class="hooks__description">
+              useRef та useState дозволяють зберігати значення між рендерами
+              компонента, але працюють по-різному.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Основна відмінність:</span> зміна стану через useState
+              запускає повторний рендеринг компонента, а зміна значення через
+              useRef — ні.
+            </p>
+            <br />
+            <ul class="hooks__list m-list">
+              <li>
+                <code>useState</code> — використовують для даних, які потрібно
+                відображати на екрані та оновлювати після зміни.
+              </li>
+              <li>
+                <code>useRef</code> — використовують для збереження значень, які
+                не повинні самостійно викликати повторний рендеринг, а також для
+                доступу до DOM.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              <span>Порівняння на прикладі:</span>
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useState, useRef } from "react";
+
+function App() {
+  const [count, setCount] = useState(0);
+  const countRef = useRef(0);
+
+  return (
+    &lt;&gt;
+      &lt;p&gt;State: {count}&lt;/p&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+        Збільшити State
+      &lt;/button&gt;
+
+      &lt;p&gt;Ref: {countRef.current}&lt;/p&gt;
+      &lt;button onClick={() =&gt; countRef.current++}&gt;
+        Збільшити Ref
+      &lt;/button&gt;
+    &lt;/&gt;
+  );
+}
+
+export default App;</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ul class="hooks__list m-list list">
+              <li>
+                Після натискання кнопки State значення оновлюється, і React
+                повторно рендерить компонент. Нове значення відображається на
+                екрані.
+              </li>
+              <li>
+                Після натискання кнопки Ref значення змінюється, але React не
+                запускає повторний рендеринг. Тому нове значення не
+                відображається на екрані.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              <span>Порівняльна таблиця:</span>
+            </p>
+            <br />
+            <table class="hooks__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Критерій</th>
+                  <th>useState</th>
+                  <th>useRef</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Зберігає значення між рендерами</td>
+                  <td>Так</td>
+                  <td>Так</td>
+                </tr>
+                <tr>
+                  <td>Зміна значення викликає рендеринг</td>
+                  <td>Так</td>
+                  <td>Ні</td>
+                </tr>
+                <tr>
+                  <td>Має властивість current</td>
+                  <td>Ні</td>
+                  <td>Так</td>
+                </tr>
+                <tr>
+                  <td>Підходить для відображення даних на екрані</td>
+                  <td>Так</td>
+                  <td>Ні</td>
+                </tr>
+                <tr>
+                  <td>Дозволяє отримати доступ до DOM</td>
+                  <td>Ні</td>
+                  <td>Так</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="hooks__description">
+              <span>Коли використовувати?</span>
+            </p>
+            <br />
+            <ul class="hooks__list m-list list">
+              <li>
+                Використовуй <code>useState</code>, якщо потрібно змінити дані
+                на екрані.
+              </li>
+              <li>
+                Використовуй <code>useRef</code>, якщо потрібно зберегти
+                значення без повторного рендерингу.
+              </li>
+              <li>
+                Використовуй <code>useRef</code>, якщо потрібно отримати доступ
+                до DOM-елемента.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              <span>Важливі особливості useRef:</span>
+            </p>
+            <br />
+            <ul class="hooks__list m-list">
+              <li>
+                useRef потрібно викликати на верхньому рівні функціонального
+                компонента або власного Hook.
+              </li>
+              <li>React зберігає той самий об'єкт посилання між рендерами.</li>
+              <li>Значення зберігається у властивості <code>current</code>.</li>
+              <li>
+                Зміна <code>current</code> сама по собі не викликає повторний
+                рендеринг.
+              </li>
+              <li>
+                Початкове значення useRef використовується під час першого
+                рендерингу компонента.
+              </li>
+              <li>
+                Не варто читати або змінювати <code>ref.current</code> під час
+                рендерингу компонента, крім початкової ініціалізації. Зазвичай
+                це роблять в обробниках подій та ефектах.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              <span>Головне, що потрібно запам'ятати:</span> useRef дозволяє
+              зберігати значення між рендерами та отримувати доступ до
+              DOM-елементів. На відміну від useState, зміна його значення не
+              запускає повторний рендеринг компонента.
+            </p>
+          </div>
+
+          <div class="hooks__div border-bottom p15">
+            <h2 class="hooks__title m-b15 title-adaptation">
+              useContext (Контекст та передавання даних між компонентами)
+            </h2>
+            <p class="hooks__description">
+              <span>useContext</span> — це React Hook, який дозволяє отримувати
+              дані з Context без необхідності передавати їх через props від
+              одного компонента до іншого.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Простими словами, Context дозволяє створити спільне місце для
+              зберігання даних, до яких можуть звертатися різні компоненти. Для
+              отримання цих даних використовується useContext.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Навіщо потрібен useContext?</span> У React дані зазвичай
+              передаються від батьківського компонента до дочірнього за
+              допомогою props. Але якщо інформація потрібна багатьом компонентам
+              на різних рівнях вкладеності, доводиться передавати її через
+              проміжні компоненти, яким ці дані можуть бути взагалі не потрібні.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">Проблема Prop Drilling</h3>
+            <br />
+            <p class="hooks__description">
+              <span>Prop Drilling</span> — це ситуація, коли props потрібно
+              передавати через декілька рівнів компонентів, щоб доставити дані
+              до компонента, якому вони потрібні.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Наприклад, уявімо, що є три компоненти: App, Header та User.
+              Інформація про користувача зберігається в App, але потрібна тільки
+              компоненту User. Тому її доводиться передавати через Header.
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  const user = "Anna";
+
+  return &lt;Header user={user} /&gt;;
+}
+
+function Header({ user }) {
+  return &lt;User user={user} /&gt;;
+}
+
+function User({ user }) {
+  return &lt;h2&gt;Hello, {user}!&lt;/h2&gt;;
+}</code></pre>
+            </div>
+            <br />
+
+            <p class="hooks__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ol class="hooks__list m-list">
+              <li>Компонент App зберігає ім'я користувача.</li>
+              <li>App передає його компоненту Header через props.</li>
+              <li>Header передає ті самі дані компоненту User.</li>
+              <li>User отримує ім'я та відображає його на екрані.</li>
+            </ol>
+            <br />
+            <p class="hooks__description">
+              Проблема полягає в тому, що Header повинен передавати дані далі,
+              хоча сам їх не використовує. Якщо компонентів буде багато,
+              передавання props стане незручним.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Рішення:</span> замість того щоб передавати дані через кожен
+              компонент, можна використати Context. Тоді потрібний компонент
+              зможе отримати дані безпосередньо з контексту.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Створення Context за допомогою createContext
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Щоб використовувати Context, спочатку потрібно створити його за
+              допомогою функції <code>createContext()</code>, яку імпортують із
+              React.
+            </p>
+            <br />
+            <div class="hooks__code-box fig-nectar">
+              <pre><code>import { createContext } from "react";
+
+const UserContext = createContext(null);</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              <span>Пояснення:</span>
+            </p>
+            <ul class="hooks__list m-list">
+              <li><code>createContext()</code> — створює новий Context;</li>
+              <li>
+                <code>UserContext</code> — змінна, у якій зберігається створений
+                контекст;
+              </li>
+              <li>
+                <code>null</code> — початкове значення контексту, яке
+                використовується, якщо компонент не має відповідного Provider
+                над собою.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              Сам по собі створений Context ще не передає дані компонентам. Для
+              цього потрібно використати Provider.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">Provider та Consumer</h3>
+            <br />
+            <p class="hooks__description">
+              <span>Provider</span> — це спеціальний компонент, який надає
+              значення Context усім дочірнім компонентам, що знаходяться
+              всередині нього.
+            </p>
+            <br />
+            <p class="hooks__description">
+              У сучасному React 19 значення контексту можна передавати
+              безпосередньо через сам об'єкт Context. У попередніх версіях React
+              для цього використовують <code>.Provider</code>.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Приклад для React 19:</span>
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;UserContext value="Anna"&gt;
+  &lt;Header /&gt;
+&lt;/UserContext&gt;</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              <span>Приклад для попередніх версій React:</span>
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;UserContext.Provider value="Anna"&gt;
+  &lt;Header /&gt;
+&lt;/UserContext.Provider&gt;</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              Атрибут <code>value</code> містить дані, які потрібно передати
+              дочірнім компонентам.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Consumer</span> — це механізм отримання значення Context. У
+              сучасному React для цього зазвичай використовують Hook
+              <code>useContext</code>, хоча існує також старий спосіб із
+              компонентом <code>Context.Consumer</code>.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">Використання useContext</h3>
+            <br />
+            <p class="hooks__description">
+              Щоб отримати значення з Context, потрібно імпортувати useContext
+              із React та передати йому створений контекст.
+            </p>
+            <br />
+            <div class="hooks__code-box fig-nectar">
+              <pre><code>const value = useContext(UserContext);</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              <span>Пояснення:</span> useContext знаходить найближчий
+              відповідний Provider вище в дереві компонентів і повертає його
+              поточне значення.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Розглянемо повний приклад:</span>
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { createContext, useContext } from "react";
+
+const UserContext = createContext(null);
+
+function User() {
+  const user = useContext(UserContext);
+
+  return &lt;h2&gt;Hello, {user}!&lt;/h2&gt;;
+}
+
+function Header() {
+  return &lt;User /&gt;;
+}
+
+function App() {
+  return (
+    &lt;UserContext.Provider value="Anna"&gt;
+      &lt;Header /&gt;
+    &lt;/UserContext.Provider&gt;
+  );
+}
+
+export default App;</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="hooks__list m-list">
+              <li>
+                За допомогою <code>createContext()</code> створюється
+                UserContext.
+              </li>
+              <li>
+                Компонент App обгортає Header у
+                <code>UserContext.Provider</code>.
+              </li>
+              <li>
+                Через атрибут <code>value</code> передається ім'я
+                <code>Anna</code>.
+              </li>
+              <li>Компонент Header відображає компонент User.</li>
+              <li>
+                Компонент User викликає <code>useContext(UserContext)</code> і
+                отримує ім'я <code>Anna</code>.
+              </li>
+              <li>На екрані з'являється повідомлення Hello, Anna!</li>
+            </ol>
+            <br />
+            <p class="hooks__description">
+              Зверни увагу: компонент Header не отримує і не передає props.
+              Компонент User самостійно отримує потрібне значення з Context.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Передавання різних типів даних через Context
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Через Context можна передавати не тільки рядки, а й числа,
+              об'єкти, масиви, функції та інші значення.
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>const UserContext = createContext(null);
+
+function App() {
+  const user = {
+    name: "Anna",
+    age: 25
+  };
+
+  return (
+    &lt;UserContext.Provider value={user}&gt;
+      &lt;Profile /&gt;
+    &lt;/UserContext.Provider&gt;
+  );
+}
+
+function Profile() {
+  const user = useContext(UserContext);
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Name: {user.name}&lt;/p&gt;
+      &lt;p&gt;Age: {user.age}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              У цьому прикладі через Context передається об'єкт із даними
+              користувача. Компонент Profile отримує весь об'єкт і може
+              звертатися до його властивостей.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Context разом із useState
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Context можна використовувати разом із useState, щоб не тільки
+              передавати дані між компонентами, а й оновлювати їх.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Наприклад, можна створити спільне значення теми оформлення, яке
+              зможуть отримувати різні компоненти.
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>import { createContext, useContext, useState } from "react";
+
+const ThemeContext = createContext(null);
+
+function App() {
+  const [theme, setTheme] = useState("light");
+
+  const toggleTheme = () => {
+    setTheme(theme === "light" ? "dark" : "light");
+  };
+
+  return (
+    &lt;ThemeContext.Provider value={{ theme, toggleTheme }}&gt;
+      &lt;Page /&gt;
+    &lt;/ThemeContext.Provider&gt;
+  );
+}
+
+function Page() {
+  const { theme, toggleTheme } = useContext(ThemeContext);
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Current theme: {theme}&lt;/p&gt;
+
+      &lt;button onClick={toggleTheme}&gt;
+        Change theme
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ol class="hooks__list m-list">
+              <li>
+                У компоненті App створюється стан <code>theme</code> за
+                допомогою useState.
+              </li>
+              <li>
+                Через Provider передаються поточна тема та функція
+                <code>toggleTheme</code>.
+              </li>
+              <li>
+                Компонент Page отримує ці значення за допомогою useContext.
+              </li>
+              <li>
+                Після натискання кнопки функція змінює тему з light на dark або
+                навпаки.
+              </li>
+              <li>
+                React повторно рендерить компонент App, а нове значення Context
+                стає доступним дочірнім компонентам.
+              </li>
+            </ol>
+            <br />
+            <p class="hooks__description">
+              <span>Важливо:</span> Context сам по собі не є сховищем стану та
+              не оновлює дані. Для керування станом часто використовують
+              useState або useReducer, а Context допомагає передавати ці дані
+              іншим компонентам.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Коли використовувати useContext?
+            </h3>
+            <br />
+            <p class="hooks__description">
+              useContext зручно використовувати, коли одні й ті самі дані
+              потрібні багатьом компонентам на різних рівнях вкладеності.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Найпоширеніші приклади:</span>
+            </p>
+            <ul class="hooks__list m-list">
+              <li>тема оформлення сайту (світла або темна);</li>
+              <li>інформація про поточного користувача;</li>
+              <li>мова інтерфейсу;</li>
+              <li>налаштування застосунку;</li>
+              <li>дані, які використовуються багатьма компонентами.</li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              <span>Коли Context не потрібен?</span> Якщо дані потрібні лише
+              одному або декільком сусіднім компонентам, часто простіше передати
+              їх через props. Не варто створювати Context для кожного значення,
+              оскільки це може ускладнити структуру застосунку.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Важливі особливості Context
+            </h3>
+            <br />
+            <ul class="hooks__list m-list">
+              <li>
+                Context створюється за допомогою <code>createContext()</code>.
+              </li>
+              <li>Provider надає значення дочірнім компонентам.</li>
+              <li>
+                useContext дозволяє отримати значення найближчого Provider.
+              </li>
+              <li>
+                Компонент повинен знаходитися всередині відповідного Provider,
+                щоб отримати його значення.
+              </li>
+              <li>
+                Якщо значення Context змінюється, компоненти, які використовують
+                цей Context, можуть повторно рендеритися.
+              </li>
+              <li>
+                Context допомагає уникнути Prop Drilling, але не замінює props
+                повністю.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              <span>Головне, що потрібно запам'ятати:</span> createContext
+              створює контекст, Provider передає через нього дані, а useContext
+              дозволяє отримати ці дані в потрібному компоненті без передавання
+              props через усі проміжні компоненти.
+            </p>
+          </div>
+
+          <div class="hooks__div border-bottom p15">
+            <h2 class="hooks__title m-b15 title-adaptation">
+              useReducer (Керування станом за допомогою Reducer)
+            </h2>
+            <p class="hooks__description">
+              <span>useReducer</span> — це React Hook, який дозволяє керувати
+              станом компонента за допомогою спеціальної функції Reducer, що
+              визначає, як змінювати стан залежно від певної дії.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Простими словами, useReducer допомагає організувати зміну стану в
+              одному місці. Замість того щоб самостійно оновлювати стан у різних
+              функціях, ми передаємо спеціальну команду (Action), а Reducer
+              вирішує, яке нове значення потрібно повернути.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Навіщо потрібен useReducer?</span>
+            </p>
+            <br />
+            <p class="hooks__description">Він особливо корисний, коли:</p>
+            <ul class="hooks__list m-list">
+              <li>стан має складну структуру;</li>
+              <li>стан містить декілька пов'язаних значень;</li>
+              <li>є багато різних способів змінити стан;</li>
+              <li>логіку оновлення стану потрібно зібрати в одному місці;</li>
+              <li>
+                потрібно зробити зміну стану більш організованою та зрозумілою.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              Наприклад, у кошику інтернет-магазину потрібно додавати та
+              видаляти товари, змінювати їхню кількість і очищати кошик. Для
+              керування такою кількістю пов'язаних дій зручно використовувати
+              useReducer.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">Синтаксис useReducer</h3>
+            <br />
+            <p class="hooks__description">
+              Щоб використовувати useReducer, потрібно імпортувати його з React
+              і викликати всередині функціонального компонента.
+            </p>
+            <br />
+            <div class="hooks__code-box fig-nectar f-s-adaptation">
+              <pre><code>import { useReducer } from "react";
+
+const [state, dispatch] = useReducer(reducer, initialState);</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              <span>Пояснення:</span>
+            </p>
+            <ul class="hooks__list m-list">
+              <li><code>useReducer()</code> — Hook для керування станом;</li>
+              <li>
+                <code>reducer</code> — функція, яка визначає, як змінювати стан;
+              </li>
+              <li><code>initialState</code> — початкове значення стану;</li>
+              <li><code>state</code> — поточне значення стану;</li>
+              <li>
+                <code>dispatch</code> — функція, яка відправляє команду (Action)
+                до Reducer.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              На відміну від useState, де ми викликаємо функцію встановлення
+              нового значення, у useReducer ми передаємо команду через dispatch,
+              а Reducer сам визначає, як саме змінити стан.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Reducer Function (Функція-редюсер)
+            </h3>
+            <br />
+            <p class="hooks__description">
+              <span>Reducer</span> — це звичайна JavaScript-функція, яка отримує
+              поточний стан та дію (Action), а потім повертає новий стан.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Зазвичай Reducer приймає два параметри:
+            </p>
+            <ul class="hooks__list m-list">
+              <li><code>state</code> — поточний стан компонента;</li>
+              <li><code>action</code> — опис дії, яку потрібно виконати.</li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              <span>Синтаксис Reducer:</span>
+            </p>
+            <br />
+            <div class="hooks__code-box fig-nectar">
+              <pre><code>function reducer(state, action) {
+  // Логіка зміни стану
+
+  return newState;
+}</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              Reducer отримує поточний стан і команду, аналізує її та повертає
+              нове значення стану. Саме тому вся логіка його оновлення
+              знаходиться в одному місці.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Важливо:</span> Reducer повинен бути чистою функцією (Pure
+              Function). Це означає, що він не повинен змінювати попередній стан
+              безпосередньо, виконувати побічні ефекти або залежати від
+              зовнішніх змінних. Замість зміни старого стану він повертає новий.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">State та Dispatch</h3>
+            <br />
+            <p class="hooks__description">
+              <span>State</span> — це поточний стан компонента, тобто дані,
+              якими ми керуємо за допомогою useReducer.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Dispatch</span> — це функція, яка відправляє дію до Reducer.
+              Вона повідомляє, що потрібно зробити зі станом.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Розглянемо простий приклад лічильника:
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useReducer } from "react";
+
+function reducer(state, action) {
+  return state + 1;
+}
+
+function App() {
+  const [count, dispatch] = useReducer(reducer, 0);
+
+  return (
+    &lt;&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+
+      &lt;button onClick={() =&gt; dispatch()}&gt;
+        Increase
+      &lt;/button&gt;
+    &lt;/&gt;
+  );
+}
+
+export default App;</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ol class="hooks__list m-list">
+              <li>
+                Створюється початковий стан лічильника зі значенням
+                <code>0</code>.
+              </li>
+              <li>Користувач натискає кнопку.</li>
+              <li>
+                Викликається <code>dispatch()</code>, який запускає обробку дії.
+              </li>
+              <li>Reducer отримує поточний стан і повертає нове значення.</li>
+              <li>React зберігає новий стан і повторно рендерить компонент.</li>
+            </ol>
+            <br />
+            <p class="hooks__description">
+              У результаті після кожного натискання значення лічильника
+              збільшується на одиницю.
+            </p>
+            <br />
+            <p class="hooks__description">
+              У цьому прикладі Reducer поки що не використовує Action. Але
+              зазвичай передають різні дії, щоб визначити, як саме потрібно
+              змінити стан.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">Actions (Дії)</h3>
+            <br />
+            <p class="hooks__description">
+              <span>Action</span> — це об'єкт, який описує дію, яку потрібно
+              виконати зі станом.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Зазвичай Action містить властивість <code>type</code>, яка
+              визначає назву дії. Також він може містити додаткові дані,
+              необхідні для оновлення стану.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Наприклад, для лічильника можна створити такі дії:
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>{ type: "increment" }
+
+{ type: "decrement" }
+
+{ type: "reset" }</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">У цьому прикладі:</p>
+            <ul class="hooks__list m-list">
+              <li><code>increment</code> — збільшити значення;</li>
+              <li><code>decrement</code> — зменшити значення;</li>
+              <li><code>reset</code> — повернути початкове значення.</li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              Щоб передати Action до Reducer, використовують dispatch:
+            </p>
+            <br />
+            <div class="hooks__code-box fig-nectar">
+              <pre><code>dispatch({ type: "increment" });</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              Тепер Reducer може перевірити властивість <code>type</code> та
+              виконати потрібну дію.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span
+                >Розглянемо повний приклад лічильника з декількома діями:</span
+              >
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>import { useReducer } from "react";
+
+function reducer(state, action) {
+  switch (action.type) {
+    case "increment":
+      return state + 1;
+
+    case "decrement":
+      return state - 1;
+
+    case "reset":
+      return 0;
+
+    default:
+      return state;
+  }
+}
+
+function App() {
+  const [count, dispatch] = useReducer(reducer, 0);
+
+  return (
+    &lt;&gt;
+      &lt;h2&gt;Count: {count}&lt;/h2&gt;
+
+      &lt;button onClick={() =&gt; dispatch({ type: "increment" })}&gt;
+        +
+      &lt;/button&gt;
+
+      &lt;button onClick={() =&gt; dispatch({ type: "decrement" })}&gt;
+        -
+      &lt;/button&gt;
+
+      &lt;button onClick={() =&gt; dispatch({ type: "reset" })}&gt;
+        Reset
+      &lt;/button&gt;
+    &lt;/&gt;
+  );
+}
+
+export default App;</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="hooks__list m-list">
+              <li>
+                Створюється лічильник із початковим значенням <code>0</code>.
+              </li>
+              <li>
+                Після натискання кнопки <code>+</code> передається Action з
+                типом <code>increment</code>.
+              </li>
+              <li>
+                Reducer знаходить відповідний випадок і збільшує значення на
+                одиницю.
+              </li>
+              <li>
+                Після натискання кнопки <code>-</code> передається Action з
+                типом <code>decrement</code>, і значення зменшується на одиницю.
+              </li>
+              <li>
+                Після натискання кнопки Reset передається Action з типом
+                <code>reset</code>, і лічильник повертається до <code>0</code>.
+              </li>
+              <li>
+                Якщо Reducer отримує невідому дію, він повертає поточний стан
+                без змін.
+              </li>
+            </ol>
+            <br />
+            <p class="hooks__description">
+              <span>Додаткові дані в Action:</span> Action може передавати не
+              тільки назву дії, а й додаткові значення через властивості
+              об'єкта.
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function reducer(state, action) {
+  switch (action.type) {
+    case "add":
+      return state + action.payload;
+
+    default:
+      return state;
+  }
+}
+
+dispatch({
+  type: "add",
+  payload: 5
+});</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              У цьому прикладі <code>type</code> визначає дію, а
+              <code>payload</code> передає додаткове значення — число
+              <code>5</code>, яке потрібно додати до поточного стану.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Робота з об'єктами та масивами
+            </h3>
+            <br />
+            <p class="hooks__description">
+              useReducer також зручно використовувати, коли стан складається з
+              декількох властивостей або містить масиви.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Наприклад, можна зберігати інформацію про користувача та змінювати
+              його ім'я:
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>import { useReducer } from "react";
+
+const initialState = {
+  name: "Anna",
+  age: 25
+};
+
+function reducer(state, action) {
+  switch (action.type) {
+    case "changeName":
+      return {
+        ...state,
+        name: action.payload
+      };
+
+    case "changeAge":
+      return {
+        ...state,
+        age: action.payload
+      };
+
+    default:
+      return state;
+  }
+}
+
+function App() {
+  const [user, dispatch] = useReducer(reducer, initialState);
+
+  return (
+    &lt;&gt;
+      &lt;p&gt;Name: {user.name}&lt;/p&gt;
+      &lt;p&gt;Age: {user.age}&lt;/p&gt;
+
+      &lt;button
+        onClick={() =&gt;
+          dispatch({
+            type: "changeName",
+            payload: "Olivia"
+          })
+        }
+      &gt;
+        Change name
+      &lt;/button&gt;
+
+      &lt;button
+        onClick={() =&gt;
+          dispatch({
+            type: "changeAge",
+            payload: 30
+          })
+        }
+      &gt;
+        Change age
+      &lt;/button&gt;
+    &lt;/&gt;
+  );
+}
+
+export default App;</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              <span>Що потрібно звернути увагу:</span> для зміни об'єкта
+              використовується оператор <code>...</code> (spread), який копіює
+              попередні властивості. Потім змінюється тільки потрібна
+              властивість.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Це важливо, тому що Reducer не повинен змінювати попередній об'єкт
+              стану безпосередньо. Він повинен повертати новий об'єкт.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">useReducer vs useState</h3>
+            <br />
+            <p class="hooks__description">
+              Обидва Hooks використовуються для керування станом компонента, але
+              відрізняються способом його оновлення.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>useState</span> — дозволяє зберігати стан і безпосередньо
+              задавати його нове значення за допомогою функції оновлення.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>useReducer</span> — дозволяє зберігати стан і змінювати його
+              за допомогою дій (Actions), які обробляє окрема функція Reducer.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Порівняння на прикладі:</span>
+            </p>
+            <br />
+            <p class="hooks__description">
+              За допомогою useState лічильник можна реалізувати так:
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useState } from "react";
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  const increment = () => {
+    setCount(prev => prev + 1);
+  };
+
+  return (
+    &lt;button onClick={increment}&gt;
+      Count: {count}
+    &lt;/button&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              А за допомогою useReducer ту саму дію можна реалізувати так:
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>import { useReducer } from "react";
+
+function reducer(state, action) {
+  switch (action.type) {
+    case "increment":
+      return state + 1;
+
+    default:
+      return state;
+  }
+}
+
+function App() {
+  const [count, dispatch] = useReducer(reducer, 0);
+
+  return (
+    &lt;button onClick={() =&gt; dispatch({ type: "increment" })}&gt;
+      Count: {count}
+    &lt;/button&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              Обидва приклади виконують однакову дію — збільшують лічильник на
+              одиницю. Але useReducer дозволяє зручно зібрати всі можливі
+              способи зміни стану в одній функції.
+            </p>
+            <br />
+            <p class="hooks__description">
+              <span>Порівняльна таблиця:</span>
+            </p>
+            <br />
+            <table class="hooks__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Критерій</th>
+                  <th>useState</th>
+                  <th>useReducer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Спосіб оновлення</td>
+                  <td>Через функцію setState</td>
+                  <td>Через dispatch та Reducer</td>
+                </tr>
+                <tr>
+                  <td>Логіка оновлення</td>
+                  <td>Зазвичай у компоненті</td>
+                  <td>В окремій функції Reducer</td>
+                </tr>
+                <tr>
+                  <td>Прості значення</td>
+                  <td>Зручний</td>
+                  <td>Може бути надмірним</td>
+                </tr>
+                <tr>
+                  <td>Складна логіка стану</td>
+                  <td>Може ускладнюватися</td>
+                  <td>Зручно організовувати</td>
+                </tr>
+                <tr>
+                  <td>Кілька пов'язаних дій</td>
+                  <td>Потрібно організовувати окремо</td>
+                  <td>Зручно обробляти через Actions</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="hooks__description">
+              <span>Коли використовувати useState?</span>
+            </p>
+            <ul class="hooks__list m-list">
+              <li>коли стан простий;</li>
+              <li>
+                коли потрібно зберігати одне або декілька незалежних значень;
+              </li>
+              <li>коли для оновлення стану достатньо простих дій.</li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              <span>Коли використовувати useReducer?</span>
+            </p>
+            <br />
+            <ul class="hooks__list m-list">
+              <li>коли стан має складну структуру;</li>
+              <li>коли є багато різних дій для зміни стану;</li>
+              <li>коли декілька значень стану залежать одне від одного;</li>
+              <li>
+                коли потрібно зібрати логіку оновлення стану в одному місці.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              <span>Важливо:</span> useReducer не є заміною useState. Обидва
+              Hooks призначені для керування станом, і вибір залежить від
+              складності логіки конкретного компонента.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              Важливі особливості useReducer
+            </h3>
+            <br />
+            <ul class="hooks__list m-list">
+              <li>Reducer — це звичайна функція, яка повертає новий стан.</li>
+              <li>
+                Dispatch використовується для відправлення дій до Reducer.
+              </li>
+              <li>Action описує, яку саме дію потрібно виконати.</li>
+              <li>
+                Для розгалуження логіки Reducer часто використовують
+                <code>switch</code>.
+              </li>
+              <li>
+                Не можна безпосередньо змінювати попередній стан усередині
+                Reducer.
+              </li>
+              <li>
+                Reducer повинен бути чистою функцією без побічних ефектів.
+              </li>
+              <li>
+                Після повернення нового стану React повторно рендерить
+                компонент, якщо нове значення відрізняється від попереднього.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              <span>Головне, що потрібно запам'ятати:</span> useReducer
+              допомагає керувати станом за допомогою трьох основних складових:
+              State (поточний стан), Action (опис дії) та Dispatch (відправлення
+              дії). Reducer отримує поточний стан і Action, після чого повертає
+              новий стан.
+            </p>
+          </div>
+
+          <div class="hooks__div border-bottom p15">
+            <h2 class="hooks__title m-b15 title-adaptation">
+              Custom Hooks (Власні Hooks)
+            </h2>
+            <br />
+            <p class="hooks__description">
+              <span>Custom Hooks</span> — це власні JavaScript-функції, які
+              дозволяють повторно використовувати логіку React-компонентів. Вони
+              допомагають винести спільну логіку в окрему функцію та
+              використовувати її в різних компонентах, не повторюючи один і той
+              самий код.
+            </p>
+
+            <br />
+
+            <h3 class="hooks__subtitle velvet-dusk">
+              1. Навіщо потрібні Custom Hooks?
+            </h3>
+            <br />
+            <p class="hooks__description">
+              У React різні компоненти можуть виконувати однакові дії: керувати
+              лічильником, перемикати тему, відстежувати розмір вікна браузера
+              або працювати з даними.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Якщо кожен компонент самостійно реалізовує однакову логіку, код
+              стає довшим і його складніше підтримувати. Custom Hooks дозволяють
+              винести таку логіку в окрему функцію та повторно використовувати
+              її.
+            </p>
+            <br />
+            <p><b>Основні переваги:</b></p>
+            <br />
+            <ul class="hooks__list m-list">
+              <li>Повторне використання логіки в різних компонентах.</li>
+              <li>Менше дублювання коду.</li>
+              <li>Простіші та зрозуміліші компоненти.</li>
+              <li>Зручніше підтримувати та змінювати код.</li>
+              <li>Можливість об'єднувати пов'язані дії в одну функцію.</li>
+            </ul>
+
+            <br />
+
+            <h3 class="hooks__subtitle velvet-dusk">
+              2. Правила створення Custom Hooks
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Власні Hooks повинні дотримуватися тих самих правил, що й
+              стандартні React Hooks.
+            </p>
+            <br />
+            <p><b>Основні правила:</b></p>
+            <br />
+            <ul class="hooks__list m-list">
+              <li>
+                <span>Назва повинна починатися з use.</span>
+                Наприклад: <code>useCounter</code>, <code>useToggle</code>,
+                <code>useWindowWidth</code>.
+              </li>
+              <li>
+                <span>Викликати Hooks можна тільки на верхньому рівні.</span>
+                Не можна викликати їх усередині умов, циклів або вкладених
+                функцій.
+              </li>
+              <li>
+                <span
+                  >Custom Hooks можна викликати тільки з React-компонентів або
+                  інших Custom Hooks.</span
+                >
+                Не можна викликати їх зі звичайних JavaScript-функцій.
+              </li>
+              <li>
+                <span
+                  >Усередині Custom Hooks можна використовувати стандартні
+                  Hooks.</span
+                >
+                Наприклад: <code>useState</code>, <code>useEffect</code>,
+                <code>useRef</code> та інші.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              Важливо: Custom Hook — це звичайна JavaScript-функція, а не
+              React-компонент. Вона не повертає JSX-розмітку, а зазвичай
+              повертає значення та функції, які потрібні компоненту.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              3. Структура Custom Hook
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Власний Hook створюється як звичайна функція. Його назва
+              починається з <code>use</code>, а всередині можна використовувати
+              інші Hooks.
+            </p>
+            <br />
+            <div class="hooks__code-box fig-nectar">
+              <pre><code>function useMyHook() {
+  // Логіка всередині Hook
+
+  return value;
+}</code></pre>
+            </div>
+            <br />
+            <p><b>Що тут відбувається?</b></p>
+            <br />
+            <ul class="hooks__list m-list">
+              <li><code>useMyHook</code> — назва власного Hook.</li>
+              <li>
+                Усередині розміщується логіка, яку потрібно повторно
+                використовувати.
+              </li>
+              <li>
+                <code>return</code> — повертає значення або функції, які зможе
+                використовувати компонент.
+              </li>
+            </ul>
+
+            <br />
+
+            <h3 class="hooks__subtitle velvet-dusk">
+              4. Приклад створення Custom Hook (useCounter)
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Створимо власний Hook <code>useCounter</code>, який керуватиме
+              лічильником. Він зберігатиме число та надаватиме функції для його
+              збільшення, зменшення і скидання.
+            </p>
+            <br />
+            <p><b>Крок 1. Створюємо власний Hook:</b></p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useState } from 'react';
+
+function useCounter() {
+  const [count, setCount] = useState(0);
+
+  const increment = () =&gt; {
+    setCount(count + 1);
+  };
+
+  const decrement = () =&gt; {
+    setCount(count - 1);
+  };
+
+  const reset = () =&gt; {
+    setCount(0);
+  };
+
+  return {
+    count,
+    increment,
+    decrement,
+    reset
+  };
+}
+
+export default useCounter;</code></pre>
+            </div>
+            <br />
+            <p><b>Що робить цей Hook?</b></p>
+            <br />
+            <ul class="hooks__list m-list">
+              <li>
+                <code>useState(0)</code> — створює стан лічильника зі значенням
+                0.
+              </li>
+              <li><code>increment</code> — збільшує значення на 1.</li>
+              <li><code>decrement</code> — зменшує значення на 1.</li>
+              <li><code>reset</code> — повертає лічильник до 0.</li>
+              <li>
+                <code>return</code> — повертає об'єкт із поточним значенням і
+                функціями.
+              </li>
+            </ul>
+            <br />
+            <p><b>Крок 2. Використовуємо Hook у компоненті:</b></p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import useCounter from './useCounter';
+
+function Counter() {
+  const {
+    count,
+    increment,
+    decrement,
+    reset
+  } = useCounter();
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Лічильник: {count}&lt;/h2&gt;
+
+      &lt;button onClick={increment}&gt;+&lt;/button&gt;
+      &lt;button onClick={decrement}&gt;-&lt;/button&gt;
+      &lt;button onClick={reset}&gt;Скинути&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default Counter;</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              Компонент викликає <code>useCounter()</code> та отримує все
+              необхідне для роботи з лічильником. Йому не потрібно самостійно
+              створювати стан і писати функції для зміни числа — ця логіка вже
+              знаходиться у власному Hook.
+            </p>
+
+            <br />
+
+            <h3 class="hooks__subtitle velvet-dusk">
+              5. Ще один приклад (useWindowWidth)
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Custom Hooks можуть використовувати не тільки
+              <code>useState</code>, а й інші стандартні Hooks. Наприклад,
+              створимо <code>useWindowWidth</code>, який відстежуватиме ширину
+              вікна браузера.
+            </p>
+            <br />
+            <p><b>Створюємо власний Hook:</b></p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>import { useState, useEffect } from 'react';
+
+function useWindowWidth() {
+  const [width, setWidth] = useState(window.innerWidth);
+
+  useEffect(() =&gt; {
+    const handleResize = () =&gt; {
+      setWidth(window.innerWidth);
+    };
+
+    window.addEventListener('resize', handleResize);
+
+    return () =&gt; {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
+  return width;
+}
+
+export default useWindowWidth;</code></pre>
+            </div>
+            <br />
+            <p><b>Що робить цей Hook?</b></p>
+            <br />
+            <ul class="hooks__list m-list">
+              <li>
+                <code>useState(window.innerWidth)</code> — зберігає поточну
+                ширину вікна браузера.
+              </li>
+              <li>
+                <code>useEffect</code> — додає обробник події зміни розміру
+                вікна.
+              </li>
+              <li>
+                <code>handleResize</code> — оновлює ширину після зміни розміру
+                вікна.
+              </li>
+              <li>
+                <code>addEventListener</code> — підписується на подію
+                <code>resize</code>.
+              </li>
+              <li>
+                <code>removeEventListener</code> — видаляє обробник під час
+                очищення ефекту.
+              </li>
+              <li>
+                <code>return width</code> — повертає актуальну ширину вікна.
+              </li>
+            </ul>
+            <br />
+            <p><b>Використовуємо Hook у компоненті:</b></p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import useWindowWidth from './useWindowWidth';
+
+function WindowSize() {
+  const width = useWindowWidth();
+
+  return (
+    &lt;h2&gt;Ширина вікна: {width}px&lt;/h2&gt;
+  );
+}
+
+export default WindowSize;</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              Тепер компонент отримує ширину вікна браузера, не знаючи деталей
+              роботи з подіями та ефектами. Уся ця логіка знаходиться всередині
+              <code>useWindowWidth</code>.
+            </p>
+
+            <br />
+
+            <h3 class="hooks__subtitle velvet-dusk">
+              6. Чи мають компоненти спільний стан?
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Важливо розуміти: Custom Hooks дозволяють повторно використовувати
+              логіку, але не створюють спільний стан автоматично.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Якщо два компоненти викликають один і той самий Hook із
+              <code>useState</code>, кожен із них отримує власний незалежний
+              стан.
+            </p>
+            <br />
+            <p><b>Наприклад:</b></p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function App() {
+  return (
+    &lt;&gt;
+      &lt;Counter /&gt;
+      &lt;Counter /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              Якщо обидва компоненти <code>Counter</code> використовують
+              <code>useCounter</code>, у кожного буде свій лічильник. Зміна
+              одного не змінить значення іншого.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Якщо потрібно, щоб декілька компонентів працювали з одним спільним
+              станом, можна використовувати <code>Context</code>, зовнішнє
+              сховище стану або підняти стан до спільного батьківського
+              компонента.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              7. Де зберігати Custom Hooks?
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Власні Hooks можна зберігати в окремих файлах, щоб зручно
+              імпортувати їх у потрібні компоненти.
+            </p>
+            <br />
+            <p><b>Приклад структури проєкту:</b></p>
+            <br />
+            <div class="hooks__code-box fig-nectar">
+              <pre><code>src/
+  components/
+    Counter.jsx
+    WindowSize.jsx
+
+  hooks/
+    useCounter.js
+    useWindowWidth.js
+
+  App.jsx
+  main.jsx</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              Папка <code>hooks</code> — це поширений спосіб організації власних
+              Hooks. Назви файлів зазвичай починаються з <code>use</code>, щоб
+              було зрозуміло, що вони містять власні Hooks.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">8. Основні моменти</h3>
+            <br />
+            <ul class="hooks__list m-list">
+              <li>
+                Custom Hooks — це власні функції для повторного використання
+                логіки React.
+              </li>
+              <li>
+                Назва кожного Custom Hook повинна починатися з <code>use</code>.
+              </li>
+              <li>Усередині можна використовувати стандартні React Hooks.</li>
+              <li>
+                Custom Hooks викликаються тільки з React-компонентів або інших
+                Custom Hooks.
+              </li>
+              <li>Custom Hooks повертають значення та функції, а не JSX.</li>
+              <li>
+                Кілька компонентів можуть використовувати один Hook, але кожен
+                матиме власний стан.
+              </li>
+              <li>
+                Для спільного стану між компонентами потрібні додаткові
+                механізми, наприклад Context.
+              </li>
+            </ul>
+          </div>
+
+          <div class="hooks__div p15">
+            <h2 class="hooks__title m-b15 title-adaptation">
+              Додаткові та оптимізаційні Hooks
+            </h2>
+            <p class="hooks__description">
+              React має додаткові Hooks та інструменти, які допомагають
+              оптимізувати роботу компонентів, зменшувати непотрібні обчислення
+              та керувати відображенням інтерфейсу. До них належать
+              <code>useMemo</code>, <code>useCallback</code>,
+              <code>useLayoutEffect</code>, <code>useId</code> та
+              <code>React.memo</code>.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              1. useMemo (Кешування результату обчислень)
+            </h3>
+            <br />
+            <p class="hooks__description">
+              <span>useMemo</span> — це React Hook, який дозволяє зберігати
+              результат обчислення та повторно використовувати його під час
+              наступних рендерів, якщо залежності не змінилися.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Зазвичай під час кожного рендеру компонента JavaScript виконує всі
+              обчислення заново. Якщо обчислення складне або потребує багато
+              ресурсів, це може уповільнювати роботу застосунку.
+              <code>useMemo</code> допомагає уникнути повторного виконання
+              такого обчислення без потреби.
+            </p>
+            <br />
+            <p><b>Синтаксис:</b></p>
+            <div class="hooks__code-box fig-nectar">
+              <pre><code>const cachedValue = useMemo(() =&gt; {
+  return calculateValue();
+}, [dependencies]);</code></pre>
+            </div>
+            <br />
+            <p><b>Параметри:</b></p>
+            <br />
+            <ul class="hooks__list m-list">
+              <li>
+                <code>() =&gt; calculateValue()</code> — функція, яка виконує
+                обчислення та повертає результат.
+              </li>
+              <li>
+                <code>[dependencies]</code> — масив залежностей, від яких
+                залежить результат.
+              </li>
+              <li>
+                <code>cachedValue</code> — збережений результат обчислення.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              Якщо залежності не змінилися, React використовує попередній
+              результат. Якщо хоча б одна залежність змінилася, обчислення
+              виконується знову.
+            </p>
+            <br />
+            <p><b>Приклад використання:</b></p>
+            <br />
+            <p class="hooks__description">
+              Уявімо, що потрібно обчислити суму всіх чисел у масиві. Для цього
+              створимо функцію, яка виконує обчислення, а
+              <code>useMemo</code> збереже його результат.
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useMemo, useState } from 'react';
+
+function Calculator() {
+  const [number, setNumber] = useState(5);
+  const [count, setCount] = useState(0);
+
+  const result = useMemo(() =&gt; {
+    console.log('Виконується обчислення');
+
+    return number * 10;
+  }, [number]);
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Результат: {result}&lt;/h2&gt;
+
+      &lt;button onClick={() =&gt; setNumber(number + 1)}&gt;
+        Змінити число
+      &lt;/button&gt;
+
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+        Збільшити лічильник: {count}
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default Calculator;</code></pre>
+            </div>
+            <br />
+            <p><b>Що відбувається?</b></p>
+            <ul class="hooks__list m-list">
+              <li>
+                <code>number</code> — значення, яке використовується в
+                обчисленні.
+              </li>
+              <li><code>count</code> — окремий стан лічильника.</li>
+              <li>
+                <code>useMemo</code> — зберігає результат множення
+                <code>number * 10</code>.
+              </li>
+              <li>
+                Якщо змінюється <code>count</code>, результат не обчислюється
+                повторно, оскільки <code>number</code> залишився незмінним.
+              </li>
+              <li>
+                Якщо змінюється <code>number</code>, React виконує обчислення
+                знову.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              Важливо: <code>useMemo</code> не потрібно використовувати для
+              кожного обчислення. Він корисний переважно для дорогих обчислень
+              або коли важливо зберегти посилання на результат між рендерами.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              2. useCallback (Кешування функцій)
+            </h3>
+            <br />
+            <p class="hooks__description">
+              <span>useCallback</span> — це React Hook, який дозволяє зберігати
+              посилання на функцію між рендерами, доки її залежності не
+              зміняться.
+            </p>
+            <br />
+            <p class="hooks__description">
+              У JavaScript під час створення функції утворюється нове посилання
+              на неї. Тому під час кожного рендеру компонента функція, оголошена
+              всередині нього, створюється знову. Це може бути важливо, якщо
+              функція передається дочірньому компоненту як prop.
+            </p>
+            <br />
+            <p><b>Синтаксис:</b></p>
+            <div class="hooks__code-box fig-nectar">
+              <pre><code>const cachedFunction = useCallback(() =&gt; {
+  // Дії функції
+}, [dependencies]);</code></pre>
+            </div>
+            <br />
+            <p><b>Параметри:</b></p>
+            <br />
+            <ul class="hooks__list m-list">
+              <li>
+                <code>() =&gt; {}</code> — функція, яку потрібно зберегти.
+              </li>
+              <li>
+                <code>[dependencies]</code> — масив залежностей, від яких
+                залежить функція.
+              </li>
+              <li>
+                <code>cachedFunction</code> — збережене посилання на функцію.
+              </li>
+            </ul>
+            <br />
+            <p><b>Приклад використання:</b></p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useState, useCallback } from 'react';
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  const increment = useCallback(() =&gt; {
+    setCount(prevCount =&gt; prevCount + 1);
+  }, []);
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Лічильник: {count}&lt;/h2&gt;
+
+      &lt;button onClick={increment}&gt;
+        Збільшити
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default Counter;</code></pre>
+            </div>
+            <br />
+            <p><b>Що відбувається?</b></p>
+            <ul class="hooks__list m-list">
+              <li>
+                <code>useCallback</code> зберігає посилання на функцію
+                <code>increment</code>.
+              </li>
+              <li>
+                Порожній масив <code>[]</code> означає, що залежності не
+                змінюються.
+              </li>
+              <li>
+                <code>setCount(prevCount =&gt; prevCount + 1)</code>
+                використовує попереднє значення стану, тому функція не залежить
+                від поточного значення <code>count</code>.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              Важливо: <code>useCallback</code> зберігає саме посилання на
+              функцію, а не результат її виконання. Щоб отримати результат
+              роботи функції, її потрібно викликати.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              3. React.memo (Мемоізація компонентів)
+            </h3>
+            <br />
+            <p class="hooks__description">
+              <span>React.memo</span> — це функція React, яка дозволяє
+              пропускати повторний рендер компонента, якщо його props не
+              змінилися.
+            </p>
+            <br />
+            <p class="hooks__description">
+              За замовчуванням дочірній компонент може повторно рендеритися,
+              коли рендериться його батьківський компонент.
+              <code>React.memo</code> допомагає уникнути такого повторного
+              рендеру, якщо props залишилися однаковими.
+            </p>
+            <br />
+            <p><b>Синтаксис:</b></p>
+            <div class="hooks__code-box fig-nectar">
+              <pre><code>const MemoizedComponent = React.memo(Component);</code></pre>
+            </div>
+            <br />
+            <p class="hooks__description">
+              Компонент обгортається в <code>React.memo</code>. Після цього
+              React порівнює попередні та нові props. За замовчуванням
+              порівнюються їхні значення за допомогою поверхневого порівняння
+              (shallow comparison).
+            </p>
+            <br />
+            <p><b>Приклад використання:</b></p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { memo, useState } from 'react';
+
+const User = memo(function User({ name }) {
+  console.log('Компонент User рендериться');
+
+  return &lt;h2&gt;Користувач: {name}&lt;/h2&gt;;
+});
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;div&gt;
+      &lt;User name="Anna" /&gt;
+
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+        Лічильник: {count}
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+            </div>
+            <br />
+            <p><b>Що відбувається?</b></p>
+            <ul class="hooks__list m-list">
+              <li>
+                <code>App</code> — батьківський компонент, який має власний стан
+                <code>count</code>.
+              </li>
+              <li>
+                <code>User</code> — дочірній компонент, обгорнутий у
+                <code>memo</code>.
+              </li>
+              <li>
+                Під час натискання кнопки змінюється <code>count</code>, тому
+                <code>App</code> рендериться знову.
+              </li>
+              <li>
+                Оскільки prop <code>name</code> не змінився, React може
+                пропустити повторний рендер компонента <code>User</code>.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              Важливо: <code>React.memo</code> не забороняє компоненту
+              рендеритися. Якщо змінюються його власний state або значення
+              Context, які він використовує, компонент може рендеритися знову.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Також <code>React.memo</code> не гарантує, що компонент ніколи не
+              буде повторно рендеритися. Це інструмент оптимізації, а не спосіб
+              керування логікою компонента.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              4. useMemo, useCallback та React.memo: у чому різниця?
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Ці три інструменти пов'язані з оптимізацією, але виконують різні
+              завдання.
+            </p>
+            <br />
+            <table class="hooks__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>Інструмент</th>
+                  <th>Що зберігає або оптимізує?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>useMemo</code></td>
+                  <td>Результат обчислення.</td>
+                </tr>
+                <tr>
+                  <td><code>useCallback</code></td>
+                  <td>Посилання на функцію.</td>
+                </tr>
+                <tr>
+                  <td><code>React.memo</code></td>
+                  <td>Повторний рендер компонента за незмінних props.</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p><b>Простий спосіб запам'ятати:</b></p>
+            <ul class="hooks__list m-list">
+              <li><code>useMemo</code> — зберегти результат.</li>
+              <li><code>useCallback</code> — зберегти функцію.</li>
+              <li><code>React.memo</code> — оптимізувати рендер компонента.</li>
+            </ul>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              5. useLayoutEffect (Ефект перед відображенням браузером)
+            </h3>
+            <br />
+            <p class="hooks__description">
+              <span>useLayoutEffect</span> — це React Hook, який виконує код
+              після оновлення DOM, але до того, як браузер відобразить зміни на
+              екрані.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Він схожий на <code>useEffect</code>, але має важливу відмінність:
+              <code>useLayoutEffect</code> виконується до відображення змін
+              браузером. Це дозволяє виміряти розміри або положення елементів і
+              за потреби одразу скоригувати інтерфейс, щоб користувач не побачив
+              проміжний стан.
+            </p>
+            <br />
+            <p><b>Синтаксис:</b></p>
+            <div class="hooks__code-box fig-nectar">
+              <pre><code>useLayoutEffect(() =&gt; {
+  // Код, який виконується до відображення браузером
+
+  return () =&gt; {
+    // Очищення
+  };
+}, [dependencies]);</code></pre>
+            </div>
+            <br />
+            <p><b>Приклад використання:</b></p>
+            <br />
+            <p class="hooks__description">
+              Наприклад, потрібно отримати висоту елемента після його появи в
+              DOM.
+            </p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useLayoutEffect, useRef, useState } from 'react';
+
+function Box() {
+  const boxRef = useRef(null);
+  const [height, setHeight] = useState(0);
+
+  useLayoutEffect(() =&gt; {
+    const boxHeight = boxRef.current.getBoundingClientRect().height;
+
+    setHeight(boxHeight);
+  }, []);
+
+  return (
+    &lt;div&gt;
+      &lt;div ref={boxRef}&gt;
+        Вимірюваний елемент
+      &lt;/div&gt;
+
+      &lt;p&gt;Висота: {height}px&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default Box;</code></pre>
+            </div>
+            <br />
+            <p><b>Що відбувається?</b></p>
+            <ul class="hooks__list m-list">
+              <li><code>useRef</code> створює посилання на DOM-елемент.</li>
+              <li>
+                <code>ref={boxRef}</code> прив'язує посилання до потрібного
+                елемента.
+              </li>
+              <li>
+                <code>getBoundingClientRect()</code> дозволяє отримати розміри
+                та положення елемента.
+              </li>
+              <li>
+                <code>useLayoutEffect</code> вимірює висоту до того, як браузер
+                відобразить зміни на екрані.
+              </li>
+              <li>
+                <code>setHeight</code> зберігає отримане значення у стані.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              Важливо: <code>useLayoutEffect</code> може затримувати
+              відображення сторінки, оскільки браузер чекає завершення його
+              роботи. Тому його використовують переважно тоді, коли потрібно
+              синхронно виміряти або змінити DOM перед відображенням.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              6. useEffect та useLayoutEffect: у чому різниця?
+            </h3>
+            <br />
+            <p class="hooks__description">
+              Обидва Hooks дозволяють виконувати побічні ефекти після оновлення
+              DOM, але відрізняються моментом виконання.
+            </p>
+            <br />
+            <table class="hooks__table f-s-adaptation">
+              <thead>
+                <tr>
+                  <th>useEffect</th>
+                  <th>useLayoutEffect</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    Зазвичай виконується після відображення змін браузером.
+                  </td>
+                  <td>Виконується до відображення змін браузером.</td>
+                </tr>
+                <tr>
+                  <td>Не блокує відображення інтерфейсу.</td>
+                  <td>Блокує відображення до завершення роботи.</td>
+                </tr>
+                <tr>
+                  <td>Підходить для більшості побічних ефектів.</td>
+                  <td>Підходить для вимірювання та синхронної зміни DOM.</td>
+                </tr>
+              </tbody>
+            </table>
+            <br />
+            <p class="hooks__description">
+              У більшості випадків достатньо звичайного <code>useEffect</code>.
+              Використовувати <code>useLayoutEffect</code> варто лише тоді, коли
+              важливо виконати дії до того, як користувач побачить оновлений
+              інтерфейс.
+            </p>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">
+              7. useId (Створення унікальних ID)
+            </h3>
+            <br />
+            <p class="hooks__description">
+              <span>useId</span> — це React Hook, який генерує унікальний
+              ідентифікатор, який можна використовувати для зв'язування
+              HTML-елементів, наприклад поля введення та його підпису.
+            </p>
+            <br />
+            <p class="hooks__description">
+              Він особливо корисний для форм, де кожне поле повинно мати власний
+              ID, щоб елементи правильно взаємодіяли між собою та були
+              доступними для допоміжних технологій.
+            </p>
+            <br />
+            <p><b>Синтаксис:</b></p>
+            <div class="hooks__code-box fig-nectar">
+              <pre><code>const id = useId();</code></pre>
+            </div>
+            <br />
+            <p><b>Приклад використання:</b></p>
+            <br />
+            <div
+              class="hooks__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useId } from 'react';
+
+function EmailForm() {
+  const emailId = useId();
+
+  return (
+    &lt;div&gt;
+      &lt;label htmlFor={emailId}&gt;
+        Електронна пошта:
+      &lt;/label&gt;
+
+      &lt;input
+        id={emailId}
+        type="email"
+        placeholder="Введіть email"
+      /&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default EmailForm;</code></pre>
+            </div>
+            <br />
+            <p><b>Що відбувається?</b></p>
+            <ul class="hooks__list m-list">
+              <li>
+                <code>useId()</code> створює унікальний ID для цього місця в
+                компоненті.
+              </li>
+              <li><code>id={emailId}</code> призначає його полю введення.</li>
+              <li>
+                <code>htmlFor={emailId}</code> зв'язує підпис із відповідним
+                полем.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              Завдяки цьому натискання на підпис переводить фокус на відповідне
+              поле введення. Також програми читання з екрана можуть правильно
+              визначати, до якого поля належить підпис.
+            </p>
+            <br />
+            <p><b>Важливі особливості useId:</b></p>
+            <br />
+            <ul class="hooks__list m-list">
+              <li>ID залишається стабільним між рендерами компонента.</li>
+              <li>
+                Унікальність забезпечується для компонентів у межах одного
+                React-застосунку.
+              </li>
+              <li>
+                Можна використовувати для зв'язування <code>label</code>,
+                <code>input</code>, <code>aria-describedby</code> та інших
+                атрибутів доступності.
+              </li>
+              <li>
+                <code>useId</code> не призначений для створення ключів
+                <code>key</code> під час відображення списків. Для цього
+                використовують стабільні ID самих елементів даних.
+              </li>
+            </ul>
+            <br />
+            <h3 class="hooks__subtitle velvet-dusk">8. Основні моменти</h3>
+            <br />
+            <ul class="hooks__list m-list">
+              <li>
+                <code>useMemo</code> — зберігає результат обчислення, щоб не
+                виконувати його повторно без потреби.
+              </li>
+              <li>
+                <code>useCallback</code> — зберігає посилання на функцію між
+                рендерами.
+              </li>
+              <li>
+                <code>React.memo</code> — допомагає пропускати повторний рендер
+                компонента, якщо його props не змінилися.
+              </li>
+              <li>
+                <code>useLayoutEffect</code> — виконується до відображення змін
+                браузером і підходить для вимірювання DOM.
+              </li>
+              <li>
+                <code>useId</code> — створює стабільні унікальні ID для
+                зв'язування HTML-елементів.
+              </li>
+            </ul>
+            <br />
+            <p class="hooks__description">
+              Не потрібно використовувати всі ці інструменти в кожному
+              компоненті. Вони потрібні тоді, коли вирішують конкретну задачу:
+              допомагають оптимізувати обчислення, зменшити непотрібні рендери,
+              правильно працювати з DOM або покращити доступність інтерфейсу.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

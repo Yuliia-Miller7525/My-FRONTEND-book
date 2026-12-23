@@ -1,0 +1,1758 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Router</title>
+    <link rel="stylesheet" href="../../fonts/stylesheet.css" />
+    <link rel="stylesheet" href="../../styles/styles.css" />
+    <link rel="stylesheet" href="../../styles/media.css" />
+  </head>
+  <body>
+    <header class="header background-accent center-txt basic-padding">
+      <div class="container">
+        <div class="header__div flex column gap">
+          <h1 class="header__title">React Router</h1>
+          <p class="header__description peach-veil fs15">
+            a library that allows navigation between different pages in a React
+            application without reloading the browser
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="background basic-padding">
+      <section class="router">
+        <div class="container router__container">
+          <div class="router__div border-bottom p15">
+            <h2 class="router__title m-b15 title-adaptation">
+              Вступ до React Router
+            </h2>
+            <p class="router__description">
+              <span>React Router</span> — це бібліотека для React, яка дозволяє
+              переходити між різними сторінками застосунку без повного
+              перезавантаження браузера.
+            </p>
+            <br />
+            <p class="router__description">
+              Простіше кажучи, React Router допомагає створювати навігацію:
+              користувач натискає на посилання, і замість того, щоб
+              завантажувати нову сторінку з нуля, React показує потрібний вміст.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Що таке маршрутизація (Routing)?
+            </h3>
+            <br />
+            <p class="router__description">
+              <span>Routing (Маршрутизація)</span> — це процес визначення того,
+              який компонент або сторінку потрібно показати користувачеві
+              залежно від адреси в браузері (URL).
+            </p>
+            <br />
+            <p class="router__description">
+              Наприклад, уявімо інтернет-магазин, який має декілька сторінок:
+            </p>
+            <ul class="router__list m-list">
+              <li><code>/</code> — головна сторінка;</li>
+              <li><code>/products</code> — список товарів;</li>
+              <li><code>/about</code> — інформація про магазин;</li>
+              <li><code>/contacts</code> — контактна інформація.</li>
+            </ul>
+            <br />
+            <p class="router__description">
+              Коли користувач відкриває певну адресу, React Router визначає,
+              який компонент потрібно відобразити.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Навіщо потрібен React Router?
+            </h3>
+            <br />
+            <p class="router__description">
+              React дозволяє створювати інтерфейси з компонентів, але сам по
+              собі не має вбудованої системи маршрутизації для переходів між
+              сторінками. React Router вирішує це завдання.
+            </p>
+            <br />
+            <p class="router__description">Він допомагає:</p>
+            <ul class="router__list m-list">
+              <li>створювати декілька сторінок в одному React-застосунку;</li>
+              <li>
+                переходити між сторінками без повного перезавантаження браузера;
+              </li>
+              <li>відображати різні компоненти залежно від URL;</li>
+              <li>передавати параметри через адресу сторінки;</li>
+              <li>створювати вкладені маршрути та захищені сторінки.</li>
+            </ul>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Як працює React Router?
+            </h3>
+            <br />
+            <p class="router__description">Принцип роботи досить простий:</p>
+            <ol class="router__list m-list">
+              <li>Користувач відкриває сторінку або натискає на посилання.</li>
+              <li>Змінюється адреса в браузері (URL).</li>
+              <li>
+                React Router перевіряє, якому маршруту відповідає ця адреса.
+              </li>
+              <li>React відображає відповідний компонент.</li>
+            </ol>
+            <br />
+            <p class="router__description">
+              Наприклад, якщо користувач переходить за адресою
+              <code>/products</code>, React Router знаходить відповідний маршрут
+              і показує компонент зі списком товарів.
+            </p>
+            <br />
+            <p class="router__description">
+              <span>Важливо:</span> React Router не створює окремі HTML-файли
+              для кожної сторінки. Він допомагає відображати потрібні компоненти
+              залежно від поточного маршруту.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">SPA та маршрутизація</h3>
+            <br />
+            <p class="router__description">
+              <span>SPA (Single Page Application)</span> — це односторінковий
+              вебзастосунок, у якому основна HTML-сторінка завантажується один
+              раз, а її вміст змінюється без повного перезавантаження браузера.
+            </p>
+            <br />
+            <p class="router__description">
+              React Router допомагає організувати навігацію в такому застосунку,
+              створюючи відчуття роботи зі звичайним багатосторінковим сайтом.
+            </p>
+            <br />
+            <p class="router__description">
+              <span>Наприклад:</span> коли ми переходимо з головної сторінки
+              інтернет-магазину до списку товарів, браузер не завантажує весь
+              сайт заново — змінюється лише потрібна частина інтерфейсу.
+            </p>
+          </div>
+
+          <div class="router__div border-bottom p15">
+            <h2 class="router__title m-b15 title-adaptation">
+              Встановлення та налаштування React Router
+            </h2>
+            <p class="router__description">
+              <span>React Router</span> — це зовнішня бібліотека, тому перед
+              використанням її потрібно встановити в React-проєкт за допомогою
+              npm.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Встановлення React Router
+            </h3>
+            <br />
+            <p class="router__description">
+              Щоб встановити React Router, відкриваємо термінал у папці проєкту
+              та виконуємо команду:
+            </p>
+            <br />
+            <div class="router__code-box fig-nectar">
+              <pre><code>npm install react-router</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              Після встановлення бібліотека з'явиться серед залежностей проєкту
+              у файлі <code>package.json</code>.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Підключення React Router
+            </h3>
+            <br />
+            <p class="router__description">
+              Після встановлення потрібно імпортувати необхідні інструменти з
+              бібліотеки <code>react-router</code> у файлі, де ми налаштовуємо
+              маршрутизацію.
+            </p>
+            <br />
+            <p class="router__description">
+              Для початку нам знадобляться три основні компоненти:
+            </p>
+            <ul class="router__list m-list">
+              <li>
+                <code>BrowserRouter</code> — стежить за адресою браузера та
+                дозволяє використовувати маршрутизацію.
+              </li>
+              <li><code>Routes</code> — містить усі маршрути застосунку.</li>
+              <li>
+                <code>Route</code> — описує окремий маршрут та компонент, який
+                потрібно показати за відповідною адресою.
+              </li>
+            </ul>
+            <br />
+            <p class="router__description">
+              Розглянемо простий приклад підключення:
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>import { BrowserRouter, Routes, Route } from "react-router";
+
+function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/" element={&lt;h1&gt;Головна сторінка&lt;/h1&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}
+
+export default App;</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              <span>Що відбувається в цьому прикладі:</span>
+            </p>
+            <ol class="router__list m-list">
+              <li>
+                Імпортуємо <code>BrowserRouter</code>, <code>Routes</code> та
+                <code>Route</code> з бібліотеки.
+              </li>
+              <li>
+                Обгортаємо застосунок у <code>BrowserRouter</code>, щоб
+                увімкнути маршрутизацію.
+              </li>
+              <li>Усередині <code>Routes</code> описуємо всі маршрути.</li>
+              <li>
+                За допомогою <code>Route</code> створюємо маршрут для головної
+                сторінки з адресою <code>/</code>.
+              </li>
+              <li>
+                Властивість <code>element</code> визначає, що потрібно показати
+                користувачеві за цією адресою.
+              </li>
+            </ol>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Де розміщувати BrowserRouter?
+            </h3>
+            <br />
+            <p class="router__description">
+              Зазвичай <code>BrowserRouter</code> розміщують у файлі
+              <code>main.jsx</code>, обгортаючи ним головний компонент
+              застосунку <code>App</code>.
+            </p>
+            <br />
+            <p class="router__description">
+              У такому випадку всі компоненти всередині <code>App</code>
+              зможуть використовувати можливості React Router.
+            </p>
+            <br />
+            <p class="router__description">
+              Приклад налаштування у файлі <code>main.jsx</code>:
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router";
+import App from "./App.jsx";
+
+createRoot(document.getElementById("root")).render(
+  &lt;StrictMode&gt;
+    &lt;BrowserRouter&gt;
+      &lt;App /&gt;
+    &lt;/BrowserRouter&gt;
+  &lt;/StrictMode&gt;
+);</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              Тепер у файлі <code>App.jsx</code> можна використовувати
+              <code>Routes</code> та <code>Route</code> для створення маршрутів.
+              Повторно обгортати <code>App</code> у <code>BrowserRouter</code>
+              не потрібно.
+            </p>
+            <br />
+            <p class="router__description">
+              <span>Важливо:</span> У сучасному React Router (версія 7) основні
+              компоненти можна імпортувати з пакета <code>react-router</code>. У
+              старих прикладах для вебзастосунків часто використовується пакет
+              <code>react-router-dom</code>. Не потрібно змішувати ці два
+              варіанти імпорту в одному налаштуванні.
+            </p>
+          </div>
+
+          <div class="router__div border-bottom p15">
+            <h2 class="router__title m-b15 title-adaptation">
+              Основи маршрутизації (Routing)
+            </h2>
+            <p class="router__description">
+              <span>Route (Маршрут)</span> — це правило, яке пов'язує певну
+              адресу в браузері (URL) з React-компонентом, який потрібно
+              відобразити.
+            </p>
+            <br />
+            <p class="router__description">
+              Наприклад, якщо користувач відкриває адресу <code>/about</code>,
+              React Router знаходить маршрут із такою адресою та показує
+              відповідний компонент.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Основні елементи маршрутизації
+            </h3>
+            <br />
+            <p class="router__description">
+              Для створення маршрутів використовуються такі компоненти:
+            </p>
+            <br />
+            <p class="router__description">
+              <span>BrowserRouter</span> — компонент, який стежить за змінами
+              адреси браузера та забезпечує роботу маршрутизації.
+            </p>
+            <br />
+            <p class="router__description">
+              <span>Routes</span> — компонент, усередині якого розміщуються всі
+              маршрути застосунку. Він знаходить відповідний маршрут і
+              відображає його вміст.
+            </p>
+            <br />
+            <p class="router__description">
+              <span>Route</span> — компонент, який описує окремий маршрут: його
+              адресу та компонент, який потрібно показати.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Основні властивості Route
+            </h3>
+            <br />
+            <p class="router__description">
+              Компонент <code>Route</code> має дві важливі властивості:
+            </p>
+            <ul class="router__list m-list">
+              <li>
+                <code>path</code> — визначає адресу маршруту, за якою потрібно
+                показати компонент.
+              </li>
+              <li>
+                <code>element</code> — визначає React-елемент, який потрібно
+                відобразити за цією адресою.
+              </li>
+            </ul>
+            <br />
+            <p class="router__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="router__code-box fig-nectar f-s-adaptation">
+              <pre><code>&lt;Routes&gt;
+  &lt;Route path="адреса" element={&lt;Компонент /&gt;} /&gt;
+&lt;/Routes&gt;</code></pre>
+            </div>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Створення декількох маршрутів
+            </h3>
+            <br />
+            <p class="router__description">
+              Зазвичай застосунок має декілька сторінок. Для кожної з них
+              створюється окремий маршрут за допомогою <code>Route</code>.
+            </p>
+            <br />
+            <p class="router__description">
+              Спочатку створимо три прості компоненти для різних сторінок:
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>function Home() {
+  return &lt;h1&gt;Головна сторінка&lt;/h1&gt;;
+}
+
+function About() {
+  return &lt;h1&gt;Про нас&lt;/h1&gt;;
+}
+
+function Contacts() {
+  return &lt;h1&gt;Контакти&lt;/h1&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              Тепер створимо маршрути для цих компонентів:
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { Routes, Route } from "react-router";
+
+function App() {
+  return (
+    &lt;Routes&gt;
+      &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+      &lt;Route path="/about" element={&lt;About /&gt;} /&gt;
+      &lt;Route path="/contacts" element={&lt;Contacts /&gt;} /&gt;
+    &lt;/Routes&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ul class="router__list m-list">
+              <li>
+                Якщо користувач відкриває <code>/</code>, відображається
+                компонент <code>Home</code>.
+              </li>
+              <li>
+                Якщо користувач відкриває <code>/about</code>, відображається
+                компонент <code>About</code>.
+              </li>
+              <li>
+                Якщо користувач відкриває <code>/contacts</code>, відображається
+                компонент <code>Contacts</code>.
+              </li>
+            </ul>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Як працює пошук відповідного маршруту?
+            </h3>
+            <br />
+            <p class="router__description">
+              Коли користувач відкриває певну адресу, компонент
+              <code>Routes</code> перевіряє доступні маршрути та шукає
+              відповідний.
+            </p>
+            <br />
+            <p class="router__description">
+              Якщо знайдено відповідний маршрут, React Router відображає його
+              компонент. Якщо відповідного маршруту немає, жоден із цих
+              маршрутів не відобразиться.
+            </p>
+            <br />
+            <p class="router__description">
+              <span>Важливо:</span> Усередині <code>Routes</code> React Router
+              зазвичай відображає лише один найбільш відповідний маршрут, а не
+              всі маршрути одночасно.
+            </p>
+            <br />
+            <p class="router__description">
+              Також важливо пам'ятати, що <code>BrowserRouter</code> повинен
+              бути налаштований вище за <code>Routes</code> у дереві
+              компонентів. Саме він забезпечує роботу маршрутизації.
+            </p>
+          </div>
+
+          <div class="router__div border-bottom p15">
+            <h2 class="router__title m-b15 title-adaptation">
+              Навігація між сторінками (Link та NavLink)
+            </h2>
+            <p class="router__description">
+              <span>Navigation (Навігація)</span> — це перехід користувача між
+              різними сторінками або розділами React-застосунку.
+            </p>
+            <br />
+            <p class="router__description">
+              Для створення навігації React Router має два основні компоненти:
+              <code>Link</code> та <code>NavLink</code>. Вони дозволяють
+              переходити між сторінками без повного перезавантаження браузера.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">Компонент Link</h3>
+            <br />
+            <p class="router__description">
+              <span>Link</span> — це компонент, який створює посилання для
+              переходу на іншу сторінку React-застосунку.
+            </p>
+            <br />
+            <p class="router__description">
+              Він схожий на звичайний HTML-тег <code>&lt;a&gt;</code>, але
+              замість повного перезавантаження сторінки виконує перехід за
+              допомогою React Router.
+            </p>
+            <br />
+            <p class="router__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="router__code-box fig-nectar">
+              <pre><code>&lt;Link to="/адреса"&gt;Текст посилання&lt;/Link&gt;</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              <span>Приклад:</span> створимо посилання для переходу між трьома
+              сторінками:
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { Link } from "react-router";
+
+function Navigation() {
+  return (
+    &lt;nav&gt;
+      &lt;Link to="/"&gt;Головна&lt;/Link&gt;
+      &lt;Link to="/about"&gt;Про нас&lt;/Link&gt;
+      &lt;Link to="/contacts"&gt;Контакти&lt;/Link&gt;
+    &lt;/nav&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ul class="router__list m-list">
+              <li>Користувач натискає на посилання «Головна».</li>
+              <li>React Router переходить за адресою <code>/</code>.</li>
+              <li>Відображається відповідний компонент сторінки.</li>
+            </ul>
+            <br />
+            <p class="router__description">
+              Аналогічно працюють інші посилання. Значення властивості
+              <code>to</code> визначає, куди саме потрібно перейти.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">Компонент NavLink</h3>
+            <br />
+            <p class="router__description">
+              <span>NavLink</span> — це компонент для створення навігаційних
+              посилань, який додатково дозволяє визначити, чи є посилання
+              активним у поточний момент.
+            </p>
+            <br />
+            <p class="router__description">
+              Наприклад, якщо користувач перебуває на сторінці «Про нас»,
+              відповідне посилання в меню можна виділити іншим кольором або
+              зробити жирним.
+            </p>
+            <br />
+            <p class="router__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="router__code-box fig-nectar f-s-adaptation">
+              <pre><code>&lt;NavLink to="/адреса"&gt;Текст посилання&lt;/NavLink&gt;</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              <span>Приклад:</span> створимо меню, у якому активне посилання
+              буде виділятися за допомогою CSS-класу:
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>import { NavLink } from "react-router";
+
+function Navigation() {
+  return (
+    &lt;nav&gt;
+      &lt;NavLink to="/" className={({ isActive }) =>
+        isActive ? "active" : ""
+      }&gt;
+        Головна
+      &lt;/NavLink&gt;
+
+      &lt;NavLink to="/about" className={({ isActive }) =>
+        isActive ? "active" : ""
+      }&gt;
+        Про нас
+      &lt;/NavLink&gt;
+
+      &lt;NavLink to="/contacts" className={({ isActive }) =>
+        isActive ? "active" : ""
+      }&gt;
+        Контакти
+      &lt;/NavLink&gt;
+    &lt;/nav&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              <span>Що тут відбувається:</span>
+            </p>
+            <ol class="router__list m-list">
+              <li>
+                <code>NavLink</code> створює посилання на потрібну сторінку.
+              </li>
+              <li>
+                <code>isActive</code> перевіряє, чи відповідає посилання
+                поточному маршруту.
+              </li>
+              <li>
+                Якщо <code>isActive</code> дорівнює <code>true</code>, посиланню
+                додається клас <code>active</code>.
+              </li>
+              <li>
+                Якщо посилання неактивне, йому передається порожній рядок.
+              </li>
+            </ol>
+            <br />
+            <p class="router__description">
+              Тепер у CSS можна описати вигляд активного посилання:
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>.active {
+  color: blue;
+  font-weight: bold;
+}</code></pre>
+            </div>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Link vs NavLink — у чому різниця?
+            </h3>
+            <br />
+            <p class="router__description">
+              Обидва компоненти використовуються для переходу між сторінками,
+              але мають різні можливості.
+            </p>
+            <br />
+            <ul class="router__list m-list">
+              <li>
+                <code>Link</code> — звичайне посилання для переходу на іншу
+                сторінку.
+              </li>
+              <li>
+                <code>NavLink</code> — посилання, яке додатково визначає
+                активний маршрут і дозволяє виділяти поточну сторінку.
+              </li>
+            </ul>
+            <br />
+            <p class="router__description">
+              <span>Важливо:</span> Якщо потрібно створити звичайне посилання,
+              використовуємо <code>Link</code>. Якщо створюємо меню навігації та
+              хочемо виділяти активну сторінку, краще використовувати
+              <code>NavLink</code>.
+            </p>
+          </div>
+
+          <div class="router__div border-bottom p15">
+            <h2 class="router__title m-b15 title-adaptation">
+              useNavigate (Програмна навігація)
+            </h2>
+            <p class="router__description">
+              <span>Програмна навігація (Programmatic Navigation)</span> — це
+              перехід між сторінками за допомогою JavaScript-коду, без
+              використання звичайних посилань.
+            </p>
+            <br />
+            <p class="router__description">
+              Для цього React Router має спеціальний хук
+              <code>useNavigate()</code>.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">Що таке useNavigate()?</h3>
+            <br />
+            <p class="router__description">
+              <span>useNavigate()</span> — це хук React Router, який дозволяє
+              програмно переходити на інші сторінки, повертатися назад або
+              переходити вперед в історії браузера.
+            </p>
+            <br />
+            <p class="router__description">
+              Простіше кажучи, ми можемо наказати застосунку перейти на потрібну
+              сторінку після виконання певної дії.
+            </p>
+            <br />
+            <p class="router__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="router__code-box fig-nectar">
+              <pre><code>import { useNavigate } from "react-router";
+
+const navigate = useNavigate();
+
+navigate("/адреса");</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              <span>Як це працює:</span>
+            </p>
+            <ol class="router__list m-list">
+              <li>Імпортуємо хук <code>useNavigate</code>.</li>
+              <li>Викликаємо його всередині React-компонента.</li>
+              <li>Отримуємо функцію <code>navigate</code>.</li>
+              <li>Викликаємо її та передаємо адресу потрібної сторінки.</li>
+            </ol>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Перехід на іншу сторінку
+            </h3>
+            <br />
+            <p class="router__description">
+              Найчастіше <code>useNavigate()</code> використовують разом із
+              кнопками або після виконання певної дії.
+            </p>
+            <br />
+            <p class="router__description">
+              <span>Приклад:</span> після натискання кнопки користувач
+              переходить на сторінку з контактами.
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useNavigate } from "react-router";
+
+function Home() {
+  const navigate = useNavigate();
+
+  function goToContacts() {
+    navigate("/contacts");
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Головна сторінка&lt;/h1&gt;
+      &lt;button onClick={goToContacts}&gt;
+        Перейти до контактів
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ol class="router__list m-list">
+              <li>Створюється функція <code>navigate</code>.</li>
+              <li>
+                Функція <code>goToContacts()</code> викликає
+                <code>navigate()</code>.
+              </li>
+              <li>Користувач натискає кнопку.</li>
+              <li>Застосунок переходить на сторінку <code>/contacts</code>.</li>
+            </ol>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Повернення назад і перехід вперед
+            </h3>
+            <br />
+            <p class="router__description">
+              За допомогою <code>navigate()</code> можна не тільки переходити на
+              конкретну адресу, а й переміщатися історією браузера.
+            </p>
+            <br />
+            <p class="router__description">
+              Для цього використовуються спеціальні числові значення:
+            </p>
+            <ul class="router__list m-list">
+              <li>
+                <code>navigate(-1)</code> — повернутися на попередню сторінку;
+              </li>
+              <li><code>navigate(1)</code> — перейти на наступну сторінку.</li>
+            </ul>
+            <br />
+            <p class="router__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useNavigate } from "react-router";
+
+function About() {
+  const navigate = useNavigate();
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Про нас&lt;/h1&gt;
+
+      &lt;button onClick={() => navigate(-1)}&gt;
+        Назад
+      &lt;/button&gt;
+
+      &lt;button onClick={() => navigate(1)}&gt;
+        Вперед
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              Тут перша кнопка повертає користувача до попередньої сторінки, а
+              друга — до наступної, якщо така є в історії браузера.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Заміна поточного маршруту (replace)
+            </h3>
+            <br />
+            <p class="router__description">
+              Іноді потрібно перейти на іншу сторінку так, щоб поточна сторінка
+              не зберігалася в історії переходів браузера.
+            </p>
+            <br />
+            <p class="router__description">
+              Для цього використовується параметр <code>replace: true</code>.
+            </p>
+            <br />
+            <p class="router__description">
+              <span>Приклад:</span> після входу користувач переходить на головну
+              сторінку, а сторінка входу не залишається попереднім кроком в
+              історії браузера.
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil"
+            >
+              <pre><code>navigate("/", { replace: true });</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              <span>Важливо:</span> Хук <code>useNavigate()</code> можна
+              викликати тільки всередині React-компонента або іншого
+              користувацького хука, а не всередині звичайної функції поза
+              компонентом.
+            </p>
+            <br />
+            <p class="router__description">
+              Також програмна навігація має виконуватися після певної дії
+              користувача або події, а не безпосередньо під час звичайного
+              відображення компонента.
+            </p>
+          </div>
+
+          <div class="router__div border-bottom p15">
+            <h2 class="router__title m-b15 title-adaptation">
+              Динамічні маршрути та параметри (Dynamic Routes & useParams)
+            </h2>
+            <p class="router__description">
+              <span>Динамічний маршрут (Dynamic Route)</span> — це маршрут, у
+              якому частина адреси може змінюватися залежно від переданих даних.
+            </p>
+            <br />
+            <p class="router__description">
+              Наприклад, в інтернет-магазині кожен товар має власну сторінку.
+              Замість того щоб створювати окремий маршрут для кожного товару,
+              можна створити один динамічний маршрут.
+            </p>
+            <br />
+            <p class="router__description">
+              Наприклад, адреси сторінок товарів можуть виглядати так:
+            </p>
+            <ul class="router__list m-list">
+              <li><code>/products/1</code> — перший товар;</li>
+              <li><code>/products/2</code> — другий товар;</li>
+              <li><code>/products/3</code> — третій товар.</li>
+            </ul>
+            <br />
+            <p class="router__description">
+              Усі ці адреси можуть використовувати один і той самий компонент,
+              але показувати різну інформацію.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Створення динамічного маршруту
+            </h3>
+            <br />
+            <p class="router__description">
+              Щоб створити динамічний маршрут, використовують двокрапку
+              <code>:</code> перед назвою параметра.
+            </p>
+            <br />
+            <p class="router__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="router__code-box fig-nectar f-s-adaptation">
+              <pre><code>&lt;Route path="/products/:id" element={&lt;Product /&gt;} /&gt;</code></pre>
+            </div>
+            <br />
+            <p class="router__description">У цьому прикладі:</p>
+            <ul class="router__list m-list">
+              <li><code>/products</code> — постійна частина адреси;</li>
+              <li>
+                <code>:id</code> — динамічний параметр, який може змінюватися;
+              </li>
+              <li>
+                <code>Product</code> — компонент, який відображатиметься для
+                цього маршруту.
+              </li>
+            </ul>
+            <br />
+            <p class="router__description">
+              Наприклад, для адреси <code>/products/5</code> значення параметра
+              <code>id</code> буде дорівнювати <code>"5"</code>.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">Хук useParams()</h3>
+            <br />
+            <p class="router__description">
+              <span>useParams()</span> — це хук React Router, який дозволяє
+              отримати значення динамічних параметрів із поточної адреси
+              браузера.
+            </p>
+            <br />
+            <p class="router__description">
+              За допомогою нього компонент може дізнатися, який саме товар або
+              користувача потрібно показати.
+            </p>
+            <br />
+            <p class="router__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="router__code-box fig-nectar">
+              <pre><code>import { useParams } from "react-router";
+
+const { id } = useParams();</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              Тут <code>id</code> — це назва параметра, яку ми вказали в
+              маршруті за допомогою <code>:id</code>.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Приклад використання динамічного маршруту
+            </h3>
+            <br />
+            <p class="router__description">
+              Створимо маршрут для сторінки товару:
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { Routes, Route } from "react-router";
+
+function App() {
+  return (
+    &lt;Routes&gt;
+      &lt;Route path="/products/:id" element={&lt;Product /&gt;} /&gt;
+    &lt;/Routes&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              Тепер створимо компонент <code>Product</code>, який отримає
+              ідентифікатор товару з адреси:
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useParams } from "react-router";
+
+function Product() {
+  const { id } = useParams();
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Сторінка товару&lt;/h1&gt;
+      &lt;p&gt;ID товару: {id}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ol class="router__list m-list">
+              <li>Користувач відкриває адресу <code>/products/5</code>.</li>
+              <li>
+                React Router знаходить маршрут <code>/products/:id</code>.
+              </li>
+              <li>
+                Хук <code>useParams()</code> отримує значення параметра
+                <code>id</code>.
+              </li>
+              <li>
+                Значення <code>"5"</code> записується у змінну <code>id</code>.
+              </li>
+              <li>Компонент показує ідентифікатор товару на сторінці.</li>
+            </ol>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Кілька динамічних параметрів
+            </h3>
+            <br />
+            <p class="router__description">
+              В одному маршруті можна використовувати декілька динамічних
+              параметрів. Для кожного з них потрібно вказати двокрапку та власну
+              назву.
+            </p>
+            <br />
+            <p class="router__description">Наприклад:</p>
+            <br />
+            <div class="router__code-box fig-nectar">
+              <pre><code>&lt;Route
+  path="/users/:userId/posts/:postId"
+  element={&lt;Post /&gt;}
+/&gt;</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              Отримати ці параметри можна за допомогою одного виклику
+              <code>useParams()</code>:
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useParams } from "react-router";
+
+function Post() {
+  const { userId, postId } = useParams();
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;ID користувача: {userId}&lt;/p&gt;
+      &lt;p&gt;ID статті: {postId}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              Якщо користувач відкриє адресу
+              <code>/users/10/posts/25</code>, компонент отримає:
+            </p>
+            <ul class="router__list m-list">
+              <li><code>userId</code> — <code>"10"</code>;</li>
+              <li><code>postId</code> — <code>"25"</code>.</li>
+            </ul>
+            <br />
+            <p class="router__description">
+              <span>Важливо:</span> Значення параметрів, отримані через
+              <code>useParams()</code>, є рядками (string), навіть якщо в адресі
+              передані числа. Якщо потрібно виконувати математичні операції,
+              значення можна перетворити за допомогою <code>Number()</code>.
+            </p>
+          </div>
+
+          <div class="router__div border-bottom p15">
+            <h2 class="router__title m-b15 title-adaptation">
+              Вкладені маршрути (Nested Routes)
+            </h2>
+            <p class="router__description">
+              <span>Nested Routes (Вкладені маршрути)</span> — це маршрути,
+              розміщені всередині інших маршрутів. Вони дозволяють створювати
+              сторінки зі спільною структурою, у якій змінюється лише певна
+              частина вмісту.
+            </p>
+            <br />
+            <p class="router__description">
+              Наприклад, уявімо особистий кабінет користувача. У ньому є спільне
+              меню та декілька розділів:
+            </p>
+            <ul class="router__list m-list">
+              <li><code>/profile</code> — головна сторінка профілю;</li>
+              <li><code>/profile/orders</code> — замовлення користувача;</li>
+              <li><code>/profile/settings</code> — налаштування профілю.</li>
+            </ul>
+            <br />
+            <p class="router__description">
+              У всіх цих розділах меню залишається однаковим, а змінюється
+              тільки основний вміст сторінки. Саме для цього зручно
+              використовувати вкладені маршрути.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Створення вкладених маршрутів
+            </h3>
+            <br />
+            <p class="router__description">
+              Вкладені маршрути створюються за допомогою компонента
+              <code>Route</code>, який розміщується всередині іншого компонента
+              <code>Route</code>.
+            </p>
+            <br />
+            <p class="router__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="router__code-box fig-nectar f-s-adaptation">
+              <pre><code>&lt;Routes&gt;
+  &lt;Route path="/parent" element={&lt;Parent /&gt;}&gt;
+    &lt;Route path="child" element={&lt;Child /&gt;} /&gt;
+  &lt;/Route&gt;
+&lt;/Routes&gt;</code></pre>
+            </div>
+            <br />
+            <p class="router__description">У цьому прикладі:</p>
+            <ul class="router__list m-list">
+              <li><code>/parent</code> — батьківський маршрут;</li>
+              <li><code>child</code> — вкладений маршрут;</li>
+              <li>
+                повна адреса вкладеного маршруту — <code>/parent/child</code>.
+              </li>
+            </ul>
+            <br />
+            <p class="router__description">
+              <span>Важливо:</span> У вкладеному маршруті зазвичай вказують лише
+              його частину адреси, без повторення адреси батьківського маршруту.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">Компонент Outlet</h3>
+            <br />
+            <p class="router__description">
+              <span>Outlet</span> — це компонент React Router, який визначає
+              місце, де потрібно відобразити вміст активного вкладеного маршруту
+              всередині батьківського компонента.
+            </p>
+            <br />
+            <p class="router__description">
+              Простіше кажучи, <code>Outlet</code> — це спеціальне місце, у яке
+              React Router підставляє потрібну дочірню сторінку.
+            </p>
+            <br />
+            <p class="router__description">
+              Якщо в батьківському компоненті не розмістити
+              <code>Outlet</code>, вкладений маршрут не матиме місця, у якому
+              можна показати свій вміст.
+            </p>
+            <br />
+            <p class="router__description">
+              <span>Приклад:</span> створимо батьківський компонент профілю:
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { Outlet, Link } from "react-router";
+
+function Profile() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Особистий кабінет&lt;/h1&gt;
+
+      &lt;nav&gt;
+        &lt;Link to="/profile"&gt;Профіль&lt;/Link&gt;
+        &lt;Link to="/profile/orders"&gt;Замовлення&lt;/Link&gt;
+        &lt;Link to="/profile/settings"&gt;Налаштування&lt;/Link&gt;
+      &lt;/nav&gt;
+
+      &lt;Outlet /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              Тут заголовок і меню залишаються на сторінці, а
+              <code>Outlet</code> визначає місце для відображення вкладеного
+              компонента.
+            </p>
+            <br />
+            <p class="router__description">
+              Тепер створимо компоненти для окремих розділів:
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function Orders() {
+  return &lt;h2&gt;Мої замовлення&lt;/h2&gt;;
+}
+
+function Settings() {
+  return &lt;h2&gt;Налаштування профілю&lt;/h2&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              Залишилося об'єднати компоненти за допомогою вкладених маршрутів:
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { Routes, Route } from "react-router";
+
+function App() {
+  return (
+    &lt;Routes&gt;
+      &lt;Route path="/profile" element={&lt;Profile /&gt;}&gt;
+        &lt;Route path="orders" element={&lt;Orders /&gt;} /&gt;
+        &lt;Route path="settings" element={&lt;Settings /&gt;} /&gt;
+      &lt;/Route&gt;
+    &lt;/Routes&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              <span>Що відбувається:</span>
+            </p>
+            <ol class="router__list m-list">
+              <li>Користувач відкриває <code>/profile/orders</code>.</li>
+              <li>
+                React Router знаходить батьківський маршрут
+                <code>/profile</code>.
+              </li>
+              <li>
+                Усередині нього знаходить вкладений маршрут
+                <code>orders</code>.
+              </li>
+              <li>
+                Відображає компонент <code>Profile</code> зі спільним меню.
+              </li>
+              <li>
+                У місці розташування <code>Outlet</code> показує компонент
+                <code>Orders</code>.
+              </li>
+            </ol>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Index Route (Маршрут за замовчуванням)
+            </h3>
+            <br />
+            <p class="router__description">
+              <span>Index Route</span> — це вкладений маршрут без власного
+              значення <code>path</code>, який відображається тоді, коли
+              користувач відкриває адресу батьківського маршруту.
+            </p>
+            <br />
+            <p class="router__description">
+              Наприклад, якщо користувач відкриває <code>/profile</code>, можна
+              автоматично показати головний вміст профілю.
+            </p>
+            <br />
+            <p class="router__description">
+              Для цього використовується властивість <code>index</code>:
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil fs-small"
+            >
+              <pre><code>&lt;Routes&gt;
+  &lt;Route path="/profile" element={&lt;Profile /&gt;}&gt;
+    &lt;Route index element={&lt;h2&gt;Головна сторінка профілю&lt;/h2&gt;} /&gt;
+
+    &lt;Route path="orders" element={&lt;Orders /&gt;} /&gt;
+
+    &lt;Route path="settings" element={&lt;Settings /&gt;} /&gt;
+  &lt;/Route&gt;
+&lt;/Routes&gt;</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              Тепер при переході на <code>/profile</code> у
+              <code>Outlet</code> відображатиметься головна сторінка профілю. А
+              при переході на <code>/profile/orders</code> — список замовлень.
+            </p>
+            <br />
+            <p class="router__description">
+              <span>Важливо:</span> Батьківський компонент залишається спільним
+              для всіх вкладених маршрутів. Саме <code>Outlet</code> визначає,
+              де відображатиметься змінний вміст дочірніх сторінок.
+            </p>
+          </div>
+
+          <div class="router__div border-bottom p15">
+            <h2 class="router__title m-b15 title-adaptation">
+              Параметри пошукового рядка (Query Parameters & useSearchParams)
+            </h2>
+            <p class="router__description">
+              <span>Query Parameters (Параметри запиту)</span> — це додаткові
+              значення в URL, які передають інформацію про пошук, фільтри,
+              сортування та інші налаштування сторінки.
+            </p>
+            <br />
+            <p class="router__description">
+              Вони розміщуються в адресі після знака питання <code>?</code>, а
+              між собою розділяються символом <code>&amp;</code>.
+            </p>
+            <br />
+            <p class="router__description">
+              Наприклад, адреса сторінки може виглядати так:
+            </p>
+            <br />
+            <div class="router__code-box fig-nectar">
+              <pre><code>/products?category=phones&amp;sort=price</code></pre>
+            </div>
+            <br />
+            <p class="router__description">У цьому прикладі:</p>
+            <ul class="router__list m-list">
+              <li><code>?</code> — початок параметрів запиту;</li>
+              <li><code>category=phones</code> — категорія товарів;</li>
+              <li><code>&amp;</code> — розділяє параметри;</li>
+              <li><code>sort=price</code> — спосіб сортування товарів.</li>
+            </ul>
+            <br />
+            <p class="router__description">
+              <span>Важливо:</span> Query Parameters відрізняються від
+              динамічних параметрів маршруту. Наприклад, у
+              <code>/products/5</code> число <code>5</code> є частиною маршруту,
+              а в <code>/products?id=5</code> значення <code>5</code> є
+              параметром пошукового рядка.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">Хук useSearchParams()</h3>
+            <br />
+            <p class="router__description">
+              <span>useSearchParams()</span> — це хук React Router, який
+              дозволяє отримувати, змінювати та видаляти параметри пошукового
+              рядка URL.
+            </p>
+            <br />
+            <p class="router__description">Він повертає два значення:</p>
+            <ul class="router__list m-list">
+              <li>
+                <code>searchParams</code> — об'єкт для читання та роботи з
+                параметрами URL.
+              </li>
+              <li>
+                <code>setSearchParams</code> — функція для зміни параметрів
+                пошукового рядка.
+              </li>
+            </ul>
+            <br />
+            <p class="router__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="router__code-box fig-nectar f-s-adaptation">
+              <pre><code>import { useSearchParams } from "react-router";
+
+const [searchParams, setSearchParams] = useSearchParams();</code></pre>
+            </div>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Отримання параметрів URL
+            </h3>
+            <br />
+            <p class="router__description">
+              Щоб отримати значення певного параметра, використовують метод
+              <code>get()</code>.
+            </p>
+            <br />
+            <p class="router__description">
+              <span>Синтаксис:</span>
+            </p>
+            <br />
+            <div class="router__code-box fig-nectar">
+              <pre><code>searchParams.get("назва_параметра");</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              <span>Приклад:</span> отримаємо пошуковий запит з адреси браузера.
+            </p>
+            <br />
+
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useSearchParams } from "react-router";
+
+function Products() {
+  const [searchParams] = useSearchParams();
+
+  const category = searchParams.get("category");
+  const sort = searchParams.get("sort");
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Товари&lt;/h1&gt;
+      &lt;p&gt;Категорія: {category}&lt;/p&gt;
+      &lt;p&gt;Сортування: {sort}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              Якщо адреса браузера така:
+              <code>/products?category=phones&amp;sort=price</code>, отримаємо:
+            </p>
+            <ul class="router__list m-list">
+              <li><code>category</code> — <code>"phones"</code>;</li>
+              <li><code>sort</code> — <code>"price"</code>.</li>
+            </ul>
+            <br />
+            <p class="router__description">
+              Якщо параметр із такою назвою відсутній в URL, метод
+              <code>get()</code> поверне <code>null</code>.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Додавання та зміна параметрів
+            </h3>
+            <br />
+            <p class="router__description">
+              Щоб додати новий параметр або змінити його значення,
+              використовують функцію <code>setSearchParams()</code>.
+            </p>
+            <br />
+            <p class="router__description">
+              <span>Приклад:</span> змінимо категорію товарів:
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { useSearchParams } from "react-router";
+
+function Products() {
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  function changeCategory() {
+    setSearchParams({ category: "laptops" });
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Товари&lt;/h1&gt;
+
+      &lt;button onClick={changeCategory}&gt;
+        Показати ноутбуки
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              Після натискання кнопки адреса зміниться на
+              <code>?category=laptops</code>.
+            </p>
+            <br />
+            <p class="router__description">
+              <span>Важливо:</span> Якщо передати звичайний об'єкт у
+              <code>setSearchParams()</code>, старі параметри будуть замінені
+              новими. Щоб зберегти інші параметри та змінити лише один, потрібно
+              створити копію наявних параметрів.
+            </p>
+            <br />
+            <p class="router__description">
+              Наприклад, змінимо категорію, але залишимо параметр сортування:
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function changeCategory() {
+  const newParams = new URLSearchParams(searchParams);
+
+  newParams.set("category", "laptops");
+
+  setSearchParams(newParams);
+}</code></pre>
+            </div>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">Видалення параметрів</h3>
+            <br />
+            <p class="router__description">
+              Щоб видалити певний параметр із URL, використовують метод
+              <code>delete()</code>.
+            </p>
+            <br />
+            <p class="router__description">
+              <span>Приклад:</span>
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function clearCategory() {
+  const newParams = new URLSearchParams(searchParams);
+
+  newParams.delete("category");
+
+  setSearchParams(newParams);
+}</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              У цьому прикладі параметр <code>category</code> видаляється, а
+              інші параметри, наприклад <code>sort</code>, залишаються.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              Методи роботи з параметрами
+            </h3>
+            <br />
+            <p class="router__description">
+              Основні методи об'єкта <code>URLSearchParams</code>:
+            </p>
+            <ul class="router__list m-list">
+              <li><code>get("name")</code> — отримує значення параметра.</li>
+              <li>
+                <code>set("name", "value")</code> — додає або змінює параметр.
+              </li>
+              <li><code>delete("name")</code> — видаляє параметр.</li>
+              <li><code>has("name")</code> — перевіряє, чи існує параметр.</li>
+              <li>
+                <code>getAll("name")</code> — отримує всі значення параметра,
+                якщо він зустрічається декілька разів.
+              </li>
+            </ul>
+            <br />
+            <p class="router__description">
+              <span>Важливо:</span> Параметри пошукового рядка зберігаються в
+              URL. Тому користувач може скопіювати адресу, надіслати її іншій
+              людині або оновити сторінку, не втративши параметри запиту.
+            </p>
+          </div>
+
+          <div class="router__div border-bottom p15">
+            <h2 class="router__title m-b15 title-adaptation">
+              Сторінка 404 та обробка невідомих маршрутів
+            </h2>
+            <p class="router__description">
+              <span>Сторінка 404 (Not Found)</span> — це спеціальна сторінка,
+              яка повідомляє користувачу, що сторінку за вказаною адресою не
+              знайдено.
+            </p>
+            <br />
+            <p class="router__description">
+              Наприклад, якщо користувач введе в адресному рядку адресу
+              <b>/contacts</b>, але такого маршруту немає в застосунку, React
+              Router не зможе знайти відповідну сторінку.
+            </p>
+            <br />
+            <p class="router__description">
+              Щоб замість порожнього екрана або помилки показати зрозуміле
+              повідомлення, створюють окремий компонент <b>NotFound</b>.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              1. Створення компонента NotFound
+            </h3>
+            <br />
+            <p class="router__description">
+              Створимо звичайний React-компонент, який відображатиметься, якщо
+              користувач перейде за невідомою адресою.
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>function NotFound() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;404&lt;/h1&gt;
+      &lt;p&gt;Сторінку не знайдено.&lt;/p&gt;
+      &lt;Link to="/"&gt;Повернутися на головну&lt;/Link&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+            <br />
+            <p class="router__description">
+              Посилання <b>Link</b> дозволяє користувачу повернутися на головну
+              сторінку без перезавантаження застосунку.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">2. Маршрут path="*"</h3>
+            <br />
+            <p class="router__description">
+              <span>path="*"</span> — це спеціальний маршрут, який
+              використовується для обробки всіх адрес, що не збіглися з іншими
+              маршрутами.
+            </p>
+            <br />
+            <p class="router__description">
+              Його часто називають <b>wildcard route</b> (маршрут-шаблон або
+              маршрут для будь-якої адреси).
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;Routes&gt;
+  &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+  &lt;Route path="/about" element={&lt;About /&gt;} /&gt;
+
+  &lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;
+&lt;/Routes&gt;</code></pre>
+            </div>
+            <br />
+            <p class="router__description">У цьому прикладі:</p>
+            <ul class="router__list m-list">
+              <li>
+                Якщо адреса <b>/</b> — відображається компонент <b>Home</b>.
+              </li>
+              <li>
+                Якщо адреса <b>/about</b> — відображається компонент
+                <b>About</b>.
+              </li>
+              <li>
+                Якщо адреса не відповідає жодному з цих маршрутів —
+                відображається компонент <b>NotFound</b>.
+              </li>
+            </ul>
+            <br />
+            <p class="router__description">
+              Маршрут <b>path="*"</b> зазвичай записують наприкінці списку для
+              зручності читання. React Router сам визначає найбільш відповідний
+              маршрут, тому він не обов'язково має бути останнім.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">3. Важливо знати</h3>
+            <br />
+            <p class="router__description">
+              Сторінка NotFound у React Router відображає повідомлення про те,
+              що маршрут не знайдено в застосунку. Але це не обов'язково
+              означає, що сервер повернув справжній HTTP-статус <b>404</b>.
+            </p>
+            <br />
+            <p class="router__description">
+              У звичайному React SPA сервер може віддавати основний HTML-файл
+              застосунку, а вже React Router визначає, який компонент показати
+              для поточної адреси.
+            </p>
+          </div>
+
+          <div class="router__div p15">
+            <h2 class="router__title m-b15 title-adaptation">
+              Захищені маршрути (Protected Routes)
+            </h2>
+            <p class="router__description">
+              <span>Protected Routes</span> — це маршрути, доступ до яких
+              дозволений лише за певних умов, наприклад, якщо користувач
+              авторизований.
+            </p>
+            <br />
+            <p class="router__description">
+              Наприклад, головну сторінку можуть переглядати всі користувачі, а
+              особистий кабінет — лише ті, хто увійшов у свій обліковий запис.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              1. Як працюють захищені маршрути
+            </h3>
+            <br />
+            <p class="router__description">
+              Перед тим як показати сторінку, застосунок перевіряє, чи має
+              користувач право на доступ.
+            </p>
+            <br />
+            <ul class="router__list m-list">
+              <li>
+                Якщо користувач авторизований — йому дозволяється переглядати
+                сторінку.
+              </li>
+              <li>
+                Якщо користувач не авторизований — його перенаправляють на
+                сторінку входу (Login).
+              </li>
+            </ul>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              2. Створення компонента ProtectedRoute
+            </h3>
+            <br />
+            <p class="router__description">
+              Для перевірки доступу можна створити окремий компонент
+              <b>ProtectedRoute</b>.
+            </p>
+            <br />
+            <p class="router__description">
+              У прикладі використаємо змінну <b>isLoggedIn</b>, яка показує, чи
+              увійшов користувач у систему:
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>import { Navigate, Outlet } from "react-router";
+
+function ProtectedRoute() {
+  const isLoggedIn = true;
+
+  if (!isLoggedIn) {
+    return &lt;Navigate to="/login" replace /&gt;;
+  }
+
+  return &lt;Outlet /&gt;;
+}</code></pre>
+            </div>
+            <br />
+            <p class="router__description">Розглянемо основні частини:</p>
+            <br />
+            <ul class="router__list m-list">
+              <li>
+                <b>isLoggedIn</b> — умовна змінна, яка показує, чи авторизований
+                користувач. У реальному застосунку її значення отримують із
+                системи авторизації.
+              </li>
+              <li>
+                <b>Navigate</b> — компонент React Router, який перенаправляє
+                користувача на іншу адресу.
+              </li>
+              <li>
+                <b>replace</b> — замінює поточний запис в історії браузера, щоб
+                кнопка «Назад» не повертала користувача на захищену сторінку.
+              </li>
+              <li>
+                <b>Outlet</b> — місце, де відображається дочірній маршрут, якщо
+                доступ дозволений.
+              </li>
+            </ul>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">
+              3. Використання ProtectedRoute
+            </h3>
+            <br />
+            <p class="router__description">
+              Тепер можна використати створений компонент для захисту потрібних
+              маршрутів.
+            </p>
+            <br />
+            <div
+              class="router__code-box fig-nectar-bg border-radius p15 peach-veil f-s-adaptation"
+            >
+              <pre><code>&lt;Routes&gt;
+  &lt;Route path="/login" element={&lt;Login /&gt;} /&gt;
+
+  &lt;Route element={&lt;ProtectedRoute /&gt;}&gt;
+    &lt;Route path="/profile" element={&lt;Profile /&gt;} /&gt;
+    &lt;Route path="/settings" element={&lt;Settings /&gt;} /&gt;
+  &lt;/Route&gt;
+&lt;/Routes&gt;</code></pre>
+            </div>
+            <br />
+            <p class="router__description">У цьому прикладі:</p>
+            <ul class="router__list m-list">
+              <li>
+                <b>/login</b> — звичайний маршрут, доступний усім користувачам.
+              </li>
+              <li>
+                <b>/profile</b> — захищений маршрут для перегляду особистого
+                кабінету.
+              </li>
+              <li><b>/settings</b> — захищений маршрут для налаштувань.</li>
+            </ul>
+            <br />
+            <p class="router__description">
+              Обидва захищені маршрути вкладені в <b>ProtectedRoute</b>. Тому
+              спочатку виконується перевірка авторизації, а потім, якщо доступ
+              дозволений, через <b>Outlet</b> відображається потрібна сторінка.
+            </p>
+            <br />
+            <h3 class="router__subtitle velvet-dusk">4. Важливо знати</h3>
+            <br />
+            <p class="router__description">
+              Захищені маршрути на frontend допомагають керувати тим, які
+              сторінки бачить користувач. Але вони не забезпечують повного
+              захисту даних.
+            </p>
+            <br />
+            <p class="router__description">
+              Реальна перевірка авторизації та прав доступу обов'язково має
+              виконуватися також на сервері. Не можна покладатися лише на
+              перевірку в React, адже frontend-код доступний користувачу.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
